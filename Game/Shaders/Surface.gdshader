@@ -64,8 +64,13 @@ vec4 pattern(vec2 uv, bool wall, out float bump) {
 		float along = q.x + hash12(vec2(row, 1.0)) * 7.0;
 		float seg = floor(along / 2.4);
 		float id = hash12(vec2(row, seg));
-		float gap = smoothstep(0.0, 0.012, fract(q.y / plank_width) * plank_width) * smoothstep(0.0, 0.012, (1.0 - fract(q.y / plank_width)) * plank_width);
-		float butt = smoothstep(0.0, 0.01, fract(along / 2.4) * 2.4);
+		// Gap lines are filtered by their size on screen: thinner than a pixel, they fade out instead of shimmering.
+		float fw = max(fwidth(q.y), 1e-4), fa = max(fwidth(along), 1e-4);
+		float gw = max(0.012, fw * 1.5);
+		float gap = smoothstep(0.0, gw, fract(q.y / plank_width) * plank_width) * smoothstep(0.0, gw, (1.0 - fract(q.y / plank_width)) * plank_width);
+		float butt = smoothstep(0.0, max(0.01, fa * 1.5), fract(along / 2.4) * 2.4);
+		float fade = smoothstep(0.03, 0.006, fw);
+		gap = mix(0.75, gap, fade); butt = mix(1.0, butt, fade);
 		float grain = gnoise(vec2(along * 0.6, q.y * 38.0 + id * 9.0));
 		c = color * (0.72 + 0.45 * id) * (0.85 + 0.3 * grain);
 		c = mix(c, vec3(0.32, 0.3, 0.27) * (0.8 + 0.3 * grain), wear * 0.6 * n);   // silvered, sun-bleached

@@ -96,18 +96,35 @@ public partial class Vegetation : Node3D
         {
             var mi = (MeshInstance3D)n;
             found = mi.Mesh;
-            // Foliage cards: keep them alpha-scissored and two-sided, darken a touch for the swamp gloom.
+            // Swap the imported materials for the wind shader (Shaders/Foliage.gdshader): same textures and colours,
+            // darkened a touch for the swamp gloom, but the plant now sways and its leaves flutter.
+            float height = MathF.Max(found.GetAabb().Size.Y, 0.5f);
             for (int s = 0; s < found.GetSurfaceCount(); s++)
                 if (found.SurfaceGetMaterial(s) is StandardMaterial3D sm)
                 {
-                    sm.AlbedoColor = sm.AlbedoColor * new Color(0.78f, 0.82f, 0.72f);
-                    if (sm.Transparency != BaseMaterial3D.TransparencyEnum.Disabled) { sm.Transparency = BaseMaterial3D.TransparencyEnum.AlphaScissor; sm.CullMode = BaseMaterial3D.CullModeEnum.Disabled; }
-                    sm.Roughness = 0.9f;
+                    bool leaves = sm.Transparency != BaseMaterial3D.TransparencyEnum.Disabled;
+                    found.SurfaceSetMaterial(s, FoliageMaterial(sm.AlbedoTexture, sm.AlbedoColor * new Color(0.78f, 0.82f, 0.72f), leaves, sm.VertexColorUseAsAlbedo, height, height < 3f ? 0.035f : 0.012f, 0f));
                 }
             break;
         }
         root.Free();
         return found;
+    }
+
+    static Shader _foliage;
+    public static ShaderMaterial FoliageMaterial(Texture2D tex, Color color, bool cutout, bool vertexColor, float height, float sway, float hanging)
+    {
+        _foliage ??= GD.Load<Shader>("res://Game/Shaders/Foliage.gdshader");
+        var m = new ShaderMaterial { Shader = _foliage };
+        m.SetShaderParameter("albedo_tex", tex);
+        m.SetShaderParameter("has_texture", tex != null);
+        m.SetShaderParameter("albedo_color", color);
+        m.SetShaderParameter("cutout", cutout);
+        m.SetShaderParameter("use_vertex_color", vertexColor);
+        m.SetShaderParameter("tree_height", height);
+        m.SetShaderParameter("sway", sway);
+        m.SetShaderParameter("hanging", hanging);
+        return m;
     }
 
     // ------------------------------------------------------------------ procedural meshes
@@ -179,11 +196,7 @@ public partial class Vegetation : Node3D
                 img.SetPixel(x, y, new Color(0.42f * shade, 0.45f * shade, 0.36f * shade, a));
             }
         img.GenerateMipmaps();
-        var mat = new StandardMaterial3D
-        {
-            AlbedoTexture = ImageTexture.CreateFromImage(img), Transparency = BaseMaterial3D.TransparencyEnum.AlphaScissor, AlphaScissorThreshold = 0.5f,
-            CullMode = BaseMaterial3D.CullModeEnum.Disabled, Roughness = 1f, BacklightEnabled = true, Backlight = new Color(0.25f, 0.27f, 0.2f),
-        };
+        var mat = FoliageMaterial(ImageTexture.CreateFromImage(img), Colors.White, true, false, 2.5f, 0f, 1f);
         var st = new SurfaceTool();
         st.Begin(Mesh.PrimitiveType.Triangles);
         var r = new Rng(5);

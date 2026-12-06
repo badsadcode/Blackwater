@@ -228,8 +228,10 @@ public partial class Boat : RigidBody3D
         int last = zs.Length - 1;
         Quad(Top(last, -1), Top(last, 1), Bot(last, 1), Bot(last, -1));   // transom
         // Deck surface (visual only; collision is the plank boxes).
+        // Just under the plank boxes' tops, or the two surfaces fight over the same pixels (flicker).
+        var sink = new Vector3(0, -0.04f, 0);
         for (int i = 0; i < zs.Length - 1; i++)
-            Quad(Top(i, -1), Top(i, 1), Top(i + 1, 1), Top(i + 1, -1));
+            Quad(Top(i, -1) + sink, Top(i, 1) + sink, Top(i + 1, 1) + sink, Top(i + 1, -1) + sink);
         return st.Commit();
     }
 

@@ -27,10 +27,12 @@ public partial class EnvironmentRig : Node3D
     public event Action<bool> Lightning;             // true = close strike
     public string WeatherName => _weather switch { 0 => "clear", 1 => "mist", 2 => "rain", _ => "storm" };
 
-    ProceduralSkyMaterial _sky;
+    ShaderMaterial _sky;                 // Shaders/Sky.gdshader: atmosphere + volumetric clouds + stars
+    float _coverage = 0.55f;
+    Vector2 _windOffset;
     FogVolume _mist;
     ShaderMaterial _mistMat;
-    GpuParticles3D _rain;
+    GpuParticles3D _rain, _fireflies, _motes;
     int _weather = 1;                // start misty
     float _weatherTimer = 240f, _flash, _nextStrike = 20f;
     readonly RandomNumberGenerator _rng = new();
@@ -38,11 +40,22 @@ public partial class EnvironmentRig : Node3D
     public override void _Ready()
     {
         _rng.Seed = 4242;
-        _sky = new ProceduralSkyMaterial { SunAngleMax = 18f, SunCurve = 0.1f, UseDebanding = true, EnergyMultiplier = 1f };
+        _sky = new ShaderMaterial { Shader = GD.Load<Shader>("res://Game/Shaders/Sky.gdshader") };
+        // Cloud shapes: big soft billows, and a finer cellular noise that erodes their edges into wisps.
+        _sky.SetShaderParameter("cloud_noise", new NoiseTexture3D
+        {
+            Width = 96, Height = 48, Depth = 96, Seamless = true,
+            Noise = new FastNoiseLite { NoiseType = FastNoiseLite.NoiseTypeEnum.Perlin, Frequency = 0.045f, FractalOctaves = 5, FractalGain = 0.55f, Seed = 7 },
+        });
+        _sky.SetShaderParameter("detail_noise", new NoiseTexture3D
+        {
+            Width = 48, Height = 48, Depth = 48, Seamless = true,
+            Noise = new FastNoiseLite { NoiseType = FastNoiseLite.NoiseTypeEnum.Cellular, Frequency = 0.08f, FractalOctaves = 3, CellularReturnType = FastNoiseLite.CellularReturnTypeEnum.Distance, Seed = 11 },
+        });
         Env = new Godot.Environment
         {
             BackgroundMode = Godot.Environment.BGMode.Sky,
-            Sky = new Sky { SkyMaterial = _sky, ProcessMode = Sky.ProcessModeEnum.Incremental, RadianceSize = Sky.RadianceSizeEnum.Size256 },
+            Sky = new Sky { SkyMaterial = _sky, ProcessMode = Sky.ProcessModeEnum.Incremental, RadianceSize = Sky.RadianceSizeEnum.Size128 },
             AmbientLightSource = Godot.Environment.AmbientSource.Sky,
             ReflectedLightSource = Godot.Environment.ReflectionSource.Sky,
             TonemapMode = Godot.Environment.ToneMapper.Agx, TonemapExposure = 1.0f,
@@ -84,6 +97,75 @@ public partial class EnvironmentRig : Node3D
 
         _rain = BuildRain();
         AddChild(_rain);
+        _fireflies = BuildFireflies();
+        AddChild(_fireflies);
+        _motes = BuildMotes();
+        AddChild(_motes);
+        Env.AdjustmentColorCorrection = BuildGrade();
+    }
+
+    /// <summary>Fireflies over the water and in the reeds at night: drifting, blinking, a little HDR so they glow.</summary>
+    GpuParticles3D BuildFireflies()
+    {
+        var blink = new Gradient();
+        blink.Offsets = new[] { 0f, 0.12f, 0.2f, 0.35f, 0.42f, 0.6f, 0.68f, 0.85f, 1f };
+        var on = new Color(2.4f, 3.0f, 0.7f, 1f); var off = new Color(0.2f, 0.3f, 0.05f, 0f);
+        blink.Colors = new[] { off, on, off, off, on, off, off, on, off };
+        var mat = new ParticleProcessMaterial
+        {
+            EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Box, EmissionBoxExtents = new Vector3(35, 2.2f, 35),
+            Direction = Vector3.Up, Spread = 180f, InitialVelocityMin = 0.1f, InitialVelocityMax = 0.5f, Gravity = Vector3.Zero,
+            TurbulenceEnabled = true, TurbulenceNoiseStrength = 1.2f, TurbulenceNoiseScale = 4f, TurbulenceNoiseSpeed = new Vector3(0.1f, 0.05f, 0.1f),
+            ColorRamp = new GradientTexture1D { Gradient = blink, UseHdr = true },
+        };
+        var dot = new SphereMesh { Radius = 0.03f, Height = 0.06f, RadialSegments = 6, Rings = 3 };
+        dot.Material = new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, VertexColorUseAsAlbedo = true, Transparency = BaseMaterial3D.TransparencyEnum.Alpha, BlendMode = BaseMaterial3D.BlendModeEnum.Add };
+        return new GpuParticles3D { Amount = 160, Lifetime = 7f, ProcessMaterial = mat, DrawPass1 = dot, Emitting = false, Preprocess = 7f, VisibilityAabb = new Aabb(new Vector3(-40, -5, -40), new Vector3(80, 12, 80)) };
+    }
+
+    /// <summary>Dust, pollen and spores hanging in the air: they catch the light shafts by day.</summary>
+    GpuParticles3D BuildMotes()
+    {
+        var fade = new Gradient { Offsets = new[] { 0f, 0.2f, 0.8f, 1f }, Colors = new[] { new Color(1, 0.95f, 0.85f, 0), new Color(1, 0.95f, 0.85f, 0.5f), new Color(1, 0.95f, 0.85f, 0.5f), new Color(1, 0.95f, 0.85f, 0) } };
+        var mat = new ParticleProcessMaterial
+        {
+            EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Box, EmissionBoxExtents = new Vector3(18, 5, 18),
+            Direction = Vector3.Up, Spread = 180f, InitialVelocityMin = 0.02f, InitialVelocityMax = 0.12f, Gravity = new Vector3(0.05f, -0.01f, 0.02f),
+            TurbulenceEnabled = true, TurbulenceNoiseStrength = 0.4f, TurbulenceNoiseScale = 6f,
+            ColorRamp = new GradientTexture1D { Gradient = fade },
+        };
+        var q = new QuadMesh { Size = new Vector2(0.018f, 0.018f) };
+        q.Material = new StandardMaterial3D { VertexColorUseAsAlbedo = true, Transparency = BaseMaterial3D.TransparencyEnum.Alpha, BillboardMode = BaseMaterial3D.BillboardModeEnum.Enabled, AlbedoTexture = Boat.Turret.SoftDot(), Roughness = 1f, BacklightEnabled = true, Backlight = new Color(1, 0.9f, 0.7f) };
+        return new GpuParticles3D { Amount = 500, Lifetime = 12f, ProcessMaterial = mat, DrawPass1 = q, Emitting = false, Preprocess = 12f, VisibilityAabb = new Aabb(new Vector3(-25, -8, -25), new Vector3(50, 16, 50)) };
+    }
+
+    /// <summary>
+    /// The colour grade (a 16³ lookup table): cool, slightly teal shadows, warm highlights, a gentle S-curve.
+    /// The look of a photograph of a swamp at dusk rather than flat game colours.
+    /// </summary>
+    static ImageTexture3D BuildGrade()
+    {
+        const int N = 16;
+        var slices = new Godot.Collections.Array<Image>();
+        for (int b = 0; b < N; b++)
+        {
+            var img = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
+            for (int g = 0; g < N; g++)
+                for (int r = 0; r < N; r++)
+                {
+                    var c = new Vector3(r, g, b) / (N - 1);
+                    float lum = c.Dot(new Vector3(0.2126f, 0.7152f, 0.0722f));
+                    float sh = (1f - lum) * (1f - lum), hi = lum * lum;
+                    c *= new Vector3(1f, 1f, 1f).Lerp(new Vector3(0.93f, 1.0f, 1.06f), sh * 0.8f);   // teal shadows
+                    c *= new Vector3(1f, 1f, 1f).Lerp(new Vector3(1.05f, 1.0f, 0.92f), hi * 0.8f);   // warm highlights
+                    for (int k = 0; k < 3; k++) { float v = Mathf.Clamp(c[k], 0f, 1f); c[k] = v + (v * v * (3f - 2f * v) - v) * 0.22f; }
+                    img.SetPixel(r, g, new Color(c.X, c.Y, c.Z));
+                }
+            slices.Add(img);
+        }
+        var tex = new ImageTexture3D();
+        tex.Create(Image.Format.Rgb8, N, N, N, false, slices);
+        return tex;
     }
 
     GpuParticles3D BuildRain()
@@ -149,15 +231,29 @@ public partial class EnvironmentRig : Node3D
         Moon.LightEnergy = nightK * Mathf.Lerp(0.32f, 0.12f, overcast);
 
         // Sky colours.
-        var dayTop = new Color(0.36f, 0.45f, 0.52f).Lerp(new Color(0.45f, 0.47f, 0.47f), overcast);
+        // Blue above the clouds on fair days (the clouds themselves bring the grey), leaden under rain.
+        float skyGrey = Mathf.Max(Rain, _weather == 1 ? 0.25f : 0f);
+        var dayTop = new Color(0.24f, 0.4f, 0.6f).Lerp(new Color(0.42f, 0.45f, 0.47f), skyGrey);
         var duskTop = new Color(0.22f, 0.22f, 0.3f);
         var nightTop = new Color(0.02f, 0.028f, 0.05f);
         var top = nightTop.Lerp(duskTop.Lerp(dayTop, 1f - golden), dayK);
         var horizonDay = new Color(0.62f, 0.62f, 0.55f).Lerp(new Color(0.85f, 0.45f, 0.25f), golden);
         var horizon = new Color(0.03f, 0.04f, 0.05f).Lerp(horizonDay, dayK);
-        _sky.SkyTopColor = top; _sky.SkyHorizonColor = horizon;
-        _sky.GroundHorizonColor = horizon * 0.8f; _sky.GroundBottomColor = horizon * 0.3f;
-        _sky.SunCurve = 0.1f;
+        _sky.SetShaderParameter("zenith_color", top);
+        _sky.SetShaderParameter("horizon_color", horizon);
+        _sky.SetShaderParameter("ground_color", horizon * 0.3f);
+        _sky.SetShaderParameter("sun_dir", Sun.GlobalBasis.Z);
+        _sky.SetShaderParameter("moon_dir", Moon.GlobalBasis.Z);
+        _sky.SetShaderParameter("sun_color", Sun.LightColor);
+        _sky.SetShaderParameter("sun_energy", dayK * Mathf.Lerp(1.6f, 0.6f, Rain));
+        _sky.SetShaderParameter("night", nightK);
+        // Clouds: broken on clear days, a lid when it rains, towering and dark in storms.
+        float coverTarget = _weather switch { 0 => 0.42f, 1 => 0.6f, 2 => 0.86f, _ => 0.97f };
+        _coverage = Mathf.MoveToward(_coverage, coverTarget, dt / 60f);
+        _sky.SetShaderParameter("coverage", _coverage);
+        _sky.SetShaderParameter("darkness", Mathf.Max(Storm, Rain * 0.6f));
+        _windOffset += new Vector2(18f, 7f) * (1f + Storm) * dt * Mathf.Max(TimeScale, 0.05f);
+        _sky.SetShaderParameter("wind_offset", _windOffset);
 
         // Fog: thick and greenish-grey by day, amber at dusk, deep blue-black at night. Dread closes it in.
         var fogDay = new Color(0.55f, 0.58f, 0.52f).Lerp(new Color(0.75f, 0.5f, 0.32f), golden);
@@ -185,9 +281,9 @@ public partial class EnvironmentRig : Node3D
         }
         _flash = Mathf.MoveToward(_flash, 0f, dt * 3.5f);
         float flicker = _flash > 0f ? _flash * (0.6f + 0.4f * Mathf.Sin(_flash * 60f)) : 0f;
+        _sky.SetShaderParameter("flash", flicker);
         if (flicker > 0.01f)
         {
-            _sky.SkyTopColor = _sky.SkyTopColor.Lerp(new Color(0.7f, 0.75f, 0.9f), flicker);
             Env.AmbientLightEnergy += flicker * 2.5f;
         }
 
@@ -201,6 +297,13 @@ public partial class EnvironmentRig : Node3D
             _mistMat.SetShaderParameter("albedo", fogCol.Lerp(Colors.White, 0.35f));
         }
 
+        if (_fireflies != null)
+        {
+            _fireflies.Emitting = nightK > 0.3f && Rain < 0.3f && Dread < 0.5f;   // they go dark when it's near
+            _fireflies.GlobalPosition = new Vector3(camPos.X, 1.6f, camPos.Z);
+            _motes.Emitting = dayK > 0.3f && Rain < 0.2f;
+            _motes.GlobalPosition = camPos;
+        }
         if (_rain != null)
         {
             _rain.Emitting = Rain > 0.05f;
@@ -208,5 +311,6 @@ public partial class EnvironmentRig : Node3D
             _rain.GlobalPosition = camPos + Vector3.Up * 14f;
         }
         RenderingServer.GlobalShaderParameterSet("player_pos", camPos);
+        RenderingServer.GlobalShaderParameterSet("wind_strength", Mathf.Clamp(0.2f + Rain * 0.4f + Storm * 0.6f, 0f, 1f));
     }
 }
