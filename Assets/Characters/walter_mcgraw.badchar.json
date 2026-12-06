@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "name": "Walter 'Two Fingers' McGraw Quadsworth",
+  "seed": 7,
+  "style": "chibi",
+  "theme": "casual",
+  "body": {
+    "race": "human",
+    "shape": {},
+    "height": 1.086,
+    "gender": 0.026,
+    "muscle": 0.392,
+    "fat": 0.13,
+    "headScale": 0.987,
+    "roundness": 0.518,
+    "legLength": -0.275,
+    "skin": "#c68a64"
+  },
+  "face": {
+    "eyes": "tall",
+    "iris": "#2a2a2a",
+    "mouth": "open",
+    "brows": "none",
+    "browColor": "#6a4a2a",
+    "blush": false,
+    "nose": true,
+    "ears": false
+  },
+  "outfit": {
+    "hair": {
+      "id": "short",
+      "color": "#6a4a2a",
+      "color2": "#6a4a2a"
+    },
+    "beard": {
+      "id": "stubble",
+      "color": "#6a4a2a",
+      "color2": "#6a4a2a"
+    },
+    "head": {
+      "id": "hardhat",
+      "color": "#f2c200",
+      "color2": "#e0b020"
+    },
+    "mask": {
+      "id": "goggles",
+      "color": "#4a4a4a",
+      "color2": "#e0b020"
+    },
+    "top": {
+      "id": "longsleeve",
+      "color": "#3a4a5a",
+      "color2": "#4a4a4a",
+      "pattern": "grime"
+    },
+    "bottom": {
+      "id": "cargo",
+      "color": "#3a4a5a",
+      "color2": "#4a4a4a",
+      "pattern": "grime"
+    },
+    "legs": {
+      "id": "none",
+      "color": "#4a4a4a",
+      "color2": "#e0b020"
+    },
+    "feet": {
+      "id": "boots",
+      "color": "#3a4a5a",
+      "color2": "#e0b020"
+    },
+    "hands": {
+      "id": "gloves",
+      "color": "#3a4a5a",
+      "color2": "#e0b020"
+    },
+    "armor": {
+      "id": "hivis",
+      "color": "#e0b020",
+      "color2": "#e0b020"
+    },
+    "belt": {
+      "id": "utility",
+      "color": "#3a4a5a",
+      "color2": "#e0b020"
+    },
+    "back": {
+      "id": "none",
+      "color": "#3a4a5a",
+      "color2": "#e0b020"
+    },
+    "neck": {
+      "id": "none",
+      "color": "#4a4a4a",
+      "color2": "#e0b020"
+    },
+    "prop": {
+      "id": "none",
+      "color": "#6e4a2a",
+      "color2": "#3a2a1a"
+    }
+  },
+  "rig": {
+    "restPose": "T"
+  },
+  "mesh": {
+    "detail": "high",
+    "shading": "smooth",
+    "morphs": false,
+    "upperLayers": false,
+    "splitGarments": false,
+    "lods": false,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave",
+      "WalkOld",
+      "IdleOld",
+      "IdleTired",
+      "IdleNervous",
+      "IdleConfident",
+      "AxeChop",
+      "Hammer",
+      "FishCast",
+      "FishIdle",
+      "SitIdle",
+      "Drink",
+      "Talk",
+      "CrossArms",
+      "Listen",
+      "HandsInPockets",
+      "LeanWall",
+      "Point",
+      "Shrug",
+      "Clap",
+      "Yawn",
+      "ScratchHead",
+      "CheckWatch",
+      "Read",
+      "CarryLantern",
+      "WarmHands",
+      "Surrender",
+      "HitTorsoFront"
+    ]
+  },
+  "faction": {
+    "id": "bw_walter_mcgraw",
+    "role": "npc"
+  }
+}

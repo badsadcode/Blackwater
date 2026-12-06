@@ -1,0 +1,85 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_earl_boggins",
+  "faction": {
+    "label": "Earl Boggins",
+    "blurb": "Blackwater NPC",
+    "base": "casual",
+    "women": 0,
+    "height": [
+      1.64,
+      1.6409999999999998
+    ],
+    "palette": [
+      "#5a4a32",
+      "#4a4a3a"
+    ],
+    "accents": [
+      "#7a3a22"
+    ],
+    "patterns": {
+      "top": {
+        "grime": 1
+      },
+      "bottom": {
+        "patched": 1
+      }
+    },
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Earl Boggins",
+        "weight": 1
+      }
+    ],
+    "slots": {
+      "hair": {
+        "messy": 1
+      },
+      "beard": {
+        "full": 1
+      },
+      "head": {
+        "flatcap": 1
+      },
+      "top": {
+        "jacket": 1
+      },
+      "bottom": {
+        "cargo": 1
+      },
+      "feet": {
+        "boots": 1
+      },
+      "hands": {
+        "gloves": 1
+      },
+      "belt": {
+        "utility": 1
+      },
+      "mask": {
+        "none": 1
+      },
+      "armor": {
+        "none": 1
+      },
+      "back": {
+        "none": 1
+      },
+      "neck": {
+        "scarf": 1
+      },
+      "prop": {
+        "none": 1
+      }
+    },
+    "skins": [
+      "#e0b090"
+    ],
+    "hairColors": [
+      "#c8c4bc"
+    ]
+  }
+}

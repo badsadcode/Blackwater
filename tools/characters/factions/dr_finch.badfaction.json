@@ -1,0 +1,81 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_dr_finch",
+  "faction": {
+    "label": "Dr. Penelope Finch",
+    "blurb": "Blackwater NPC",
+    "base": "casual",
+    "women": 1,
+    "height": [
+      1.66,
+      1.6609999999999998
+    ],
+    "palette": [
+      "#e8e8e4"
+    ],
+    "accents": [
+      "#3a6a8a"
+    ],
+    "patterns": {
+      "top": {
+        "grime": 1
+      }
+    },
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Dr. Penelope Finch",
+        "weight": 1
+      }
+    ],
+    "slots": {
+      "hair": {
+        "bun": 1
+      },
+      "beard": {
+        "none": 1
+      },
+      "head": {
+        "none": 1
+      },
+      "top": {
+        "coat": 1
+      },
+      "bottom": {
+        "pants": 1
+      },
+      "feet": {
+        "sneakers": 1
+      },
+      "mask": {
+        "goggles": 1
+      },
+      "hands": {
+        "gloves": 1
+      },
+      "armor": {
+        "none": 1
+      },
+      "belt": {
+        "none": 1
+      },
+      "back": {
+        "none": 1
+      },
+      "neck": {
+        "none": 1
+      },
+      "prop": {
+        "none": 1
+      }
+    },
+    "skins": [
+      "#f0caa8"
+    ],
+    "hairColors": [
+      "#2a1a14"
+    ]
+  }
+}

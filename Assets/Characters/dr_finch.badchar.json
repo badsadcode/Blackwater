@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "Dr. Penelope Finch Bonebridge",
+  "seed": 12,
+  "style": "chibi",
+  "theme": "casual",
+  "body": {
+    "race": "human",
+    "shape": {},
+    "height": 0.949,
+    "gender": 0.939,
+    "muscle": 0.416,
+    "fat": 0.244,
+    "headScale": 0.981,
+    "roundness": 0.621,
+    "legLength": -0.21,
+    "skin": "#f0caa8"
+  },
+  "face": {
+    "eyes": "tall",
+    "iris": "#5a3a6a",
+    "mouth": "open",
+    "brows": "none",
+    "browColor": "#2a1a14",
+    "blush": false,
+    "nose": false,
+    "ears": false
+  },
+  "outfit": {
+    "hair": {
+      "id": "bun",
+      "color": "#2a1a14",
+      "color2": "#2a1a14"
+    },
+    "beard": {
+      "id": "none",
+      "color": "#2a1a14",
+      "color2": "#2a1a14"
+    },
+    "head": {
+      "id": "none",
+      "color": "#e8e8e4",
+      "color2": "#3a6a8a"
+    },
+    "mask": {
+      "id": "goggles",
+      "color": "#e8e8e4",
+      "color2": "#3a6a8a"
+    },
+    "top": {
+      "id": "coat",
+      "color": "#e8e8e4",
+      "color2": "#3a6a8a",
+      "pattern": "grime"
+    },
+    "bottom": {
+      "id": "pants",
+      "color": "#e8e8e4",
+      "color2": "#3a6a8a"
+    },
+    "legs": {
+      "id": "none",
+      "color": "#e8e8e4",
+      "color2": "#3a6a8a"
+    },
+    "feet": {
+      "id": "sneakers",
+      "color": "#e8e8e4",
+      "color2": "#3a6a8a"
+    },
+    "hands": {
+      "id": "gloves",
+      "color": "#e8e8e4",
+      "color2": "#3a6a8a"
+    },
+    "armor": {
+      "id": "none",
+      "color": "#e8e8e4",
+      "color2": "#3a6a8a"
+    },
+    "belt": {
+      "id": "none",
+      "color": "#e8e8e4",
+      "color2": "#3a6a8a"
+    },
+    "back": {
+      "id": "none",
+      "color": "#e8e8e4",
+      "color2": "#3a6a8a"
+    },
+    "neck": {
+      "id": "none",
+      "color": "#e8e8e4",
+      "color2": "#3a6a8a"
+    },
+    "prop": {
+      "id": "none",
+      "color": "#7a5532",
+      "color2": "#555a60"
+    }
+  },
+  "rig": {
+    "restPose": "T"
+  },
+  "mesh": {
+    "detail": "high",
+    "shading": "smooth",
+    "morphs": false,
+    "upperLayers": false,
+    "splitGarments": false,
+    "lods": false,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave",
+      "WalkOld",
+      "IdleOld",
+      "IdleTired",
+      "IdleNervous",
+      "IdleConfident",
+      "AxeChop",
+      "Hammer",
+      "FishCast",
+      "FishIdle",
+      "SitIdle",
+      "Drink",
+      "Talk",
+      "CrossArms",
+      "Listen",
+      "HandsInPockets",
+      "LeanWall",
+      "Point",
+      "Shrug",
+      "Clap",
+      "Yawn",
+      "ScratchHead",
+      "CheckWatch",
+      "Read",
+      "CarryLantern",
+      "WarmHands",
+      "Surrender",
+      "HitTorsoFront"
+    ]
+  },
+  "faction": {
+    "id": "bw_dr_finch",
+    "role": "npc"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_sheriff_pickett",
+  "faction": {
+    "label": "Sheriff Dwayne Pickett",
+    "blurb": "Blackwater NPC",
+    "base": "casual",
+    "women": 0,
+    "height": [
+      1.82,
+      1.821
+    ],
+    "palette": [
+      "#b89a64",
+      "#6a5232"
+    ],
+    "accents": [
+      "#c8a040"
+    ],
+    "patterns": {
+      "top": {
+        "solid": 1
+      }
+    },
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Sheriff Dwayne Pickett",
+        "weight": 1
+      }
+    ],
+    "slots": {
+      "hair": {
+        "short": 1
+      },
+      "beard": {
+        "mustache": 1
+      },
+      "head": {
+        "slouch": 1
+      },
+      "top": {
+        "longsleeve": 1
+      },
+      "armor": {
+        "waistcoat": 1
+      },
+      "bottom": {
+        "pants": 1
+      },
+      "feet": {
+        "tallboots": 1
+      },
+      "belt": {
+        "belt": 1
+      },
+      "hands": {
+        "none": 1
+      },
+      "mask": {
+        "none": 1
+      },
+      "back": {
+        "none": 1
+      },
+      "neck": {
+        "none": 1
+      },
+      "prop": {
+        "none": 1
+      }
+    },
+    "skins": [
+      "#d29b74"
+    ],
+    "hairColors": [
+      "#3a2a1a"
+    ]
+  }
+}

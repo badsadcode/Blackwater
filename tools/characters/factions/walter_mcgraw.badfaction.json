@@ -1,0 +1,85 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_walter_mcgraw",
+  "faction": {
+    "label": "Walter 'Two Fingers' McGraw",
+    "blurb": "Blackwater NPC",
+    "base": "casual",
+    "women": 0,
+    "height": [
+      1.74,
+      1.7409999999999999
+    ],
+    "palette": [
+      "#3a4a5a",
+      "#4a4a4a"
+    ],
+    "accents": [
+      "#e0b020"
+    ],
+    "patterns": {
+      "top": {
+        "grime": 1
+      },
+      "bottom": {
+        "grime": 1
+      }
+    },
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Walter 'Two Fingers' McGraw",
+        "weight": 1
+      }
+    ],
+    "slots": {
+      "hair": {
+        "short": 1
+      },
+      "beard": {
+        "stubble": 1
+      },
+      "head": {
+        "hardhat": 1
+      },
+      "top": {
+        "longsleeve": 1
+      },
+      "armor": {
+        "hivis": 1
+      },
+      "bottom": {
+        "cargo": 1
+      },
+      "feet": {
+        "boots": 1
+      },
+      "hands": {
+        "gloves": 1
+      },
+      "mask": {
+        "goggles": 1
+      },
+      "belt": {
+        "utility": 1
+      },
+      "back": {
+        "none": 1
+      },
+      "neck": {
+        "none": 1
+      },
+      "prop": {
+        "none": 1
+      }
+    },
+    "skins": [
+      "#c68a64"
+    ],
+    "hairColors": [
+      "#6a4a2a"
+    ]
+  }
+}

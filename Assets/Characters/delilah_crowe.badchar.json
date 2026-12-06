@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "Delilah Crowe Vertex",
+  "seed": 21,
+  "style": "chibi",
+  "theme": "casual",
+  "body": {
+    "race": "human",
+    "shape": {},
+    "height": 0.96,
+    "gender": 0.916,
+    "muscle": 0.524,
+    "fat": 0.263,
+    "headScale": 0.944,
+    "roundness": 0.489,
+    "legLength": 0.316,
+    "skin": "#e8b896"
+  },
+  "face": {
+    "eyes": "round",
+    "iris": "#6b4a2a",
+    "mouth": "smile",
+    "brows": "none",
+    "browColor": "#a83a1a",
+    "blush": true,
+    "nose": true,
+    "ears": false
+  },
+  "outfit": {
+    "hair": {
+      "id": "ponytail",
+      "color": "#a83a1a",
+      "color2": "#a83a1a"
+    },
+    "beard": {
+      "id": "none",
+      "color": "#a83a1a",
+      "color2": "#a83a1a"
+    },
+    "head": {
+      "id": "boonie",
+      "color": "#d8b020",
+      "color2": "#2a2a2a"
+    },
+    "mask": {
+      "id": "none",
+      "color": "#3a4a3a",
+      "color2": "#2a2a2a"
+    },
+    "top": {
+      "id": "jacket",
+      "color": "#d8b020",
+      "color2": "#2a2a2a"
+    },
+    "bottom": {
+      "id": "pants",
+      "color": "#d8b020",
+      "color2": "#3a4a3a",
+      "pattern": "patched"
+    },
+    "legs": {
+      "id": "none",
+      "color": "#3a4a3a",
+      "color2": "#2a2a2a"
+    },
+    "feet": {
+      "id": "tallboots",
+      "color": "#3a4a3a",
+      "color2": "#2a2a2a"
+    },
+    "hands": {
+      "id": "gloves",
+      "color": "#d8b020",
+      "color2": "#2a2a2a"
+    },
+    "armor": {
+      "id": "vest",
+      "color": "#3a4a3a",
+      "color2": "#2a2a2a"
+    },
+    "belt": {
+      "id": "belt",
+      "color": "#d8b020",
+      "color2": "#2a2a2a"
+    },
+    "back": {
+      "id": "none",
+      "color": "#3a4a3a",
+      "color2": "#2a2a2a"
+    },
+    "neck": {
+      "id": "none",
+      "color": "#d8b020",
+      "color2": "#2a2a2a"
+    },
+    "prop": {
+      "id": "none",
+      "color": "#6e4a2a",
+      "color2": "#3a2a1a"
+    }
+  },
+  "rig": {
+    "restPose": "T"
+  },
+  "mesh": {
+    "detail": "high",
+    "shading": "smooth",
+    "morphs": false,
+    "upperLayers": false,
+    "splitGarments": false,
+    "lods": false,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave",
+      "WalkOld",
+      "IdleOld",
+      "IdleTired",
+      "IdleNervous",
+      "IdleConfident",
+      "AxeChop",
+      "Hammer",
+      "FishCast",
+      "FishIdle",
+      "SitIdle",
+      "Drink",
+      "Talk",
+      "CrossArms",
+      "Listen",
+      "HandsInPockets",
+      "LeanWall",
+      "Point",
+      "Shrug",
+      "Clap",
+      "Yawn",
+      "ScratchHead",
+      "CheckWatch",
+      "Read",
+      "CarryLantern",
+      "WarmHands",
+      "Surrender",
+      "HitTorsoFront"
+    ]
+  },
+  "faction": {
+    "id": "bw_delilah_crowe",
+    "role": "npc"
+  }
+}

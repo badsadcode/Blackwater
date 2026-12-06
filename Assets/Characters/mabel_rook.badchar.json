@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "name": "Mabel Rook Badly",
+  "seed": 14,
+  "style": "chibi",
+  "theme": "casual",
+  "body": {
+    "race": "human",
+    "shape": {},
+    "height": 1.167,
+    "gender": 0.922,
+    "muscle": 0.031,
+    "fat": 0.489,
+    "headScale": 1.048,
+    "roundness": 0.617,
+    "legLength": 0.263,
+    "skin": "#c68a64"
+  },
+  "face": {
+    "eyes": "tall",
+    "iris": "#5a3a6a",
+    "mouth": "open",
+    "brows": "none",
+    "browColor": "#5a5048",
+    "blush": true,
+    "nose": true,
+    "ears": false
+  },
+  "outfit": {
+    "hair": {
+      "id": "bun",
+      "color": "#5a5048",
+      "color2": "#5a5048"
+    },
+    "beard": {
+      "id": "none",
+      "color": "#5a5048",
+      "color2": "#5a5048"
+    },
+    "head": {
+      "id": "none",
+      "color": "#3a2a22",
+      "color2": "#a87a3a"
+    },
+    "mask": {
+      "id": "none",
+      "color": "#5a6a5a",
+      "color2": "#a87a3a"
+    },
+    "top": {
+      "id": "longsleeve",
+      "color": "#5a6a5a",
+      "color2": "#a87a3a"
+    },
+    "bottom": {
+      "id": "skirt",
+      "color": "#3a2a22",
+      "color2": "#a87a3a"
+    },
+    "legs": {
+      "id": "none",
+      "color": "#5a6a5a",
+      "color2": "#a87a3a"
+    },
+    "feet": {
+      "id": "boots",
+      "color": "#3a2a22",
+      "color2": "#a87a3a"
+    },
+    "hands": {
+      "id": "none",
+      "color": "#5a6a5a",
+      "color2": "#a87a3a"
+    },
+    "armor": {
+      "id": "waistcoat",
+      "color": "#3a2a22",
+      "color2": "#a87a3a"
+    },
+    "belt": {
+      "id": "belt",
+      "color": "#5a6a5a",
+      "color2": "#a87a3a"
+    },
+    "back": {
+      "id": "none",
+      "color": "#5a6a5a",
+      "color2": "#a87a3a"
+    },
+    "neck": {
+      "id": "scarf",
+      "color": "#5a6a5a",
+      "color2": "#a87a3a"
+    },
+    "prop": {
+      "id": "none",
+      "color": "#7a5532",
+      "color2": "#3a2a1a"
+    }
+  },
+  "rig": {
+    "restPose": "T"
+  },
+  "mesh": {
+    "detail": "high",
+    "shading": "smooth",
+    "morphs": false,
+    "upperLayers": false,
+    "splitGarments": false,
+    "lods": false,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave",
+      "WalkOld",
+      "IdleOld",
+      "IdleTired",
+      "IdleNervous",
+      "IdleConfident",
+      "AxeChop",
+      "Hammer",
+      "FishCast",
+      "FishIdle",
+      "SitIdle",
+      "Drink",
+      "Talk",
+      "CrossArms",
+      "Listen",
+      "HandsInPockets",
+      "LeanWall",
+      "Point",
+      "Shrug",
+      "Clap",
+      "Yawn",
+      "ScratchHead",
+      "CheckWatch",
+      "Read",
+      "CarryLantern",
+      "WarmHands",
+      "Surrender",
+      "HitTorsoFront"
+    ]
+  },
+  "faction": {
+    "id": "bw_mabel_rook",
+    "role": "npc"
+  }
+}

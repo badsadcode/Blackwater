@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "Clyde Mesh",
+  "seed": 9,
+  "style": "chibi",
+  "theme": "casual",
+  "body": {
+    "race": "human",
+    "shape": {},
+    "height": 1.065,
+    "gender": 0.035,
+    "muscle": 0.111,
+    "fat": 0.222,
+    "headScale": 1.03,
+    "roundness": 0.709,
+    "legLength": -0.19,
+    "skin": "#e0b090"
+  },
+  "face": {
+    "eyes": "tall",
+    "iris": "#3b2a1a",
+    "mouth": "frown",
+    "brows": "none",
+    "browColor": "#c88a3a",
+    "blush": true,
+    "nose": true,
+    "ears": false
+  },
+  "outfit": {
+    "hair": {
+      "id": "messy",
+      "color": "#c88a3a",
+      "color2": "#c88a3a"
+    },
+    "beard": {
+      "id": "full",
+      "color": "#c88a3a",
+      "color2": "#c88a3a"
+    },
+    "head": {
+      "id": "beanie",
+      "color": "#4a5a3a",
+      "color2": "#c84a1a"
+    },
+    "mask": {
+      "id": "none",
+      "color": "#4a5a3a",
+      "color2": "#c84a1a"
+    },
+    "top": {
+      "id": "hoodie",
+      "color": "#4a5a3a",
+      "color2": "#c84a1a",
+      "pattern": "patched"
+    },
+    "bottom": {
+      "id": "cargo",
+      "color": "#5a4a3a",
+      "color2": "#c84a1a"
+    },
+    "legs": {
+      "id": "none",
+      "color": "#5a4a3a",
+      "color2": "#c84a1a"
+    },
+    "feet": {
+      "id": "sneakers",
+      "color": "#5a4a3a",
+      "color2": "#c84a1a"
+    },
+    "hands": {
+      "id": "none",
+      "color": "#4a5a3a",
+      "color2": "#c84a1a"
+    },
+    "armor": {
+      "id": "none",
+      "color": "#5a4a3a",
+      "color2": "#c84a1a"
+    },
+    "belt": {
+      "id": "none",
+      "color": "#5a4a3a",
+      "color2": "#c84a1a"
+    },
+    "back": {
+      "id": "backpack",
+      "color": "#4a5a3a",
+      "color2": "#c84a1a"
+    },
+    "neck": {
+      "id": "none",
+      "color": "#5a4a3a",
+      "color2": "#c84a1a"
+    },
+    "prop": {
+      "id": "none",
+      "color": "#6e4a2a",
+      "color2": "#3a2a1a"
+    }
+  },
+  "rig": {
+    "restPose": "T"
+  },
+  "mesh": {
+    "detail": "high",
+    "shading": "smooth",
+    "morphs": false,
+    "upperLayers": false,
+    "splitGarments": false,
+    "lods": false,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave",
+      "WalkOld",
+      "IdleOld",
+      "IdleTired",
+      "IdleNervous",
+      "IdleConfident",
+      "AxeChop",
+      "Hammer",
+      "FishCast",
+      "FishIdle",
+      "SitIdle",
+      "Drink",
+      "Talk",
+      "CrossArms",
+      "Listen",
+      "HandsInPockets",
+      "LeanWall",
+      "Point",
+      "Shrug",
+      "Clap",
+      "Yawn",
+      "ScratchHead",
+      "CheckWatch",
+      "Read",
+      "CarryLantern",
+      "WarmHands",
+      "Surrender",
+      "HitTorsoFront"
+    ]
+  },
+  "faction": {
+    "id": "bw_clyde",
+    "role": "npc"
+  }
+}

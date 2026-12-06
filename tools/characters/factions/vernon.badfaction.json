@@ -1,0 +1,82 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_vernon",
+  "faction": {
+    "label": "Vernon",
+    "blurb": "Blackwater NPC",
+    "base": "casual",
+    "women": 0,
+    "height": [
+      1.86,
+      1.861
+    ],
+    "palette": [
+      "#4a3a2a",
+      "#2a2a2a"
+    ],
+    "accents": [
+      "#8a1a1a"
+    ],
+    "patterns": {
+      "top": {
+        "grime": 1
+      }
+    },
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Vernon",
+        "weight": 1
+      }
+    ],
+    "slots": {
+      "hair": {
+        "short": 1
+      },
+      "beard": {
+        "stubble": 1
+      },
+      "head": {
+        "bandana": 1
+      },
+      "top": {
+        "duster": 1
+      },
+      "bottom": {
+        "pants": 1
+      },
+      "feet": {
+        "boots": 1
+      },
+      "mask": {
+        "none": 1
+      },
+      "hands": {
+        "none": 1
+      },
+      "armor": {
+        "none": 1
+      },
+      "belt": {
+        "belt": 1
+      },
+      "back": {
+        "none": 1
+      },
+      "neck": {
+        "none": 1
+      },
+      "prop": {
+        "none": 1
+      }
+    },
+    "skins": [
+      "#b57b55"
+    ],
+    "hairColors": [
+      "#1a1410"
+    ]
+  }
+}

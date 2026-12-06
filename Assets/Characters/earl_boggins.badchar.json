@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "name": "Earl Boggins Bonebridge",
+  "seed": 3,
+  "style": "chibi",
+  "theme": "casual",
+  "body": {
+    "race": "human",
+    "shape": {},
+    "height": 1.1,
+    "gender": 0.028,
+    "muscle": 0.551,
+    "fat": 0.197,
+    "headScale": 1.053,
+    "roundness": 0.672,
+    "legLength": 0.289,
+    "skin": "#e0b090"
+  },
+  "face": {
+    "eyes": "tall",
+    "iris": "#2a2a2a",
+    "mouth": "smile",
+    "brows": "none",
+    "browColor": "#c8c4bc",
+    "blush": true,
+    "nose": true,
+    "ears": false
+  },
+  "outfit": {
+    "hair": {
+      "id": "messy",
+      "color": "#c8c4bc",
+      "color2": "#c8c4bc"
+    },
+    "beard": {
+      "id": "full",
+      "color": "#c8c4bc",
+      "color2": "#c8c4bc"
+    },
+    "head": {
+      "id": "flatcap",
+      "color": "#4a4a3a",
+      "color2": "#7a3a22"
+    },
+    "mask": {
+      "id": "none",
+      "color": "#5a4a32",
+      "color2": "#7a3a22"
+    },
+    "top": {
+      "id": "jacket",
+      "color": "#5a4a32",
+      "color2": "#4a4a3a",
+      "pattern": "grime"
+    },
+    "bottom": {
+      "id": "cargo",
+      "color": "#4a4a3a",
+      "color2": "#7a3a22",
+      "pattern": "patched"
+    },
+    "legs": {
+      "id": "none",
+      "color": "#4a4a3a",
+      "color2": "#7a3a22"
+    },
+    "feet": {
+      "id": "boots",
+      "color": "#4a4a3a",
+      "color2": "#7a3a22"
+    },
+    "hands": {
+      "id": "gloves",
+      "color": "#5a4a32",
+      "color2": "#7a3a22"
+    },
+    "armor": {
+      "id": "none",
+      "color": "#4a4a3a",
+      "color2": "#7a3a22"
+    },
+    "belt": {
+      "id": "utility",
+      "color": "#5a4a32",
+      "color2": "#7a3a22"
+    },
+    "back": {
+      "id": "none",
+      "color": "#5a4a32",
+      "color2": "#7a3a22"
+    },
+    "neck": {
+      "id": "scarf",
+      "color": "#5a4a32",
+      "color2": "#7a3a22"
+    },
+    "prop": {
+      "id": "none",
+      "color": "#6e4a2a",
+      "color2": "#555a60"
+    }
+  },
+  "rig": {
+    "restPose": "T"
+  },
+  "mesh": {
+    "detail": "high",
+    "shading": "smooth",
+    "morphs": false,
+    "upperLayers": false,
+    "splitGarments": false,
+    "lods": false,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave",
+      "WalkOld",
+      "IdleOld",
+      "IdleTired",
+      "IdleNervous",
+      "IdleConfident",
+      "AxeChop",
+      "Hammer",
+      "FishCast",
+      "FishIdle",
+      "SitIdle",
+      "Drink",
+      "Talk",
+      "CrossArms",
+      "Listen",
+      "HandsInPockets",
+      "LeanWall",
+      "Point",
+      "Shrug",
+      "Clap",
+      "Yawn",
+      "ScratchHead",
+      "CheckWatch",
+      "Read",
+      "CarryLantern",
+      "WarmHands",
+      "Surrender",
+      "HitTorsoFront"
+    ]
+  },
+  "faction": {
+    "id": "bw_earl_boggins",
+    "role": "npc"
+  }
+}

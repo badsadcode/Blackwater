@@ -1,0 +1,81 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_sister_agnes",
+  "faction": {
+    "label": "Sister Agnes",
+    "blurb": "Blackwater NPC",
+    "base": "casual",
+    "women": 1,
+    "height": [
+      1.56,
+      1.561
+    ],
+    "palette": [
+      "#16161a"
+    ],
+    "accents": [
+      "#e8e4da"
+    ],
+    "patterns": {
+      "top": {
+        "solid": 1
+      }
+    },
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Sister Agnes",
+        "weight": 1
+      }
+    ],
+    "slots": {
+      "hair": {
+        "none": 1
+      },
+      "beard": {
+        "none": 1
+      },
+      "head": {
+        "hood": 1
+      },
+      "top": {
+        "robe": 1
+      },
+      "bottom": {
+        "skirt": 1
+      },
+      "feet": {
+        "boots": 1
+      },
+      "neck": {
+        "scarf": 1
+      },
+      "hands": {
+        "none": 1
+      },
+      "mask": {
+        "none": 1
+      },
+      "armor": {
+        "none": 1
+      },
+      "belt": {
+        "sash": 1
+      },
+      "back": {
+        "none": 1
+      },
+      "prop": {
+        "none": 1
+      }
+    },
+    "skins": [
+      "#ecc4a4"
+    ],
+    "hairColors": [
+      "#d8d8d8"
+    ]
+  }
+}

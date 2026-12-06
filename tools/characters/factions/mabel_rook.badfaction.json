@@ -1,0 +1,78 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_mabel_rook",
+  "faction": {
+    "label": "Mabel Rook",
+    "blurb": "Blackwater NPC",
+    "base": "casual",
+    "women": 1,
+    "height": [
+      1.62,
+      1.621
+    ],
+    "palette": [
+      "#5a6a5a",
+      "#3a2a22"
+    ],
+    "accents": [
+      "#a87a3a"
+    ],
+    "patterns": {},
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Mabel Rook",
+        "weight": 1
+      }
+    ],
+    "slots": {
+      "hair": {
+        "bun": 1
+      },
+      "beard": {
+        "none": 1
+      },
+      "head": {
+        "none": 1
+      },
+      "top": {
+        "longsleeve": 1
+      },
+      "armor": {
+        "waistcoat": 1
+      },
+      "bottom": {
+        "skirt": 1
+      },
+      "feet": {
+        "boots": 1
+      },
+      "hands": {
+        "none": 1
+      },
+      "mask": {
+        "none": 1
+      },
+      "belt": {
+        "belt": 1
+      },
+      "back": {
+        "none": 1
+      },
+      "neck": {
+        "scarf": 1
+      },
+      "prop": {
+        "none": 1
+      }
+    },
+    "skins": [
+      "#c68a64"
+    ],
+    "hairColors": [
+      "#5a5048"
+    ]
+  }
+}

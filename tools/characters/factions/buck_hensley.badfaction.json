@@ -1,0 +1,82 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_buck_hensley",
+  "faction": {
+    "label": "Buck Hensley",
+    "blurb": "Blackwater NPC",
+    "base": "casual",
+    "women": 0,
+    "height": [
+      1.92,
+      1.9209999999999998
+    ],
+    "palette": [
+      "#9a1e1e",
+      "#2a3a5a"
+    ],
+    "accents": [
+      "#1a1a1a"
+    ],
+    "patterns": {
+      "top": {
+        "plaid": 1
+      }
+    },
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Buck Hensley",
+        "weight": 1
+      }
+    ],
+    "slots": {
+      "hair": {
+        "short": 1
+      },
+      "beard": {
+        "full": 1
+      },
+      "head": {
+        "beanie": 1
+      },
+      "top": {
+        "longsleeve": 1
+      },
+      "bottom": {
+        "pants": 1
+      },
+      "feet": {
+        "boots": 1
+      },
+      "hands": {
+        "gloves": 1
+      },
+      "mask": {
+        "none": 1
+      },
+      "armor": {
+        "none": 1
+      },
+      "belt": {
+        "belt": 1
+      },
+      "back": {
+        "none": 1
+      },
+      "neck": {
+        "none": 1
+      },
+      "prop": {
+        "none": 1
+      }
+    },
+    "skins": [
+      "#d8a07a"
+    ],
+    "hairColors": [
+      "#5a2a14"
+    ]
+  }
+}

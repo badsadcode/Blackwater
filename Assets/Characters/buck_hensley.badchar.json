@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "Buck Hensley Vertex",
+  "seed": 6,
+  "style": "chibi",
+  "theme": "casual",
+  "body": {
+    "race": "human",
+    "shape": {},
+    "height": 1.22,
+    "gender": 0.071,
+    "muscle": 0.148,
+    "fat": 0.106,
+    "headScale": 0.958,
+    "roundness": 0.596,
+    "legLength": 0.035,
+    "skin": "#d8a07a"
+  },
+  "face": {
+    "eyes": "tall",
+    "iris": "#7a8a9a",
+    "mouth": "grin",
+    "brows": "none",
+    "browColor": "#5a2a14",
+    "blush": true,
+    "nose": true,
+    "ears": false
+  },
+  "outfit": {
+    "hair": {
+      "id": "short",
+      "color": "#5a2a14",
+      "color2": "#5a2a14"
+    },
+    "beard": {
+      "id": "full",
+      "color": "#5a2a14",
+      "color2": "#5a2a14"
+    },
+    "head": {
+      "id": "beanie",
+      "color": "#2a3a5a",
+      "color2": "#1a1a1a"
+    },
+    "mask": {
+      "id": "none",
+      "color": "#2a3a5a",
+      "color2": "#1a1a1a"
+    },
+    "top": {
+      "id": "longsleeve",
+      "color": "#9a1e1e",
+      "color2": "#2a3a5a",
+      "pattern": "plaid"
+    },
+    "bottom": {
+      "id": "pants",
+      "color": "#9a1e1e",
+      "color2": "#1a1a1a"
+    },
+    "legs": {
+      "id": "none",
+      "color": "#9a1e1e",
+      "color2": "#1a1a1a"
+    },
+    "feet": {
+      "id": "boots",
+      "color": "#9a1e1e",
+      "color2": "#1a1a1a"
+    },
+    "hands": {
+      "id": "gloves",
+      "color": "#9a1e1e",
+      "color2": "#1a1a1a"
+    },
+    "armor": {
+      "id": "none",
+      "color": "#9a1e1e",
+      "color2": "#1a1a1a"
+    },
+    "belt": {
+      "id": "belt",
+      "color": "#9a1e1e",
+      "color2": "#1a1a1a"
+    },
+    "back": {
+      "id": "none",
+      "color": "#9a1e1e",
+      "color2": "#1a1a1a"
+    },
+    "neck": {
+      "id": "none",
+      "color": "#2a3a5a",
+      "color2": "#1a1a1a"
+    },
+    "prop": {
+      "id": "none",
+      "color": "#7a5532",
+      "color2": "#555a60"
+    }
+  },
+  "rig": {
+    "restPose": "T"
+  },
+  "mesh": {
+    "detail": "high",
+    "shading": "smooth",
+    "morphs": false,
+    "upperLayers": false,
+    "splitGarments": false,
+    "lods": false,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave",
+      "WalkOld",
+      "IdleOld",
+      "IdleTired",
+      "IdleNervous",
+      "IdleConfident",
+      "AxeChop",
+      "Hammer",
+      "FishCast",
+      "FishIdle",
+      "SitIdle",
+      "Drink",
+      "Talk",
+      "CrossArms",
+      "Listen",
+      "HandsInPockets",
+      "LeanWall",
+      "Point",
+      "Shrug",
+      "Clap",
+      "Yawn",
+      "ScratchHead",
+      "CheckWatch",
+      "Read",
+      "CarryLantern",
+      "WarmHands",
+      "Surrender",
+      "HitTorsoFront"
+    ]
+  },
+  "faction": {
+    "id": "bw_buck_hensley",
+    "role": "npc"
+  }
+}

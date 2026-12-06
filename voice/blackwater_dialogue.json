@@ -1,0 +1,1481 @@
+{
+  "lines": [
+    {
+      "lineId": "earl_boggins_intro_1",
+      "character": "earl_boggins",
+      "text": "There you are! Got my letter, then. Good. I was starting to think the swamp ate the mailman again.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_intro_2",
+      "character": "earl_boggins",
+      "text": "Name's Earl. I fix boats. Used to sell 'em too, until the last fella I sold one to went out past the reeds and never came back.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_intro_3",
+      "character": "earl_boggins",
+      "text": "Not the boat's fault. Mostly.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_intro_4",
+      "character": "earl_boggins",
+      "text": "That's her, at the dock. She's a good boat. Mostly waterproof. Which, around here, is considered a premium feature.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_q_mostly_waterproof_offer_1",
+      "character": "earl_boggins",
+      "text": "Thing is, my toolbox went down with my old skiff, just along the shore from here. Can't upgrade nothing without it.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_q_mostly_waterproof_offer_2",
+      "character": "earl_boggins",
+      "text": "Take her out, find the wreck, bring the box back. Wheel's in the cabin. E to grab it, W and S for the throttle.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_q_mostly_waterproof_accept_1",
+      "character": "earl_boggins",
+      "text": "Good. If something bites the boat, shoot it. If something bites you, I recommend screaming. That's about the extent of my medical training.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_q_mostly_waterproof_decline_1",
+      "character": "earl_boggins",
+      "text": "Suit yourself. The toolbox ain't going anywhere. It's underwater.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_q_mostly_waterproof_waiting_1",
+      "character": "earl_boggins",
+      "text": "Skiff's along the shore, east of the outpost. Look for the bit of boat that's sticking out of the water at a sad angle.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_q_mostly_waterproof_complete_1",
+      "character": "earl_boggins",
+      "text": "My toolbox! You absolute peach.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_q_mostly_waterproof_complete_2",
+      "character": "earl_boggins",
+      "text": "Workbench on your boat should work now. Bring scrap, and she'll get faster, tougher and louder. Mostly louder.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_q_mostly_waterproof_complete_3",
+      "character": "earl_boggins",
+      "text": "And, er. On the way back. Did you see anything? In the water? Something big?",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_q_mostly_waterproof_complete_4",
+      "character": "earl_boggins",
+      "text": "No? Good. Keep it that way. Go see the sheriff at Warden's Station, northwest of here. He'll explain. Badly, but he'll explain.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_m_flag_met_miremaw_1",
+      "character": "earl_boggins",
+      "text": "So you saw it. Now you know why the rent's so cheap around here.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_m_done_resonance_1",
+      "character": "earl_boggins",
+      "text": "Folks are saying you're gonna go and fight that thing. On purpose. I'll put the kettle on for when you get back. Two kettles. Just in case.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_chatter_1_1",
+      "character": "earl_boggins",
+      "text": "Bring me scrap and I'll... actually, the workbench does that now. I'm basically retired. Feels terrible.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_chatter_2_1",
+      "character": "earl_boggins",
+      "text": "I'd come with you, but my knees are older than most of the trees out there.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_chatter_3_1",
+      "character": "earl_boggins",
+      "text": "Rule one of Blackwater: never swim. Rule two: see rule one, but louder.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "earl_boggins_ending_1",
+      "character": "earl_boggins",
+      "text": "You killed it. You actually killed it. I'm gonna have to start charging proper rent now.",
+      "set": "delta_outpost",
+      "notes": "old Louisiana boat mechanic; warm, gravelly, unhurried, bone-dry humour"
+    },
+    {
+      "lineId": "sheriff_pickett_intro_1",
+      "character": "sheriff_pickett",
+      "text": "Hold it right there. State your business. Actually, never mind, I can't arrest anyone anyway. No handcuffs. Long story.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_intro_2",
+      "character": "sheriff_pickett",
+      "text": "Dwayne Pickett. Sheriff. Self-appointed, but the county ain't complained. The county ain't said anything in eleven years. Neither has my salary.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_intro_3",
+      "character": "sheriff_pickett",
+      "text": "Officially, there ain't no monster. Unofficially, it's eaten three deputies and my barbecue.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_q_law_and_disorder_offer_1",
+      "character": "sheriff_pickett",
+      "text": "Last month I went up to the church ruins to investigate a noise. The noise investigated me back.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_q_law_and_disorder_offer_2",
+      "character": "sheriff_pickett",
+      "text": "I may have left my equipment crate there during what I'd describe as a tactical retreat. Bring it back and I'll give you something to bolt onto that boat.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_q_law_and_disorder_accept_1",
+      "character": "sheriff_pickett",
+      "text": "Good. The church is west of here, up the narrow channel. Sister Agnes is still there. She's scarier than the monster. Don't tell her I said that.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_q_law_and_disorder_decline_1",
+      "character": "sheriff_pickett",
+      "text": "Fair enough. I wouldn't go either.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_q_law_and_disorder_waiting_1",
+      "character": "sheriff_pickett",
+      "text": "Crate's in the churchyard, if the crows ain't moved it.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_q_law_and_disorder_complete_1",
+      "character": "sheriff_pickett",
+      "text": "My crate! And everything's still in it. Even the paperwork.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_q_law_and_disorder_complete_2",
+      "character": "sheriff_pickett",
+      "text": "I'd arrest that thing, you know. But the paperwork would be ridiculous.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_q_law_and_disorder_complete_3",
+      "character": "sheriff_pickett",
+      "text": "Here, take these armour plans. Bolt some steel on that boat. The creature hates steel. Well, it hates it less than it likes you.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_m_flag_met_miremaw_1",
+      "character": "sheriff_pickett",
+      "text": "You saw it? Write it down. I've been keeping a file. It's mostly drawings. They're mostly teeth.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_m_done_scientific_misconduct_1",
+      "character": "sheriff_pickett",
+      "text": "A laboratory made it? I knew it. I KNEW it. Well, I suspected it. Well, I suspected the Bensons. But this is close.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_chatter_1_1",
+      "character": "sheriff_pickett",
+      "text": "Stay out of the water. That's not legal advice. That's survival advice.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_chatter_2_1",
+      "character": "sheriff_pickett",
+      "text": "I've been sheriff so long I've forgotten what the badge looks like. Lost it in the swamp, see. Something's wearing it now.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_chatter_3_1",
+      "character": "sheriff_pickett",
+      "text": "Crime rate's down ninety percent. Mostly because the criminals got eaten.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sheriff_pickett_ending_1",
+      "character": "sheriff_pickett",
+      "text": "Case closed. First case I ever closed. Feels good. I might do another one.",
+      "set": "wardens_station",
+      "notes": "self-appointed small-town sheriff; East Texas drawl, tired authority, deadpan"
+    },
+    {
+      "lineId": "sister_agnes_intro_1",
+      "character": "sister_agnes",
+      "text": "You're standing on consecrated ground with muddy boots. I'll allow it. This once.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_intro_2",
+      "character": "sister_agnes",
+      "text": "I am Sister Agnes. I have tended this church for forty years. The roof left twenty years ago. I stayed.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_intro_3",
+      "character": "sister_agnes",
+      "text": "The Lord works in mysterious ways. That thing in the water works in considerably less mysterious ways. Mostly biting.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_q_holy_mackerel_offer_1",
+      "character": "sister_agnes",
+      "text": "There is something growing in the crypt. Black. Soft. Warm. It was not there at Easter.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_q_holy_mackerel_offer_2",
+      "character": "sister_agnes",
+      "text": "Go down, take a piece of it, and bring it to me. I would go myself, but I am seventy-eight and it would be undignified.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_q_holy_mackerel_accept_1",
+      "character": "sister_agnes",
+      "text": "The crypt is under the chapel. Take a light. And do not touch it with your bare hands. I did. My hands have been humming hymns ever since.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_q_holy_mackerel_decline_1",
+      "character": "sister_agnes",
+      "text": "Then pray it stays down there.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_q_holy_mackerel_waiting_1",
+      "character": "sister_agnes",
+      "text": "The crypt. Under the chapel. It is not getting any smaller.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_q_holy_mackerel_complete_1",
+      "character": "sister_agnes",
+      "text": "Hm. That is not of God. That is not of anything I recognise, and I recognise most things.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_q_holy_mackerel_complete_2",
+      "character": "sister_agnes",
+      "text": "People here say the creature is a punishment. I have read the book cover to cover. Nothing in it is this rude.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_q_holy_mackerel_complete_3",
+      "character": "sister_agnes",
+      "text": "Take it to Milton Graves at the old plantation. He's a paranoid little man, but he reads. Occasionally he is right.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_m_done_scientific_misconduct_1",
+      "character": "sister_agnes",
+      "text": "So it was men in white coats, not the Almighty. I am relieved. And furious. Mostly furious.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_chatter_1_1",
+      "character": "sister_agnes",
+      "text": "I do not fear the beast. The beast and I have an understanding. It stays in the water and I do not go in there with a broom.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_chatter_2_1",
+      "character": "sister_agnes",
+      "text": "Sit if you like. The pews are wet. Everything is wet. Suffering builds character.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_chatter_3_1",
+      "character": "sister_agnes",
+      "text": "Say your prayers. Then say them faster. Then row.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "sister_agnes_ending_1",
+      "character": "sister_agnes",
+      "text": "You did a righteous thing. A loud, violent, righteous thing. Go in peace. Wipe your boots.",
+      "set": "church_ruins",
+      "notes": "78-year-old nun; crisp, clipped, stern, unflappable; jokes delivered with zero smile"
+    },
+    {
+      "lineId": "walter_mcgraw_intro_1",
+      "character": "walter_mcgraw",
+      "text": "Customer! Haven't had one of those since the saw blade incident. The second one.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_intro_2",
+      "character": "walter_mcgraw",
+      "text": "Walter McGraw. People ask why they call me Two Fingers. That's between me and the Occupational Safety Administration.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_intro_3",
+      "character": "walter_mcgraw",
+      "text": "If it's got an engine, I can make it faster. If it hasn't got an engine, I can put one in. Ask the outhouse.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_q_industrial_strength_offer_1",
+      "character": "walter_mcgraw",
+      "text": "That boat of yours. I can hear it from here. It sounds sad.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_q_industrial_strength_offer_2",
+      "character": "walter_mcgraw",
+      "text": "Old mill shed has a full set of high-compression parts. Fetch 'em, and I'll draw you plans for a proper engine.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_q_industrial_strength_accept_1",
+      "character": "walter_mcgraw",
+      "text": "More horsepower? Sure. The engine might explode, but it'll explode much faster.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_q_industrial_strength_decline_1",
+      "character": "walter_mcgraw",
+      "text": "Your loss. Literally, if that thing chases you.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_q_industrial_strength_waiting_1",
+      "character": "walter_mcgraw",
+      "text": "Shed's just past the saw house. Mind the blade. It still spins sometimes. Nobody's sure why.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_q_industrial_strength_complete_1",
+      "character": "walter_mcgraw",
+      "text": "Beautiful. Look at these pistons. Here's your plans. Speed upgrades, all the way up. Just keep your fingers clear. Learn from my... well. You know.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_q_the_negotiator_offer_1",
+      "character": "walter_mcgraw",
+      "text": "Heard the lab folks built a weapon they called The Negotiator. Took it apart and hid the bits when they evacuated.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_q_the_negotiator_offer_2",
+      "character": "walter_mcgraw",
+      "text": "Barrel's at the Research Facility. Capacitors at the Marsh Lab. Trigger at Warden's Station. Bring all three and I'll put it on your boat.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_q_the_negotiator_accept_1",
+      "character": "walter_mcgraw",
+      "text": "That's the spirit. Bring gloves. Bring more gloves than you think.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_q_the_negotiator_decline_1",
+      "character": "walter_mcgraw",
+      "text": "Suit yourself. It's just the most powerful thing in the county, is all.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_q_the_negotiator_waiting_1",
+      "character": "walter_mcgraw",
+      "text": "Three bits. Barrel, capacitors, trigger. Don't lick any of 'em.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_q_the_negotiator_complete_1",
+      "character": "walter_mcgraw",
+      "text": "There she is. The Negotiator. Point it at the problem and the problem stops negotiating.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_chatter_1_1",
+      "character": "walter_mcgraw",
+      "text": "Ever lost a finger? Don't. Zero stars.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_chatter_2_1",
+      "character": "walter_mcgraw",
+      "text": "That engine of yours knocks. Could be the timing. Could be something knocking from underneath. Probably the timing.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_chatter_3_1",
+      "character": "walter_mcgraw",
+      "text": "I count my fingers every morning. Still two. Good start to the day.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "walter_mcgraw_ending_1",
+      "character": "walter_mcgraw",
+      "text": "You blew it up? With MY upgrades? I'm putting that on a sign.",
+      "set": "sawmill",
+      "notes": "cheerful sawmill engineer; Appalachian twang, fast, chipper about terrible accidents"
+    },
+    {
+      "lineId": "delilah_crowe_intro_1",
+      "character": "delilah_crowe",
+      "text": "Shh! You'll scare the fish. Oh, never mind, there aren't any. Something ate them.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_intro_2",
+      "character": "delilah_crowe",
+      "text": "Delilah Crowe. Best angler in Blackwater County. Also the only angler in Blackwater County, as of March.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_intro_3",
+      "character": "delilah_crowe",
+      "text": "Monster? That's a fish. And I'll thank you not to exaggerate the size of my competition.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_q_gone_fishing_offer_1",
+      "character": "delilah_crowe",
+      "text": "I hooked it once. Lost the rod, the boat, and most of my enthusiasm.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_q_gone_fishing_offer_2",
+      "character": "delilah_crowe",
+      "text": "My experimental harpoon is still on that boat. What's left of it is near the North Docks. Bring it back and it's yours. I'll even show you which end goes in the fish.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_q_gone_fishing_accept_1",
+      "character": "delilah_crowe",
+      "text": "Ha! Finally, someone with sense. Or no sense. Either works.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_q_gone_fishing_decline_1",
+      "character": "delilah_crowe",
+      "text": "Coward. Respectfully.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_q_gone_fishing_waiting_1",
+      "character": "delilah_crowe",
+      "text": "North Docks. My boat's the one that's mostly not a boat any more.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_q_gone_fishing_complete_1",
+      "character": "delilah_crowe",
+      "text": "My baby! The Swamp Poker. Mount it on your boat and give that fish a piercing. Don't you dare call it a monster while you do.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_m_flag_met_miremaw_1",
+      "character": "delilah_crowe",
+      "text": "You saw it up close? How big? No, don't tell me. I'll say it was smaller. Helps me sleep.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_chatter_1_1",
+      "character": "delilah_crowe",
+      "text": "Fish, fish, fish. Big fish. Biggest fish. My fish.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_chatter_2_1",
+      "character": "delilah_crowe",
+      "text": "Twenty years I've been fishing these waters. Twenty years of it fishing me back.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_chatter_3_1",
+      "character": "delilah_crowe",
+      "text": "If you see it, tell it Delilah says hello. And that I want my rod back.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "delilah_crowe_ending_1",
+      "character": "delilah_crowe",
+      "text": "Biggest catch in county history. You're welcome to the credit. I'll be telling everyone it was me, mind.",
+      "set": "fishery",
+      "notes": "fiercely competitive fisherwoman; Gulf Coast drawl, brash, proud, in denial"
+    },
+    {
+      "lineId": "milton_graves_intro_1",
+      "character": "milton_graves",
+      "text": "Who sent you? Was it the company? Tell them I've moved. Tell them I'm dead. Tell them I've moved and then died.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_intro_2",
+      "character": "milton_graves",
+      "text": "Oh. You're not from the company. Sorry. Milton Graves, historian. Unofficial. The official ones left.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_intro_3",
+      "character": "milton_graves",
+      "text": "They said I was crazy. Then the swamp ate their house. Nobody's apologised.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_q_definitely_not_haunted_offer_1",
+      "character": "milton_graves",
+      "text": "That sample from the church. Black growth, warm to the touch. I've seen it in a drawing. In a ledger. In this house.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_q_definitely_not_haunted_offer_2",
+      "character": "milton_graves",
+      "text": "The Founders' Ledger is in the basement. I'd fetch it, but the basement is haunted. No, it isn't. Definitely not. Go and check.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_q_definitely_not_haunted_accept_1",
+      "character": "milton_graves",
+      "text": "Excellent. If you hear whispering, that's just the pipes. The pipes whisper. Old houses.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_q_definitely_not_haunted_decline_1",
+      "character": "milton_graves",
+      "text": "I understand. I've been not going down there for six years.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_q_definitely_not_haunted_waiting_1",
+      "character": "milton_graves",
+      "text": "The basement. Under the main house. Don't read anything written on the walls. Or do. I'm not your mother.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_q_definitely_not_haunted_complete_1",
+      "character": "milton_graves",
+      "text": "Yes! Look. Land purchases, every acre of the swamp. Blackwater Chemical Company. And here, a facility in the north marsh.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_q_definitely_not_haunted_complete_2",
+      "character": "milton_graves",
+      "text": "Every disaster in this county connects. I've been saying it for years. Occasionally I'm correct. Today, I am extremely correct.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_q_definitely_not_haunted_complete_3",
+      "character": "milton_graves",
+      "text": "There's a scientist still up at the Research Facility. Finch. Ask her what Project Miremaw was. Watch her face when you do.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_chatter_1_1",
+      "character": "milton_graves",
+      "text": "Did you know this county has had nine mayors? Seven were eaten. One moved to Ohio, which is worse.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_chatter_2_1",
+      "character": "milton_graves",
+      "text": "Coincidences are just conspiracies that haven't been caught yet.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_chatter_3_1",
+      "character": "milton_graves",
+      "text": "I keep a map of everything suspicious in the county. It's just the map now. All of it is suspicious.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "milton_graves_ending_1",
+      "character": "milton_graves",
+      "text": "Destroyed? Officially, then, there's no monster again. Which is exactly what they'd want me to think. I'll keep an eye on things.",
+      "set": "plantation",
+      "notes": "paranoid amateur historian; Southern gentleman gone nervous, quick, hushed, conspiratorial"
+    },
+    {
+      "lineId": "vernon_intro_1",
+      "character": "vernon",
+      "text": "Whoa, whoa. We ain't doing nothing. We're just two honest businessmen, standing on a dock, being honest.",
+      "set": "north_docks",
+      "notes": "small-time smuggler; Cajun-tinged, fast-talking, defensive, exasperated with Clyde"
+    },
+    {
+      "lineId": "vernon_intro_2",
+      "character": "clyde",
+      "text": "Very honest.",
+      "set": "north_docks",
+      "notes": "Vernon's partner; slow, earnest, dim but sincere, soft Cajun drawl"
+    },
+    {
+      "lineId": "vernon_intro_3",
+      "character": "vernon",
+      "text": "Shut up, Clyde.",
+      "set": "north_docks",
+      "notes": "small-time smuggler; Cajun-tinged, fast-talking, defensive, exasperated with Clyde"
+    },
+    {
+      "lineId": "vernon_q_missing_shipment_offer_1",
+      "character": "vernon",
+      "text": "Clyde lost the shipment.",
+      "set": "north_docks",
+      "notes": "small-time smuggler; Cajun-tinged, fast-talking, defensive, exasperated with Clyde"
+    },
+    {
+      "lineId": "vernon_q_missing_shipment_offer_2",
+      "character": "clyde",
+      "text": "The shipment was eaten.",
+      "set": "north_docks",
+      "notes": "Vernon's partner; slow, earnest, dim but sincere, soft Cajun drawl"
+    },
+    {
+      "lineId": "vernon_q_missing_shipment_offer_3",
+      "character": "vernon",
+      "text": "That's a kind of losing.",
+      "set": "north_docks",
+      "notes": "small-time smuggler; Cajun-tinged, fast-talking, defensive, exasperated with Clyde"
+    },
+    {
+      "lineId": "vernon_q_missing_shipment_offer_4",
+      "character": "vernon",
+      "text": "Anyway. It went in the water by the lighthouse. Get it back and you can have Betty. She's a heavy machine gun. Don't ask where we got her.",
+      "set": "north_docks",
+      "notes": "small-time smuggler; Cajun-tinged, fast-talking, defensive, exasperated with Clyde"
+    },
+    {
+      "lineId": "vernon_q_missing_shipment_accept_1",
+      "character": "clyde",
+      "text": "Thank you. Seriously. He's been yelling at me for a week.",
+      "set": "north_docks",
+      "notes": "Vernon's partner; slow, earnest, dim but sincere, soft Cajun drawl"
+    },
+    {
+      "lineId": "vernon_q_missing_shipment_decline_1",
+      "character": "clyde",
+      "text": "See, nobody wants to go near the lighthouse.",
+      "set": "north_docks",
+      "notes": "Vernon's partner; slow, earnest, dim but sincere, soft Cajun drawl"
+    },
+    {
+      "lineId": "vernon_q_missing_shipment_waiting_1",
+      "character": "vernon",
+      "text": "Lighthouse. Cargo. Shore. Why are you still here?",
+      "set": "north_docks",
+      "notes": "small-time smuggler; Cajun-tinged, fast-talking, defensive, exasperated with Clyde"
+    },
+    {
+      "lineId": "vernon_q_missing_shipment_complete_1",
+      "character": "vernon",
+      "text": "Our cargo! Ain't nobody opened it, right? Good. Don't.",
+      "set": "north_docks",
+      "notes": "small-time smuggler; Cajun-tinged, fast-talking, defensive, exasperated with Clyde"
+    },
+    {
+      "lineId": "vernon_q_missing_shipment_complete_2",
+      "character": "clyde",
+      "text": "Here's Betty. She's loud. She's hot. Treat her nice.",
+      "set": "north_docks",
+      "notes": "Vernon's partner; slow, earnest, dim but sincere, soft Cajun drawl"
+    },
+    {
+      "lineId": "vernon_q_missing_shipment_complete_3",
+      "character": "vernon",
+      "text": "Clyde, we talked about describing the gun like that.",
+      "set": "north_docks",
+      "notes": "small-time smuggler; Cajun-tinged, fast-talking, defensive, exasperated with Clyde"
+    },
+    {
+      "lineId": "vernon_chatter_1_1",
+      "character": "vernon",
+      "text": "Clyde says the monster's a myth. Clyde also says the moon is a lamp.",
+      "set": "north_docks",
+      "notes": "small-time smuggler; Cajun-tinged, fast-talking, defensive, exasperated with Clyde"
+    },
+    {
+      "lineId": "vernon_chatter_1_2",
+      "character": "clyde",
+      "text": "It's a big lamp.",
+      "set": "north_docks",
+      "notes": "Vernon's partner; slow, earnest, dim but sincere, soft Cajun drawl"
+    },
+    {
+      "lineId": "vernon_chatter_2_1",
+      "character": "vernon",
+      "text": "We're in import-export. Mostly export. Mostly into the water, by accident.",
+      "set": "north_docks",
+      "notes": "small-time smuggler; Cajun-tinged, fast-talking, defensive, exasperated with Clyde"
+    },
+    {
+      "lineId": "vernon_chatter_3_1",
+      "character": "clyde",
+      "text": "Vernon owes me four dollars.",
+      "set": "north_docks",
+      "notes": "Vernon's partner; slow, earnest, dim but sincere, soft Cajun drawl"
+    },
+    {
+      "lineId": "vernon_chatter_3_2",
+      "character": "vernon",
+      "text": "Clyde owes me a boat.",
+      "set": "north_docks",
+      "notes": "small-time smuggler; Cajun-tinged, fast-talking, defensive, exasperated with Clyde"
+    },
+    {
+      "lineId": "vernon_ending_1",
+      "character": "vernon",
+      "text": "Dead? So business can go back to normal?",
+      "set": "north_docks",
+      "notes": "small-time smuggler; Cajun-tinged, fast-talking, defensive, exasperated with Clyde"
+    },
+    {
+      "lineId": "vernon_ending_2",
+      "character": "clyde",
+      "text": "Our business was never normal, Vernon.",
+      "set": "north_docks",
+      "notes": "Vernon's partner; slow, earnest, dim but sincere, soft Cajun drawl"
+    },
+    {
+      "lineId": "dr_finch_intro_1",
+      "character": "dr_finch",
+      "text": "Oh! A visitor. Excellent. I mean, terrible, it's not safe. I mean, excellent. I've had no one to talk to but the centrifuge.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_intro_2",
+      "character": "dr_finch",
+      "text": "Dr. Penelope Finch, senior researcher. Well. Sole researcher. Everyone else was... reassigned. By the creature. To its stomach.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_intro_3",
+      "character": "dr_finch",
+      "text": "We prefer the term unexpected biological enlargement.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_scientific_misconduct_offer_1",
+      "character": "dr_finch",
+      "text": "You have the Founders' Ledger? Then you know about Project Miremaw. Yes. Fine. It was us. Technically.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_scientific_misconduct_offer_2",
+      "character": "dr_finch",
+      "text": "Technically, the experiment was successful. The containment building was considerably less successful.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_scientific_misconduct_offer_3",
+      "character": "dr_finch",
+      "text": "The Phase 3 documents are at the Marsh Laboratory. If I'm going to stop it, I need them. If I'm going to be sued, I need them more.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_scientific_misconduct_accept_1",
+      "character": "dr_finch",
+      "text": "Thank you. The lab is east, past the fishery. It's in the red zone on the map. That's not a decorative colour.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_scientific_misconduct_decline_1",
+      "character": "dr_finch",
+      "text": "That's fair. I also wouldn't go. I didn't go. Hence all this.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_scientific_misconduct_waiting_1",
+      "character": "dr_finch",
+      "text": "Marsh Laboratory. Phase 3 documents. Grey binder. Possibly slightly chewed.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_scientific_misconduct_complete_1",
+      "character": "dr_finch",
+      "text": "Yes, yes, yes. Here. The organism responds to resonance. Three cores were built to calm it. Calming it did not go well.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_scientific_misconduct_complete_2",
+      "character": "dr_finch",
+      "text": "But if all three cores run together at the Marsh Laboratory, they won't calm it. They'll call it. And then you'll be waiting.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_resonance_offer_1",
+      "character": "dr_finch",
+      "text": "The three cores are scattered. Amber at the mine. Green, here at the facility. Red, last seen at the logging camp. Bring all three back to me.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_resonance_accept_1",
+      "character": "dr_finch",
+      "text": "Carry them gently. They hum. If they start humming louder, that's normal. If they start singing, run.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_resonance_decline_1",
+      "character": "dr_finch",
+      "text": "Take your time. The creature will be very patient. Patiently eating.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_resonance_waiting_1",
+      "character": "dr_finch",
+      "text": "Mine, facility, logging camp. Three cores, three colours, three chances to be eaten.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_resonance_complete_1",
+      "character": "dr_finch",
+      "text": "All three! They're harmonising. That's either very good or very bad. Upgrade your boat. Upgrade it twice. Then come back to me.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_shocking_development_offer_1",
+      "character": "dr_finch",
+      "text": "There was an experimental generator moved to the old mine before the evacuation. Bring it back and I'll turn it into a weapon. It slows the organism down. Electrically.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_shocking_development_accept_1",
+      "character": "dr_finch",
+      "text": "Wear rubber boots. Or, failing that, regret.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_shocking_development_decline_1",
+      "character": "dr_finch",
+      "text": "Of course. Electricity is frightening. Unlike everything else here.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_shocking_development_waiting_1",
+      "character": "dr_finch",
+      "text": "The mine. Southeast. In the red zone, again. I'm sorry about the zoning.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_shocking_development_complete_1",
+      "character": "dr_finch",
+      "text": "Perfect. I've wired it into a mount for your boat. I call it the Shocker. I wanted to call it the Bioelectric Neuromuscular Inhibitor, but nobody would let me.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_final_hunt_offer_1",
+      "character": "dr_finch",
+      "text": "This is it. Take the cores to the Marsh Laboratory dock and switch on the array.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_final_hunt_offer_2",
+      "character": "dr_finch",
+      "text": "It will come. It will be angry. It will be the biggest it has ever been. Please be very, very upgraded.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_final_hunt_accept_1",
+      "character": "dr_finch",
+      "text": "Good luck. If it works, I'll put your name on the paper. Second author. Fine. First author.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_final_hunt_decline_1",
+      "character": "dr_finch",
+      "text": "Yes. Prepare. Upgrade. Pray, even. Sister Agnes says it helps a bit.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_final_hunt_waiting_1",
+      "character": "dr_finch",
+      "text": "The array is at the Marsh Laboratory dock. Switch it on. Then shoot everything that moves. Except me.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_q_final_hunt_complete_1",
+      "character": "dr_finch",
+      "text": "You did it. The Miremaw is gone. Officially, I'll call it a successful termination of the study.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_chatter_1_1",
+      "character": "dr_finch",
+      "text": "Do you know what a resonance cascade is? Neither do I. I just say it in grant applications.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_chatter_2_1",
+      "character": "dr_finch",
+      "text": "I've rewritten the incident report forty times. Every version ends with 'and then it ate the incident report'.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_chatter_3_1",
+      "character": "dr_finch",
+      "text": "Fascinating creature. Horrible, but fascinating. Mostly horrible.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "dr_finch_ending_1",
+      "character": "dr_finch",
+      "text": "I'm going to write a paper. Then a book. Then a confession. In that order.",
+      "set": "research",
+      "notes": "flustered lab scientist; educated, non-Southern, rapid, euphemistic, nervous laugh energy"
+    },
+    {
+      "lineId": "old_lenny_intro_1",
+      "character": "old_lenny",
+      "text": "Evening. Or morning. Hard to tell since the light went out.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_intro_2",
+      "character": "old_lenny",
+      "text": "Name's Lenny. Kept this lighthouse fifty years. Kept it on, mostly. Then it went off, and the creature started coming closer. I think it likes the dark.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_intro_3",
+      "character": "old_lenny",
+      "text": "I understand it, see. I know what it's thinking.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_intro_4",
+      "character": "old_lenny",
+      "text": "It don't like Tuesdays.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_q_light_at_the_end_offer_1",
+      "character": "old_lenny",
+      "text": "Why Tuesdays? Neither do I. We understand each other.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_q_light_at_the_end_offer_2",
+      "character": "old_lenny",
+      "text": "Thing is, I need a bulb. Big one. Mabel in Cypress Town has one in her store shed, if she ain't sold it. Bring it up and we'll light her again.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_q_light_at_the_end_accept_1",
+      "character": "old_lenny",
+      "text": "Good. And when she's lit, I'll show you how to rig a searchlight on that boat. Shine it in the creature's eyes. It hates that. So do I.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_q_light_at_the_end_decline_1",
+      "character": "old_lenny",
+      "text": "I'll wait. I'm good at waiting. Fifty years of practice.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_q_light_at_the_end_waiting_1",
+      "character": "old_lenny",
+      "text": "Bulb's in Mabel's store shed. Then up the tower. Lamp room's at the top. Mind the stairs, three of them are imaginary.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_q_light_at_the_end_complete_1",
+      "character": "old_lenny",
+      "text": "Look at that. Lit up like Christmas. Here, the searchlight plans. Press L on your boat to switch it on. Point it at anything that moves.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_m_flag_met_miremaw_1",
+      "character": "old_lenny",
+      "text": "You met it. It was in a mood, wasn't it? It's always in a mood. Probably a Tuesday.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_chatter_1_1",
+      "character": "old_lenny",
+      "text": "When it goes quiet. When the frogs stop. That's when it's close. Listen for the quiet.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_chatter_2_1",
+      "character": "old_lenny",
+      "text": "It ain't evil, you know. It's just hungry. Like me. When's lunch?",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_chatter_3_1",
+      "character": "old_lenny",
+      "text": "I talk to it some nights. It don't answer. Good listener, though.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "old_lenny_ending_1",
+      "character": "old_lenny",
+      "text": "It's gone, then. Quiet now. Real quiet. I'll miss the old thing, a little. Not on Tuesdays.",
+      "set": "lighthouse",
+      "notes": "ancient lighthouse keeper; thin, creaky Cajun voice, slow, dreamy, oddly serene"
+    },
+    {
+      "lineId": "buck_hensley_intro_1",
+      "character": "buck_hensley",
+      "text": "Shh. Listen. Hear that? That one was Gerald. Gerald's probably a tree.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_intro_2",
+      "character": "buck_hensley",
+      "text": "Buck Hensley. Foreman. Of a crew. Former crew. Current crew of me.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_intro_3",
+      "character": "buck_hensley",
+      "text": "I name the noises. Helps. There's Gerald, there's Big Doris, there's the Whistler. The screaming one? That's definitely not Gerald.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_q_timber_offer_1",
+      "character": "buck_hensley",
+      "text": "My crew went into the woods a week ago to fell the old stand by the water. They didn't come back.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_q_timber_offer_2",
+      "character": "buck_hensley",
+      "text": "Their gear should still be around the camp. Yard, shed, and the log raft by the shore. Find out what happened. Please.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_q_timber_accept_1",
+      "character": "buck_hensley",
+      "text": "Thanks, friend. If you hear Big Doris, walk faster. If you hear the Whistler, run. If you hear Gerald, that's just Gerald.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_q_timber_decline_1",
+      "character": "buck_hensley",
+      "text": "Yeah. I wouldn't go either. I haven't.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_q_timber_waiting_1",
+      "character": "buck_hensley",
+      "text": "Yard, shed, log raft. Three spots. Bring back whatever you find.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_q_timber_complete_1",
+      "character": "buck_hensley",
+      "text": "Gerald's hat. So Gerald was a person. Huh. I owe that tree an apology.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_q_timber_complete_2",
+      "character": "buck_hensley",
+      "text": "Teeth marks. Clipboard says the trees hummed at night. Something's been living out here a long time.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_q_timber_complete_3",
+      "character": "buck_hensley",
+      "text": "Here. Take the crew's scrap. They'd want it to go to someone who's gonna make that thing pay.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_chatter_1_1",
+      "character": "buck_hensley",
+      "text": "That one's the Whistler. Don't whistle back. Gerald whistled back.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_chatter_2_1",
+      "character": "buck_hensley",
+      "text": "I used to fell trees. Now the trees just watch me.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_chatter_3_1",
+      "character": "buck_hensley",
+      "text": "Timber! Sorry. Habit. Nothing's falling. Probably.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "buck_hensley_ending_1",
+      "character": "buck_hensley",
+      "text": "The forest's quiet. Real quiet. Big Doris, Gerald, the Whistler... all gone. I kind of miss 'em.",
+      "set": "logging_camp",
+      "notes": "big lumberjack foreman; deep backwoods Mississippi voice, low and wary, half-whispering"
+    },
+    {
+      "lineId": "mabel_rook_intro_1",
+      "character": "mabel_rook",
+      "text": "Welcome to Rook's General Store. Open seven days a week, closed when it's feeding.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_intro_2",
+      "character": "mabel_rook",
+      "text": "Mabel Rook. I run the store, the post office, the bank, and the town. Nobody else would.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_intro_3",
+      "character": "mabel_rook",
+      "text": "We accept cash, scrap, and apologies. Mostly scrap.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_q_grandmas_breath_offer_1",
+      "character": "mabel_rook",
+      "text": "My grandmother had a weed burner. Industrial. She used it on the dandelions, and once on a tax inspector.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_q_grandmas_breath_offer_2",
+      "character": "mabel_rook",
+      "text": "It's in the shed at the old plantation, where she left it after the incident. Bring it back and bolt it on your boat. Grandma would've wanted that. Grandma would've wanted a lot of things on fire.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_q_grandmas_breath_accept_1",
+      "character": "mabel_rook",
+      "text": "Bless you. Bring it back in one piece. Grandma's breath was famous. So was her temper.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_q_grandmas_breath_decline_1",
+      "character": "mabel_rook",
+      "text": "Your call. The dandelions are winning, I'll have you know.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_q_grandmas_breath_waiting_1",
+      "character": "mabel_rook",
+      "text": "Plantation shed. Big tank, long nozzle, smells of burnt tax forms.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_q_grandmas_breath_complete_1",
+      "character": "mabel_rook",
+      "text": "Grandma's Breath! Still smells like her. Short range, hot temper. Just like the old girl.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_m_done_mostly_waterproof_1",
+      "character": "mabel_rook",
+      "text": "You're the one with Earl's boat. He came in here crying with joy about his toolbox. Bought nothing. Typical.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_m_flag_met_miremaw_1",
+      "character": "mabel_rook",
+      "text": "Don't feed the monster. We're trying to discourage repeat customers.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_chatter_1_1",
+      "character": "mabel_rook",
+      "text": "Scrap, scrap, scrap. Everybody wants scrap. You know where scrap comes from? From boats that lost.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_chatter_2_1",
+      "character": "mabel_rook",
+      "text": "Store hours are posted on the door. The door's in the swamp now. So, any time.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_chatter_3_1",
+      "character": "mabel_rook",
+      "text": "Don't feed the monster. We're trying to discourage repeat customers.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "mabel_rook_ending_1",
+      "character": "mabel_rook",
+      "text": "Monster's dead, tourists'll come back, prices go up. Lovely. Thank you, dear.",
+      "set": "cypress_town",
+      "notes": "practical shopkeeper; brisk New Orleans-ish warmth, sharp, sardonic, calls you 'dear'"
+    },
+    {
+      "lineId": "letter_1",
+      "character": "narrator",
+      "text": "To whoever answers the advertisement,",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "letter_2",
+      "character": "narrator",
+      "text": "Blackwater County requires assistance of a practical nature. Boats are disappearing. So are the people on them.",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "letter_3",
+      "character": "narrator",
+      "text": "A boat is provided. Food is provided, if you count fish. Pay is provided in scrap, which is the only currency still accepted.",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "letter_4",
+      "character": "narrator",
+      "text": "Come to Delta Outpost. Ask for Earl. Do not swim.",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "letter_5",
+      "character": "narrator",
+      "text": "Regards, E. Boggins. P.S. Seriously. Do not swim.",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "note_delta",
+      "character": "narrator",
+      "text": "Tide table (scribbled over). High tide 4:12. Low tide 10:30. Something big 2:00, 2:40, 3:15. Didn't used to be a column for that.",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "note_church",
+      "character": "narrator",
+      "text": "Parish notice. Bingo night is CANCELLED until the bingo hall is returned from the bottom of the swamp. - Sr. A.",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "note_sawmill",
+      "character": "narrator",
+      "text": "Safety sign. THIS MILL HAS GONE [ 0 ] DAYS WITHOUT AN ACCIDENT. The zero has been painted on. Permanently.",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "note_town",
+      "character": "narrator",
+      "text": "Town meeting minutes. Motion to rename the creature 'Mr. Nibbles' to reduce panic: carried 4 to 3. Panic not reduced.",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "note_lab",
+      "character": "narrator",
+      "text": "Lab log, page torn. Specimen grew 40% overnight. Requested larger tank. Request denied. Specimen has now requested larger tank itself.",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "note_mine",
+      "character": "narrator",
+      "text": "Mine shift board. Shift 1: Hank, Lou, Dale. Shift 2: Hank, Lou. Shift 3: Hank. Shift 4: (blank)",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "note_research",
+      "character": "narrator",
+      "text": "Memo. Reminder: the creature is NOT to be referred to as 'it' in official documents. Please use 'the Asset'. The Asset ate the memo board.",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "note_docks",
+      "character": "narrator",
+      "text": "Shipping manifest. 12 crates 'machine parts'. 3 crates 'definitely machine parts'. 1 crate 'Clyde do NOT open this'.",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "note_plantation",
+      "character": "narrator",
+      "text": "Survey stake label. PROPERTY OF BLACKWATER CHEMICAL CO. - SITE 7 - DRAINAGE TEST ZONE.",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    },
+    {
+      "lineId": "note_warden",
+      "character": "narrator",
+      "text": "Wanted poster. WANTED: Big Fella. Description: big. Reward: whatever's left in the county account ($4.11).",
+      "set": "narration",
+      "notes": "dry old-radio storyteller; measured, warm baritone, deadpan; reads letters and notes"
+    }
+  ]
+}

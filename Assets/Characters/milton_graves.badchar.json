@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "Milton Graves Pixel",
+  "seed": 4,
+  "style": "chibi",
+  "theme": "casual",
+  "body": {
+    "race": "human",
+    "shape": {},
+    "height": 1.181,
+    "gender": 0.173,
+    "muscle": 0.384,
+    "fat": 0.63,
+    "headScale": 1.015,
+    "roundness": 0.651,
+    "legLength": 0.002,
+    "skin": "#e8c0a0"
+  },
+  "face": {
+    "eyes": "round",
+    "iris": "#3b2a1a",
+    "mouth": "line",
+    "brows": "none",
+    "browColor": "#4a4038",
+    "blush": false,
+    "nose": false,
+    "ears": false
+  },
+  "outfit": {
+    "hair": {
+      "id": "messy",
+      "color": "#4a4038",
+      "color2": "#4a4038"
+    },
+    "beard": {
+      "id": "goatee",
+      "color": "#4a4038",
+      "color2": "#4a4038"
+    },
+    "head": {
+      "id": "bowler",
+      "color": "#d8d0c0",
+      "color2": "#6a2a2a"
+    },
+    "mask": {
+      "id": "none",
+      "color": "#d8d0c0",
+      "color2": "#6a2a2a"
+    },
+    "top": {
+      "id": "longsleeve",
+      "color": "#d8d0c0",
+      "color2": "#6a2a2a",
+      "pattern": "grime"
+    },
+    "bottom": {
+      "id": "breeches",
+      "color": "#3a2a22",
+      "color2": "#6a2a2a"
+    },
+    "legs": {
+      "id": "none",
+      "color": "#3a2a22",
+      "color2": "#6a2a2a"
+    },
+    "feet": {
+      "id": "tallboots",
+      "color": "#3a2a22",
+      "color2": "#6a2a2a"
+    },
+    "hands": {
+      "id": "none",
+      "color": "#3a2a22",
+      "color2": "#6a2a2a"
+    },
+    "armor": {
+      "id": "waistcoat",
+      "color": "#d8d0c0",
+      "color2": "#6a2a2a"
+    },
+    "belt": {
+      "id": "none",
+      "color": "#d8d0c0",
+      "color2": "#6a2a2a"
+    },
+    "back": {
+      "id": "rucksack",
+      "color": "#d8d0c0",
+      "color2": "#6a2a2a"
+    },
+    "neck": {
+      "id": "scarf",
+      "color": "#3a2a22",
+      "color2": "#6a2a2a"
+    },
+    "prop": {
+      "id": "none",
+      "color": "#6e4a2a",
+      "color2": "#555a60"
+    }
+  },
+  "rig": {
+    "restPose": "T"
+  },
+  "mesh": {
+    "detail": "high",
+    "shading": "smooth",
+    "morphs": false,
+    "upperLayers": false,
+    "splitGarments": false,
+    "lods": false,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave",
+      "WalkOld",
+      "IdleOld",
+      "IdleTired",
+      "IdleNervous",
+      "IdleConfident",
+      "AxeChop",
+      "Hammer",
+      "FishCast",
+      "FishIdle",
+      "SitIdle",
+      "Drink",
+      "Talk",
+      "CrossArms",
+      "Listen",
+      "HandsInPockets",
+      "LeanWall",
+      "Point",
+      "Shrug",
+      "Clap",
+      "Yawn",
+      "ScratchHead",
+      "CheckWatch",
+      "Read",
+      "CarryLantern",
+      "WarmHands",
+      "Surrender",
+      "HitTorsoFront"
+    ]
+  },
+  "faction": {
+    "id": "bw_milton_graves",
+    "role": "npc"
+  }
+}

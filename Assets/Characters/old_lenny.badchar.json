@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "Old Man Lenny Bonebridge",
+  "seed": 2,
+  "style": "chibi",
+  "theme": "casual",
+  "body": {
+    "race": "human",
+    "shape": {},
+    "height": 0.968,
+    "gender": 0.133,
+    "muscle": 0.072,
+    "fat": 0.089,
+    "headScale": 1.019,
+    "roundness": 0.653,
+    "legLength": 0.343,
+    "skin": "#d8a888"
+  },
+  "face": {
+    "eyes": "tall",
+    "iris": "#2a2a2a",
+    "mouth": "grin",
+    "brows": "none",
+    "browColor": "#eeeeea",
+    "blush": true,
+    "nose": true,
+    "ears": false
+  },
+  "outfit": {
+    "hair": {
+      "id": "long",
+      "color": "#eeeeea",
+      "color2": "#eeeeea"
+    },
+    "beard": {
+      "id": "full",
+      "color": "#eeeeea",
+      "color2": "#eeeeea"
+    },
+    "head": {
+      "id": "peaked",
+      "color": "#1e2a3e",
+      "color2": "#c8a040"
+    },
+    "mask": {
+      "id": "none",
+      "color": "#1e2a3e",
+      "color2": "#c8a040"
+    },
+    "top": {
+      "id": "greatcoat",
+      "color": "#1e2a3e",
+      "color2": "#2a2a30",
+      "pattern": "patched"
+    },
+    "bottom": {
+      "id": "pants",
+      "color": "#2a2a30",
+      "color2": "#c8a040"
+    },
+    "legs": {
+      "id": "none",
+      "color": "#2a2a30",
+      "color2": "#c8a040"
+    },
+    "feet": {
+      "id": "boots",
+      "color": "#1e2a3e",
+      "color2": "#c8a040"
+    },
+    "hands": {
+      "id": "none",
+      "color": "#2a2a30",
+      "color2": "#c8a040"
+    },
+    "armor": {
+      "id": "none",
+      "color": "#2a2a30",
+      "color2": "#c8a040"
+    },
+    "belt": {
+      "id": "none",
+      "color": "#2a2a30",
+      "color2": "#c8a040"
+    },
+    "back": {
+      "id": "none",
+      "color": "#2a2a30",
+      "color2": "#c8a040"
+    },
+    "neck": {
+      "id": "scarf",
+      "color": "#1e2a3e",
+      "color2": "#c8a040"
+    },
+    "prop": {
+      "id": "none",
+      "color": "#6e4a2a",
+      "color2": "#555a60"
+    }
+  },
+  "rig": {
+    "restPose": "T"
+  },
+  "mesh": {
+    "detail": "high",
+    "shading": "smooth",
+    "morphs": false,
+    "upperLayers": false,
+    "splitGarments": false,
+    "lods": false,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave",
+      "WalkOld",
+      "IdleOld",
+      "IdleTired",
+      "IdleNervous",
+      "IdleConfident",
+      "AxeChop",
+      "Hammer",
+      "FishCast",
+      "FishIdle",
+      "SitIdle",
+      "Drink",
+      "Talk",
+      "CrossArms",
+      "Listen",
+      "HandsInPockets",
+      "LeanWall",
+      "Point",
+      "Shrug",
+      "Clap",
+      "Yawn",
+      "ScratchHead",
+      "CheckWatch",
+      "Read",
+      "CarryLantern",
+      "WarmHands",
+      "Surrender",
+      "HitTorsoFront"
+    ]
+  },
+  "faction": {
+    "id": "bw_old_lenny",
+    "role": "npc"
+  }
+}

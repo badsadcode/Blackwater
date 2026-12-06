@@ -1,0 +1,82 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_delilah_crowe",
+  "faction": {
+    "label": "Delilah Crowe",
+    "blurb": "Blackwater NPC",
+    "base": "casual",
+    "women": 1,
+    "height": [
+      1.7,
+      1.7009999999999998
+    ],
+    "palette": [
+      "#d8b020",
+      "#3a4a3a"
+    ],
+    "accents": [
+      "#2a2a2a"
+    ],
+    "patterns": {
+      "bottom": {
+        "patched": 1
+      }
+    },
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Delilah Crowe",
+        "weight": 1
+      }
+    ],
+    "slots": {
+      "hair": {
+        "ponytail": 1
+      },
+      "beard": {
+        "none": 1
+      },
+      "head": {
+        "boonie": 1
+      },
+      "top": {
+        "jacket": 1
+      },
+      "bottom": {
+        "pants": 1
+      },
+      "feet": {
+        "tallboots": 1
+      },
+      "hands": {
+        "gloves": 1
+      },
+      "mask": {
+        "none": 1
+      },
+      "armor": {
+        "vest": 1
+      },
+      "belt": {
+        "belt": 1
+      },
+      "back": {
+        "none": 1
+      },
+      "neck": {
+        "none": 1
+      },
+      "prop": {
+        "none": 1
+      }
+    },
+    "skins": [
+      "#e8b896"
+    ],
+    "hairColors": [
+      "#a83a1a"
+    ]
+  }
+}

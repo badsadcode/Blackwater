@@ -1,0 +1,82 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_milton_graves",
+  "faction": {
+    "label": "Milton Graves",
+    "blurb": "Blackwater NPC",
+    "base": "casual",
+    "women": 0,
+    "height": [
+      1.7,
+      1.7009999999999998
+    ],
+    "palette": [
+      "#d8d0c0",
+      "#3a2a22"
+    ],
+    "accents": [
+      "#6a2a2a"
+    ],
+    "patterns": {
+      "top": {
+        "grime": 1
+      }
+    },
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Milton Graves",
+        "weight": 1
+      }
+    ],
+    "slots": {
+      "hair": {
+        "messy": 1
+      },
+      "beard": {
+        "goatee": 1
+      },
+      "head": {
+        "bowler": 1
+      },
+      "top": {
+        "longsleeve": 1
+      },
+      "armor": {
+        "waistcoat": 1
+      },
+      "bottom": {
+        "breeches": 1
+      },
+      "feet": {
+        "tallboots": 1
+      },
+      "hands": {
+        "none": 1
+      },
+      "mask": {
+        "none": 1
+      },
+      "belt": {
+        "none": 1
+      },
+      "back": {
+        "rucksack": 1
+      },
+      "neck": {
+        "scarf": 1
+      },
+      "prop": {
+        "none": 1
+      }
+    },
+    "skins": [
+      "#e8c0a0"
+    ],
+    "hairColors": [
+      "#4a4038"
+    ]
+  }
+}

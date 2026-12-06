@@ -1,0 +1,18 @@
+{
+  "_readme": "Boat tuning. Upgrades: level 0 is the starting boat; levels above 'free' need that category's blueprint (from a quest). Cost of level n = base + step * n^1.5 (rounded). Weapon kinds: gun (hitscan bullets), harpoon (heavy projectile), flame (short cone), shock (beam that slows), cannon (explosive shell).",
+  "upgrades": {
+    "speed":   { "label": "Engine",  "levels": 10, "free": 3, "base": 15, "step": 12, "effect": "top speed +12% and acceleration +15% per level" },
+    "armor":   { "label": "Armour",  "levels": 10, "free": 3, "base": 15, "step": 12, "effect": "damage taken -7% and max hull +15 per level" },
+    "weapons": { "label": "Weapons", "levels": 10, "free": 3, "base": 20, "step": 14, "effect": "weapon damage +12% and cooling +8% per level" }
+  },
+  "repairCostPerTenHull": 3,
+  "hull": 100,
+  "weapons": [
+    { "id": "rustbucket",      "name": "Rustbucket",       "kind": "gun",     "damage": 3,  "rate": 9,   "heatPerShot": 0.035, "cool": 0.30, "spread": 1.6, "range": 220, "desc": "Old, unreliable machine gun. Moderate damage." },
+    { "id": "betty",           "name": "Betty",            "kind": "gun",     "damage": 6,  "rate": 11,  "heatPerShot": 0.05,  "cool": 0.16, "spread": 1.1, "range": 260, "desc": "Heavy machine gun. Hits hard, cools slowly." },
+    { "id": "swamp_poker",     "name": "Swamp Poker",      "kind": "harpoon", "damage": 55, "rate": 0.8, "heatPerShot": 0.5,   "cool": 0.35, "spread": 0.2, "range": 160, "desc": "Heavy harpoon launcher. Slow, enormous impact." },
+    { "id": "grandmas_breath", "name": "Grandma's Breath", "kind": "flame",   "damage": 22, "rate": 30,  "heatPerShot": 0.012, "cool": 0.40, "spread": 9,   "range": 22,  "desc": "Short-range flamethrower. Damage per second." },
+    { "id": "shocker",         "name": "The Shocker",      "kind": "shock",   "damage": 14, "rate": 20,  "heatPerShot": 0.02,  "cool": 0.30, "spread": 0,   "range": 60,  "desc": "Electrical arc. Slows the creature while it holds." },
+    { "id": "negotiator",      "name": "The Negotiator",   "kind": "cannon",  "damage": 140,"rate": 0.45,"heatPerShot": 0.8,   "cool": 0.25, "spread": 0.3, "range": 300, "desc": "Experimental heavy weapon. Ends most arguments." }
+  ]
+}

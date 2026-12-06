@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "name": "Sister Agnes Kneecap",
+  "seed": 5,
+  "style": "chibi",
+  "theme": "casual",
+  "body": {
+    "race": "human",
+    "shape": {},
+    "height": 1.15,
+    "gender": 0.785,
+    "muscle": 0.551,
+    "fat": 0.147,
+    "headScale": 0.981,
+    "roundness": 0.623,
+    "legLength": 0.36,
+    "skin": "#ecc4a4"
+  },
+  "face": {
+    "eyes": "tall",
+    "iris": "#6b4a2a",
+    "mouth": "line",
+    "brows": "none",
+    "browColor": "#d8d8d8",
+    "blush": true,
+    "nose": true,
+    "ears": false
+  },
+  "outfit": {
+    "hair": {
+      "id": "none",
+      "color": "#d8d8d8",
+      "color2": "#d8d8d8"
+    },
+    "beard": {
+      "id": "none",
+      "color": "#d8d8d8",
+      "color2": "#d8d8d8"
+    },
+    "head": {
+      "id": "hood",
+      "color": "#16161a",
+      "color2": "#e8e4da"
+    },
+    "mask": {
+      "id": "none",
+      "color": "#16161a",
+      "color2": "#e8e4da"
+    },
+    "top": {
+      "id": "robe",
+      "color": "#16161a",
+      "color2": "#e8e4da"
+    },
+    "bottom": {
+      "id": "skirt",
+      "color": "#16161a",
+      "color2": "#e8e4da"
+    },
+    "legs": {
+      "id": "none",
+      "color": "#16161a",
+      "color2": "#e8e4da"
+    },
+    "feet": {
+      "id": "boots",
+      "color": "#16161a",
+      "color2": "#e8e4da"
+    },
+    "hands": {
+      "id": "none",
+      "color": "#16161a",
+      "color2": "#e8e4da"
+    },
+    "armor": {
+      "id": "none",
+      "color": "#16161a",
+      "color2": "#e8e4da"
+    },
+    "belt": {
+      "id": "sash",
+      "color": "#16161a",
+      "color2": "#e8e4da"
+    },
+    "back": {
+      "id": "none",
+      "color": "#16161a",
+      "color2": "#e8e4da"
+    },
+    "neck": {
+      "id": "scarf",
+      "color": "#16161a",
+      "color2": "#e8e4da"
+    },
+    "prop": {
+      "id": "none",
+      "color": "#6e4a2a",
+      "color2": "#555a60"
+    }
+  },
+  "rig": {
+    "restPose": "T"
+  },
+  "mesh": {
+    "detail": "high",
+    "shading": "smooth",
+    "morphs": false,
+    "upperLayers": false,
+    "splitGarments": false,
+    "lods": false,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave",
+      "WalkOld",
+      "IdleOld",
+      "IdleTired",
+      "IdleNervous",
+      "IdleConfident",
+      "AxeChop",
+      "Hammer",
+      "FishCast",
+      "FishIdle",
+      "SitIdle",
+      "Drink",
+      "Talk",
+      "CrossArms",
+      "Listen",
+      "HandsInPockets",
+      "LeanWall",
+      "Point",
+      "Shrug",
+      "Clap",
+      "Yawn",
+      "ScratchHead",
+      "CheckWatch",
+      "Read",
+      "CarryLantern",
+      "WarmHands",
+      "Surrender",
+      "HitTorsoFront"
+    ]
+  },
+  "faction": {
+    "id": "bw_sister_agnes",
+    "role": "npc"
+  }
+}

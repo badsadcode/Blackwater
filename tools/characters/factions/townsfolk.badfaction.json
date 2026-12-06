@@ -1,0 +1,54 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_townsfolk",
+  "faction": {
+    "label": "Blackwater locals",
+    "blurb": "Blackwater NPC",
+    "base": "survivor",
+    "women": 0.4,
+    "height": [
+      1.55,
+      1.9
+    ],
+    "palette": [
+      "#4a4a3a",
+      "#5a4a32",
+      "#3a4a4a",
+      "#6a5a42"
+    ],
+    "accents": [
+      "#7a3a22",
+      "#3a3a3a"
+    ],
+    "patterns": {
+      "top": {
+        "grime": 2,
+        "patched": 1,
+        "solid": 1
+      }
+    },
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Blackwater locals",
+        "weight": 1
+      }
+    ],
+    "skins": [
+      "#f0caa8",
+      "#e0b090",
+      "#c68a64",
+      "#a8704a",
+      "#7a4e32"
+    ],
+    "hairColors": [
+      "#1a1410",
+      "#3a2a1a",
+      "#6a4a2a",
+      "#8a8070",
+      "#c8c4bc"
+    ]
+  }
+}

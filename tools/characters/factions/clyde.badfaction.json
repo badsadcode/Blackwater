@@ -1,0 +1,82 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_clyde",
+  "faction": {
+    "label": "Clyde",
+    "blurb": "Blackwater NPC",
+    "base": "casual",
+    "women": 0,
+    "height": [
+      1.6,
+      1.601
+    ],
+    "palette": [
+      "#4a5a3a",
+      "#5a4a3a"
+    ],
+    "accents": [
+      "#c84a1a"
+    ],
+    "patterns": {
+      "top": {
+        "patched": 1
+      }
+    },
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Clyde",
+        "weight": 1
+      }
+    ],
+    "slots": {
+      "hair": {
+        "messy": 1
+      },
+      "beard": {
+        "full": 1
+      },
+      "head": {
+        "beanie": 1
+      },
+      "top": {
+        "hoodie": 1
+      },
+      "bottom": {
+        "cargo": 1
+      },
+      "feet": {
+        "sneakers": 1
+      },
+      "mask": {
+        "none": 1
+      },
+      "hands": {
+        "none": 1
+      },
+      "armor": {
+        "none": 1
+      },
+      "belt": {
+        "none": 1
+      },
+      "back": {
+        "backpack": 1
+      },
+      "neck": {
+        "none": 1
+      },
+      "prop": {
+        "none": 1
+      }
+    },
+    "skins": [
+      "#e0b090"
+    ],
+    "hairColors": [
+      "#c88a3a"
+    ]
+  }
+}

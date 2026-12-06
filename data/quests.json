@@ -1,0 +1,135 @@
+{
+  "_readme": "Quest definitions. Objectives: fetch (pick up item at poi/spot), talk (speak to npc), use (interact with a world object at poi/spot), survive (an encounter). Spots every settlement offers: house, shed, dock, yard, wreck. Rewards: scrap, blueprint (speed|armor|weapons), weapon id, flag, searchlight. 'requires' = quests that must be done before the giver offers this one.",
+  "items": {
+    "toolbox":        { "name": "Earl's Toolbox", "text": "Rusty, heavy, and smells of fish. Earl will be thrilled." },
+    "evidence_crate": { "name": "Sheriff's Equipment Crate", "text": "Stencilled: PROPERTY OF THE BLACKWATER COUNTY SHERIFF (PROBABLY)." },
+    "growth_sample":  { "name": "Strange Growth", "text": "A lump of something black and organic. It is warm. It should not be warm." },
+    "engine_parts":   { "name": "Engine Parts", "text": "A crankshaft, two pistons and a finger. No, wait. It's a bolt. Probably a bolt." },
+    "harpoon_proto":  { "name": "Experimental Harpoon", "text": "Hand-painted on the side: 'FOR THE BIG ONE. NOT A MONSTER. A FISH.'" },
+    "ledger":         { "name": "Founders' Ledger", "text": "Records of the Blackwater Chemical Company's land purchases. Lots of them. Suspiciously many." },
+    "cargo":          { "name": "Smugglers' Cargo", "text": "A crate of very legal items, according to the label written over the other label." },
+    "hardhat_1":      { "name": "Gerald's Hard Hat", "text": "Name scratched inside: GERALD. So Gerald was a person after all." },
+    "hardhat_2":      { "name": "Dented Hard Hat", "text": "Dented from the outside. Badly. In the shape of teeth." },
+    "hardhat_3":      { "name": "Foreman's Clipboard", "text": "'Day 14. The trees hum at night. Crew refuses overtime.'" },
+    "bulb":           { "name": "Lighthouse Bulb", "text": "Five hundred watts. Mabel says it was 'barely used' and 'definitely not stolen'." },
+    "documents":      { "name": "Research Documents", "text": "Project MIREMAW. Phase 3. Most of the conclusions are crossed out with increasing violence." },
+    "generator":      { "name": "Experimental Generator", "text": "It crackles when you hold it. Your teeth tingle." },
+    "core_1":         { "name": "Resonance Core (Amber)", "text": "Heavy glass sphere. Something inside it hums a single low note." },
+    "core_2":         { "name": "Resonance Core (Green)", "text": "Heavy glass sphere. It hums a little higher than the first one." },
+    "core_3":         { "name": "Resonance Core (Red)", "text": "Heavy glass sphere. Its hum makes the water ripple." },
+    "neg_barrel":     { "name": "Negotiator: Barrel Assembly", "text": "Marked 'DO NOT LOOK DOWN THE END'." },
+    "neg_capacitor":  { "name": "Negotiator: Capacitor Bank", "text": "Marked 'DO NOT LICK'." },
+    "neg_trigger":    { "name": "Negotiator: Trigger Group", "text": "Marked 'DO NOT'. Just that." },
+    "flamer":         { "name": "Grandma's Weed Burner", "text": "Mabel's grandmother used it on dandelions. And on a tax inspector, once." }
+  },
+  "quests": [
+    {
+      "id": "mostly_waterproof", "title": "Mostly Waterproof", "giver": "earl_boggins", "main": true,
+      "summary": "Earl's toolbox went down with his old skiff near the outpost. Without it, the boat's workbench is just a bench.",
+      "objectives": [ { "type": "fetch", "item": "toolbox", "poi": "delta_outpost", "spot": "wreck", "text": "Find Earl's toolbox at the sunken skiff" } ],
+      "rewards": { "scrap": 20, "flags": ["workbench", "intro_encounter"] }
+    },
+    {
+      "id": "law_and_disorder", "title": "Law and Disorder", "giver": "sheriff_pickett", "requires": ["mostly_waterproof"], "main": true,
+      "summary": "The sheriff left his equipment at the church when 'a tactical retreat became necessary'.",
+      "objectives": [ { "type": "fetch", "item": "evidence_crate", "poi": "church_ruins", "spot": "yard", "text": "Recover the sheriff's crate at the Church Ruins" } ],
+      "rewards": { "scrap": 25, "blueprints": ["armor"], "flags": ["met_sheriff"] }
+    },
+    {
+      "id": "holy_mackerel", "title": "Holy Mackerel", "giver": "sister_agnes", "requires": ["law_and_disorder"], "main": true,
+      "summary": "Something is growing in the crypt beneath the church. Sister Agnes would like it identified, and then smitten.",
+      "objectives": [ { "type": "fetch", "item": "growth_sample", "poi": "church_ruins", "spot": "house", "text": "Take a sample of the growth under the church" } ],
+      "rewards": { "scrap": 30, "flags": ["growth_known"] }
+    },
+    {
+      "id": "industrial_strength", "title": "Industrial Strength", "giver": "walter_mcgraw",
+      "summary": "Walter can make your engine faster. Dangerously faster. He just needs the parts from the old mill shed.",
+      "objectives": [ { "type": "fetch", "item": "engine_parts", "poi": "sawmill", "spot": "shed", "text": "Get the engine parts from the sawmill shed" } ],
+      "rewards": { "scrap": 20, "blueprints": ["speed"] }
+    },
+    {
+      "id": "gone_fishing", "title": "Gone Fishing", "giver": "delilah_crowe",
+      "summary": "Delilah's experimental harpoon is on her old boat, which is now mostly at the bottom near the North Docks.",
+      "objectives": [ { "type": "fetch", "item": "harpoon_proto", "poi": "north_docks", "spot": "wreck", "text": "Recover the harpoon from Delilah's wreck" } ],
+      "rewards": { "scrap": 15, "weapons": ["swamp_poker"] }
+    },
+    {
+      "id": "definitely_not_haunted", "title": "Definitely Not Haunted", "giver": "milton_graves", "requires": ["holy_mackerel"], "main": true,
+      "summary": "Milton is certain the plantation basement holds proof. He is less certain he wants to go down there himself.",
+      "objectives": [ { "type": "fetch", "item": "ledger", "poi": "plantation", "spot": "house", "text": "Search the plantation basement" } ],
+      "rewards": { "scrap": 30, "flags": ["ledger_read"] }
+    },
+    {
+      "id": "missing_shipment", "title": "Missing Shipment", "giver": "vernon",
+      "summary": "Vernon and Clyde's cargo 'fell off the boat' near the lighthouse. They disagree on how, and on whose fault it was.",
+      "objectives": [ { "type": "fetch", "item": "cargo", "poi": "lighthouse", "spot": "wreck", "text": "Find the smugglers' cargo near the lighthouse" } ],
+      "rewards": { "scrap": 20, "weapons": ["betty"] }
+    },
+    {
+      "id": "timber", "title": "Timber!", "giver": "buck_hensley",
+      "summary": "Buck's crew walked into the woods a week ago. Find out what happened to them.",
+      "objectives": [
+        { "type": "fetch", "item": "hardhat_1", "poi": "logging_camp", "spot": "yard", "text": "Search the camp yard" },
+        { "type": "fetch", "item": "hardhat_2", "poi": "logging_camp", "spot": "shed", "text": "Search the tool shed" },
+        { "type": "fetch", "item": "hardhat_3", "poi": "logging_camp", "spot": "wreck", "text": "Search the log raft on the shore" }
+      ],
+      "rewards": { "scrap": 60 }
+    },
+    {
+      "id": "light_at_the_end", "title": "Light at the End", "giver": "old_lenny",
+      "summary": "The lighthouse has been dark for years. Lenny says the creature 'gets moody in the dark'. Mabel might have a bulb.",
+      "objectives": [
+        { "type": "fetch", "item": "bulb", "poi": "cypress_town", "spot": "shed", "text": "Find a bulb at Mabel's store shed in Cypress Town" },
+        { "type": "use", "poi": "lighthouse", "spot": "house", "text": "Fit the bulb in the lighthouse lamp room", "label": "Fit the bulb" }
+      ],
+      "rewards": { "scrap": 25, "flags": ["searchlight", "lighthouse_lit"] }
+    },
+    {
+      "id": "grandmas_breath", "title": "Grandma's Breath", "giver": "mabel_rook",
+      "summary": "Mabel's grandmother's 'weed burner' is in the plantation shed, where Grandma left it after the incident.",
+      "objectives": [ { "type": "fetch", "item": "flamer", "poi": "plantation", "spot": "shed", "text": "Fetch Grandma's weed burner from the plantation shed" } ],
+      "rewards": { "scrap": 15, "weapons": ["grandmas_breath"] }
+    },
+    {
+      "id": "scientific_misconduct", "title": "Scientific Misconduct", "giver": "dr_finch", "requires": ["definitely_not_haunted"], "main": true,
+      "summary": "Dr. Finch needs the Phase 3 documents from the Marsh Laboratory. For science. And possibly for the lawyers.",
+      "objectives": [ { "type": "fetch", "item": "documents", "poi": "marsh_lab", "spot": "house", "text": "Recover the research documents from the Marsh Laboratory" } ],
+      "rewards": { "scrap": 40, "flags": ["truth_known"] }
+    },
+    {
+      "id": "shocking_development", "title": "A Shocking Development", "giver": "dr_finch", "requires": ["scientific_misconduct"],
+      "summary": "An experimental generator was moved to the old mine before the evacuation. It can be made into a weapon. Most things can.",
+      "objectives": [ { "type": "fetch", "item": "generator", "poi": "mine", "spot": "house", "text": "Recover the generator from the Abandoned Mine" } ],
+      "rewards": { "scrap": 20, "weapons": ["shocker"] }
+    },
+    {
+      "id": "resonance", "title": "Beneath the Surface", "giver": "dr_finch", "requires": ["scientific_misconduct"], "main": true,
+      "summary": "Three resonance cores could draw the Miremaw to the Marsh Laboratory, where it can be finished. They are in the worst places in the county.",
+      "objectives": [
+        { "type": "fetch", "item": "core_1", "poi": "mine", "spot": "shed", "text": "Find the amber core at the mine" },
+        { "type": "fetch", "item": "core_2", "poi": "research", "spot": "house", "text": "Find the green core at the Research Facility" },
+        { "type": "fetch", "item": "core_3", "poi": "logging_camp", "spot": "house", "text": "Find the red core at the Logging Camp" }
+      ],
+      "rewards": { "scrap": 50, "flags": ["cores_ready"] }
+    },
+    {
+      "id": "the_negotiator", "title": "The Negotiator", "giver": "walter_mcgraw", "requires": ["scientific_misconduct"],
+      "summary": "Walter has heard of a weapon so experimental its own designers left it in three pieces in three places.",
+      "objectives": [
+        { "type": "fetch", "item": "neg_barrel", "poi": "research", "spot": "shed", "text": "Barrel assembly: Research Facility shed" },
+        { "type": "fetch", "item": "neg_capacitor", "poi": "marsh_lab", "spot": "shed", "text": "Capacitor bank: Marsh Laboratory shed" },
+        { "type": "fetch", "item": "neg_trigger", "poi": "wardens_station", "spot": "shed", "text": "Trigger group: Warden's Station shed" }
+      ],
+      "rewards": { "scrap": 30, "weapons": ["negotiator"] }
+    },
+    {
+      "id": "final_hunt", "title": "The Hunt", "giver": "dr_finch", "requires": ["resonance"], "main": true,
+      "summary": "Install the cores at the Marsh Laboratory and switch them on. The Miremaw will come. Be ready. Upgrade everything.",
+      "objectives": [
+        { "type": "use", "poi": "marsh_lab", "spot": "dock", "text": "Activate the resonance array at the Marsh Laboratory", "label": "Activate the resonance array" },
+        { "type": "survive", "text": "Kill the Miremaw" }
+      ],
+      "rewards": { "flags": ["miremaw_dead"] }
+    }
+  ]
+}

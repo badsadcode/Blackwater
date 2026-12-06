@@ -1,0 +1,406 @@
+{
+  "_readme": "NPC dialogue. Each line's voice id is <npc>_<section>_<n> (n from 1), e.g. earl_boggins_intro_1, earl_boggins_q_mostly_waterproof_offer_2, earl_boggins_chatter_3_1. A line starting with '@clyde ' is spoken by that NPC instead. tools/export_voice_lines.py turns this file into NoorVox imports; drop the exported <lineId>.wav files into Assets/Voice/ and the game plays them with the subtitles.",
+  "player_choices": { "accept": "I'll handle it.", "decline": "Not right now." },
+  "npcs": {
+    "earl_boggins": {
+      "name": "Earl Boggins", "poi": "delta_outpost", "idle": "IdleOld", "glb": "earl_boggins",
+      "intro": [
+        "There you are! Got my letter, then. Good. I was starting to think the swamp ate the mailman again.",
+        "Name's Earl. I fix boats. Used to sell 'em too, until the last fella I sold one to went out past the reeds and never came back.",
+        "Not the boat's fault. Mostly.",
+        "That's her, at the dock. She's a good boat. Mostly waterproof. Which, around here, is considered a premium feature."
+      ],
+      "quests": {
+        "mostly_waterproof": {
+          "offer": [
+            "Thing is, my toolbox went down with my old skiff, just along the shore from here. Can't upgrade nothing without it.",
+            "Take her out, find the wreck, bring the box back. Wheel's in the cabin. E to grab it, W and S for the throttle."
+          ],
+          "accept": [ "Good. If something bites the boat, shoot it. If something bites you, I recommend screaming. That's about the extent of my medical training." ],
+          "decline": [ "Suit yourself. The toolbox ain't going anywhere. It's underwater." ],
+          "waiting": [ "Skiff's along the shore, east of the outpost. Look for the bit of boat that's sticking out of the water at a sad angle." ],
+          "complete": [
+            "My toolbox! You absolute peach.",
+            "Workbench on your boat should work now. Bring scrap, and she'll get faster, tougher and louder. Mostly louder.",
+            "And, er. On the way back. Did you see anything? In the water? Something big?",
+            "No? Good. Keep it that way. Go see the sheriff at Warden's Station, northwest of here. He'll explain. Badly, but he'll explain."
+          ]
+        }
+      },
+      "milestones": {
+        "flag:met_miremaw": [ "So you saw it. Now you know why the rent's so cheap around here." ],
+        "done:resonance": [ "Folks are saying you're gonna go and fight that thing. On purpose. I'll put the kettle on for when you get back. Two kettles. Just in case." ]
+      },
+      "chatter": [
+        [ "Bring me scrap and I'll... actually, the workbench does that now. I'm basically retired. Feels terrible." ],
+        [ "I'd come with you, but my knees are older than most of the trees out there." ],
+        [ "Rule one of Blackwater: never swim. Rule two: see rule one, but louder." ]
+      ],
+      "ending": [ "You killed it. You actually killed it. I'm gonna have to start charging proper rent now." ]
+    },
+    "sheriff_pickett": {
+      "name": "Sheriff Dwayne Pickett", "poi": "wardens_station", "idle": "IdleConfident", "glb": "sheriff_pickett",
+      "intro": [
+        "Hold it right there. State your business. Actually, never mind, I can't arrest anyone anyway. No handcuffs. Long story.",
+        "Dwayne Pickett. Sheriff. Self-appointed, but the county ain't complained. The county ain't said anything in eleven years. Neither has my salary.",
+        "Officially, there ain't no monster. Unofficially, it's eaten three deputies and my barbecue."
+      ],
+      "quests": {
+        "law_and_disorder": {
+          "offer": [
+            "Last month I went up to the church ruins to investigate a noise. The noise investigated me back.",
+            "I may have left my equipment crate there during what I'd describe as a tactical retreat. Bring it back and I'll give you something to bolt onto that boat."
+          ],
+          "accept": [ "Good. The church is west of here, up the narrow channel. Sister Agnes is still there. She's scarier than the monster. Don't tell her I said that." ],
+          "decline": [ "Fair enough. I wouldn't go either." ],
+          "waiting": [ "Crate's in the churchyard, if the crows ain't moved it." ],
+          "complete": [
+            "My crate! And everything's still in it. Even the paperwork.",
+            "I'd arrest that thing, you know. But the paperwork would be ridiculous.",
+            "Here, take these armour plans. Bolt some steel on that boat. The creature hates steel. Well, it hates it less than it likes you."
+          ]
+        }
+      },
+      "milestones": {
+        "flag:met_miremaw": [ "You saw it? Write it down. I've been keeping a file. It's mostly drawings. They're mostly teeth." ],
+        "done:scientific_misconduct": [ "A laboratory made it? I knew it. I KNEW it. Well, I suspected it. Well, I suspected the Bensons. But this is close." ]
+      },
+      "chatter": [
+        [ "Stay out of the water. That's not legal advice. That's survival advice." ],
+        [ "I've been sheriff so long I've forgotten what the badge looks like. Lost it in the swamp, see. Something's wearing it now." ],
+        [ "Crime rate's down ninety percent. Mostly because the criminals got eaten." ]
+      ],
+      "ending": [ "Case closed. First case I ever closed. Feels good. I might do another one." ]
+    },
+    "sister_agnes": {
+      "name": "Sister Agnes", "poi": "church_ruins", "idle": "CrossArms", "glb": "sister_agnes",
+      "intro": [
+        "You're standing on consecrated ground with muddy boots. I'll allow it. This once.",
+        "I am Sister Agnes. I have tended this church for forty years. The roof left twenty years ago. I stayed.",
+        "The Lord works in mysterious ways. That thing in the water works in considerably less mysterious ways. Mostly biting."
+      ],
+      "quests": {
+        "holy_mackerel": {
+          "offer": [
+            "There is something growing in the crypt. Black. Soft. Warm. It was not there at Easter.",
+            "Go down, take a piece of it, and bring it to me. I would go myself, but I am seventy-eight and it would be undignified."
+          ],
+          "accept": [ "The crypt is under the chapel. Take a light. And do not touch it with your bare hands. I did. My hands have been humming hymns ever since." ],
+          "decline": [ "Then pray it stays down there." ],
+          "waiting": [ "The crypt. Under the chapel. It is not getting any smaller." ],
+          "complete": [
+            "Hm. That is not of God. That is not of anything I recognise, and I recognise most things.",
+            "People here say the creature is a punishment. I have read the book cover to cover. Nothing in it is this rude.",
+            "Take it to Milton Graves at the old plantation. He's a paranoid little man, but he reads. Occasionally he is right."
+          ]
+        }
+      },
+      "milestones": {
+        "done:scientific_misconduct": [ "So it was men in white coats, not the Almighty. I am relieved. And furious. Mostly furious." ]
+      },
+      "chatter": [
+        [ "I do not fear the beast. The beast and I have an understanding. It stays in the water and I do not go in there with a broom." ],
+        [ "Sit if you like. The pews are wet. Everything is wet. Suffering builds character." ],
+        [ "Say your prayers. Then say them faster. Then row." ]
+      ],
+      "ending": [ "You did a righteous thing. A loud, violent, righteous thing. Go in peace. Wipe your boots." ]
+    },
+    "walter_mcgraw": {
+      "name": "Walter \"Two Fingers\" McGraw", "poi": "sawmill", "idle": "IdleConfident", "glb": "walter_mcgraw",
+      "intro": [
+        "Customer! Haven't had one of those since the saw blade incident. The second one.",
+        "Walter McGraw. People ask why they call me Two Fingers. That's between me and the Occupational Safety Administration.",
+        "If it's got an engine, I can make it faster. If it hasn't got an engine, I can put one in. Ask the outhouse."
+      ],
+      "quests": {
+        "industrial_strength": {
+          "offer": [
+            "That boat of yours. I can hear it from here. It sounds sad.",
+            "Old mill shed has a full set of high-compression parts. Fetch 'em, and I'll draw you plans for a proper engine."
+          ],
+          "accept": [ "More horsepower? Sure. The engine might explode, but it'll explode much faster." ],
+          "decline": [ "Your loss. Literally, if that thing chases you." ],
+          "waiting": [ "Shed's just past the saw house. Mind the blade. It still spins sometimes. Nobody's sure why." ],
+          "complete": [ "Beautiful. Look at these pistons. Here's your plans. Speed upgrades, all the way up. Just keep your fingers clear. Learn from my... well. You know." ]
+        },
+        "the_negotiator": {
+          "offer": [
+            "Heard the lab folks built a weapon they called The Negotiator. Took it apart and hid the bits when they evacuated.",
+            "Barrel's at the Research Facility. Capacitors at the Marsh Lab. Trigger at Warden's Station. Bring all three and I'll put it on your boat."
+          ],
+          "accept": [ "That's the spirit. Bring gloves. Bring more gloves than you think." ],
+          "decline": [ "Suit yourself. It's just the most powerful thing in the county, is all." ],
+          "waiting": [ "Three bits. Barrel, capacitors, trigger. Don't lick any of 'em." ],
+          "complete": [ "There she is. The Negotiator. Point it at the problem and the problem stops negotiating." ]
+        }
+      },
+      "chatter": [
+        [ "Ever lost a finger? Don't. Zero stars." ],
+        [ "That engine of yours knocks. Could be the timing. Could be something knocking from underneath. Probably the timing." ],
+        [ "I count my fingers every morning. Still two. Good start to the day." ]
+      ],
+      "ending": [ "You blew it up? With MY upgrades? I'm putting that on a sign." ]
+    },
+    "delilah_crowe": {
+      "name": "Delilah Crowe", "poi": "fishery", "idle": "FishIdle", "glb": "delilah_crowe",
+      "intro": [
+        "Shh! You'll scare the fish. Oh, never mind, there aren't any. Something ate them.",
+        "Delilah Crowe. Best angler in Blackwater County. Also the only angler in Blackwater County, as of March.",
+        "Monster? That's a fish. And I'll thank you not to exaggerate the size of my competition."
+      ],
+      "quests": {
+        "gone_fishing": {
+          "offer": [
+            "I hooked it once. Lost the rod, the boat, and most of my enthusiasm.",
+            "My experimental harpoon is still on that boat. What's left of it is near the North Docks. Bring it back and it's yours. I'll even show you which end goes in the fish."
+          ],
+          "accept": [ "Ha! Finally, someone with sense. Or no sense. Either works." ],
+          "decline": [ "Coward. Respectfully." ],
+          "waiting": [ "North Docks. My boat's the one that's mostly not a boat any more." ],
+          "complete": [ "My baby! The Swamp Poker. Mount it on your boat and give that fish a piercing. Don't you dare call it a monster while you do." ]
+        }
+      },
+      "milestones": {
+        "flag:met_miremaw": [ "You saw it up close? How big? No, don't tell me. I'll say it was smaller. Helps me sleep." ]
+      },
+      "chatter": [
+        [ "Fish, fish, fish. Big fish. Biggest fish. My fish." ],
+        [ "Twenty years I've been fishing these waters. Twenty years of it fishing me back." ],
+        [ "If you see it, tell it Delilah says hello. And that I want my rod back." ]
+      ],
+      "ending": [ "Biggest catch in county history. You're welcome to the credit. I'll be telling everyone it was me, mind." ]
+    },
+    "milton_graves": {
+      "name": "Milton Graves", "poi": "plantation", "idle": "IdleNervous", "glb": "milton_graves",
+      "intro": [
+        "Who sent you? Was it the company? Tell them I've moved. Tell them I'm dead. Tell them I've moved and then died.",
+        "Oh. You're not from the company. Sorry. Milton Graves, historian. Unofficial. The official ones left.",
+        "They said I was crazy. Then the swamp ate their house. Nobody's apologised."
+      ],
+      "quests": {
+        "definitely_not_haunted": {
+          "offer": [
+            "That sample from the church. Black growth, warm to the touch. I've seen it in a drawing. In a ledger. In this house.",
+            "The Founders' Ledger is in the basement. I'd fetch it, but the basement is haunted. No, it isn't. Definitely not. Go and check."
+          ],
+          "accept": [ "Excellent. If you hear whispering, that's just the pipes. The pipes whisper. Old houses." ],
+          "decline": [ "I understand. I've been not going down there for six years." ],
+          "waiting": [ "The basement. Under the main house. Don't read anything written on the walls. Or do. I'm not your mother." ],
+          "complete": [
+            "Yes! Look. Land purchases, every acre of the swamp. Blackwater Chemical Company. And here, a facility in the north marsh.",
+            "Every disaster in this county connects. I've been saying it for years. Occasionally I'm correct. Today, I am extremely correct.",
+            "There's a scientist still up at the Research Facility. Finch. Ask her what Project Miremaw was. Watch her face when you do."
+          ]
+        }
+      },
+      "chatter": [
+        [ "Did you know this county has had nine mayors? Seven were eaten. One moved to Ohio, which is worse." ],
+        [ "Coincidences are just conspiracies that haven't been caught yet." ],
+        [ "I keep a map of everything suspicious in the county. It's just the map now. All of it is suspicious." ]
+      ],
+      "ending": [ "Destroyed? Officially, then, there's no monster again. Which is exactly what they'd want me to think. I'll keep an eye on things." ]
+    },
+    "vernon": {
+      "name": "Vernon", "poi": "north_docks", "idle": "HandsInPockets", "glb": "vernon",
+      "intro": [
+        "Whoa, whoa. We ain't doing nothing. We're just two honest businessmen, standing on a dock, being honest.",
+        "@clyde Very honest.",
+        "Shut up, Clyde."
+      ],
+      "quests": {
+        "missing_shipment": {
+          "offer": [
+            "Clyde lost the shipment.",
+            "@clyde The shipment was eaten.",
+            "That's a kind of losing.",
+            "Anyway. It went in the water by the lighthouse. Get it back and you can have Betty. She's a heavy machine gun. Don't ask where we got her."
+          ],
+          "accept": [ "@clyde Thank you. Seriously. He's been yelling at me for a week." ],
+          "decline": [ "@clyde See, nobody wants to go near the lighthouse." ],
+          "waiting": [ "Lighthouse. Cargo. Shore. Why are you still here?" ],
+          "complete": [
+            "Our cargo! Ain't nobody opened it, right? Good. Don't.",
+            "@clyde Here's Betty. She's loud. She's hot. Treat her nice.",
+            "Clyde, we talked about describing the gun like that."
+          ]
+        }
+      },
+      "chatter": [
+        [ "Clyde says the monster's a myth. Clyde also says the moon is a lamp.", "@clyde It's a big lamp." ],
+        [ "We're in import-export. Mostly export. Mostly into the water, by accident." ],
+        [ "@clyde Vernon owes me four dollars.", "Clyde owes me a boat." ]
+      ],
+      "ending": [ "Dead? So business can go back to normal?", "@clyde Our business was never normal, Vernon." ]
+    },
+    "clyde": {
+      "name": "Clyde", "poi": "north_docks", "idle": "IdleNervous", "glb": "clyde", "partner": "vernon", "talkVia": "vernon"
+    },
+    "dr_finch": {
+      "name": "Dr. Penelope Finch", "poi": "research", "idle": "IdleNervous", "glb": "dr_finch",
+      "intro": [
+        "Oh! A visitor. Excellent. I mean, terrible, it's not safe. I mean, excellent. I've had no one to talk to but the centrifuge.",
+        "Dr. Penelope Finch, senior researcher. Well. Sole researcher. Everyone else was... reassigned. By the creature. To its stomach.",
+        "We prefer the term unexpected biological enlargement."
+      ],
+      "quests": {
+        "scientific_misconduct": {
+          "offer": [
+            "You have the Founders' Ledger? Then you know about Project Miremaw. Yes. Fine. It was us. Technically.",
+            "Technically, the experiment was successful. The containment building was considerably less successful.",
+            "The Phase 3 documents are at the Marsh Laboratory. If I'm going to stop it, I need them. If I'm going to be sued, I need them more."
+          ],
+          "accept": [ "Thank you. The lab is east, past the fishery. It's in the red zone on the map. That's not a decorative colour." ],
+          "decline": [ "That's fair. I also wouldn't go. I didn't go. Hence all this." ],
+          "waiting": [ "Marsh Laboratory. Phase 3 documents. Grey binder. Possibly slightly chewed." ],
+          "complete": [
+            "Yes, yes, yes. Here. The organism responds to resonance. Three cores were built to calm it. Calming it did not go well.",
+            "But if all three cores run together at the Marsh Laboratory, they won't calm it. They'll call it. And then you'll be waiting."
+          ]
+        },
+        "resonance": {
+          "offer": [ "The three cores are scattered. Amber at the mine. Green, here at the facility. Red, last seen at the logging camp. Bring all three back to me." ],
+          "accept": [ "Carry them gently. They hum. If they start humming louder, that's normal. If they start singing, run." ],
+          "decline": [ "Take your time. The creature will be very patient. Patiently eating." ],
+          "waiting": [ "Mine, facility, logging camp. Three cores, three colours, three chances to be eaten." ],
+          "complete": [ "All three! They're harmonising. That's either very good or very bad. Upgrade your boat. Upgrade it twice. Then come back to me." ]
+        },
+        "shocking_development": {
+          "offer": [ "There was an experimental generator moved to the old mine before the evacuation. Bring it back and I'll turn it into a weapon. It slows the organism down. Electrically." ],
+          "accept": [ "Wear rubber boots. Or, failing that, regret." ],
+          "decline": [ "Of course. Electricity is frightening. Unlike everything else here." ],
+          "waiting": [ "The mine. Southeast. In the red zone, again. I'm sorry about the zoning." ],
+          "complete": [ "Perfect. I've wired it into a mount for your boat. I call it the Shocker. I wanted to call it the Bioelectric Neuromuscular Inhibitor, but nobody would let me." ]
+        },
+        "final_hunt": {
+          "offer": [
+            "This is it. Take the cores to the Marsh Laboratory dock and switch on the array.",
+            "It will come. It will be angry. It will be the biggest it has ever been. Please be very, very upgraded."
+          ],
+          "accept": [ "Good luck. If it works, I'll put your name on the paper. Second author. Fine. First author." ],
+          "decline": [ "Yes. Prepare. Upgrade. Pray, even. Sister Agnes says it helps a bit." ],
+          "waiting": [ "The array is at the Marsh Laboratory dock. Switch it on. Then shoot everything that moves. Except me." ],
+          "complete": [ "You did it. The Miremaw is gone. Officially, I'll call it a successful termination of the study." ]
+        }
+      },
+      "chatter": [
+        [ "Do you know what a resonance cascade is? Neither do I. I just say it in grant applications." ],
+        [ "I've rewritten the incident report forty times. Every version ends with 'and then it ate the incident report'." ],
+        [ "Fascinating creature. Horrible, but fascinating. Mostly horrible." ]
+      ],
+      "ending": [ "I'm going to write a paper. Then a book. Then a confession. In that order." ]
+    },
+    "old_lenny": {
+      "name": "Old Man Lenny", "poi": "lighthouse", "idle": "IdleOld", "glb": "old_lenny",
+      "intro": [
+        "Evening. Or morning. Hard to tell since the light went out.",
+        "Name's Lenny. Kept this lighthouse fifty years. Kept it on, mostly. Then it went off, and the creature started coming closer. I think it likes the dark.",
+        "I understand it, see. I know what it's thinking.",
+        "It don't like Tuesdays."
+      ],
+      "quests": {
+        "light_at_the_end": {
+          "offer": [
+            "Why Tuesdays? Neither do I. We understand each other.",
+            "Thing is, I need a bulb. Big one. Mabel in Cypress Town has one in her store shed, if she ain't sold it. Bring it up and we'll light her again."
+          ],
+          "accept": [ "Good. And when she's lit, I'll show you how to rig a searchlight on that boat. Shine it in the creature's eyes. It hates that. So do I." ],
+          "decline": [ "I'll wait. I'm good at waiting. Fifty years of practice." ],
+          "waiting": [ "Bulb's in Mabel's store shed. Then up the tower. Lamp room's at the top. Mind the stairs, three of them are imaginary." ],
+          "complete": [ "Look at that. Lit up like Christmas. Here, the searchlight plans. Press L on your boat to switch it on. Point it at anything that moves." ]
+        }
+      },
+      "milestones": {
+        "flag:met_miremaw": [ "You met it. It was in a mood, wasn't it? It's always in a mood. Probably a Tuesday." ]
+      },
+      "chatter": [
+        [ "When it goes quiet. When the frogs stop. That's when it's close. Listen for the quiet." ],
+        [ "It ain't evil, you know. It's just hungry. Like me. When's lunch?" ],
+        [ "I talk to it some nights. It don't answer. Good listener, though." ]
+      ],
+      "ending": [ "It's gone, then. Quiet now. Real quiet. I'll miss the old thing, a little. Not on Tuesdays." ]
+    },
+    "buck_hensley": {
+      "name": "Buck Hensley", "poi": "logging_camp", "idle": "IdleTired", "glb": "buck_hensley",
+      "intro": [
+        "Shh. Listen. Hear that? That one was Gerald. Gerald's probably a tree.",
+        "Buck Hensley. Foreman. Of a crew. Former crew. Current crew of me.",
+        "I name the noises. Helps. There's Gerald, there's Big Doris, there's the Whistler. The screaming one? That's definitely not Gerald."
+      ],
+      "quests": {
+        "timber": {
+          "offer": [
+            "My crew went into the woods a week ago to fell the old stand by the water. They didn't come back.",
+            "Their gear should still be around the camp. Yard, shed, and the log raft by the shore. Find out what happened. Please."
+          ],
+          "accept": [ "Thanks, friend. If you hear Big Doris, walk faster. If you hear the Whistler, run. If you hear Gerald, that's just Gerald." ],
+          "decline": [ "Yeah. I wouldn't go either. I haven't." ],
+          "waiting": [ "Yard, shed, log raft. Three spots. Bring back whatever you find." ],
+          "complete": [
+            "Gerald's hat. So Gerald was a person. Huh. I owe that tree an apology.",
+            "Teeth marks. Clipboard says the trees hummed at night. Something's been living out here a long time.",
+            "Here. Take the crew's scrap. They'd want it to go to someone who's gonna make that thing pay."
+          ]
+        }
+      },
+      "chatter": [
+        [ "That one's the Whistler. Don't whistle back. Gerald whistled back." ],
+        [ "I used to fell trees. Now the trees just watch me." ],
+        [ "Timber! Sorry. Habit. Nothing's falling. Probably." ]
+      ],
+      "ending": [ "The forest's quiet. Real quiet. Big Doris, Gerald, the Whistler... all gone. I kind of miss 'em." ]
+    },
+    "mabel_rook": {
+      "name": "Mabel Rook", "poi": "cypress_town", "idle": "CrossArms", "glb": "mabel_rook",
+      "intro": [
+        "Welcome to Rook's General Store. Open seven days a week, closed when it's feeding.",
+        "Mabel Rook. I run the store, the post office, the bank, and the town. Nobody else would.",
+        "We accept cash, scrap, and apologies. Mostly scrap."
+      ],
+      "quests": {
+        "grandmas_breath": {
+          "offer": [
+            "My grandmother had a weed burner. Industrial. She used it on the dandelions, and once on a tax inspector.",
+            "It's in the shed at the old plantation, where she left it after the incident. Bring it back and bolt it on your boat. Grandma would've wanted that. Grandma would've wanted a lot of things on fire."
+          ],
+          "accept": [ "Bless you. Bring it back in one piece. Grandma's breath was famous. So was her temper." ],
+          "decline": [ "Your call. The dandelions are winning, I'll have you know." ],
+          "waiting": [ "Plantation shed. Big tank, long nozzle, smells of burnt tax forms." ],
+          "complete": [ "Grandma's Breath! Still smells like her. Short range, hot temper. Just like the old girl." ]
+        }
+      },
+      "milestones": {
+        "done:mostly_waterproof": [ "You're the one with Earl's boat. He came in here crying with joy about his toolbox. Bought nothing. Typical." ],
+        "flag:met_miremaw": [ "Don't feed the monster. We're trying to discourage repeat customers." ]
+      },
+      "chatter": [
+        [ "Scrap, scrap, scrap. Everybody wants scrap. You know where scrap comes from? From boats that lost." ],
+        [ "Store hours are posted on the door. The door's in the swamp now. So, any time." ],
+        [ "Don't feed the monster. We're trying to discourage repeat customers." ]
+      ],
+      "ending": [ "Monster's dead, tourists'll come back, prices go up. Lovely. Thank you, dear." ]
+    }
+  },
+  "letter": {
+    "id": "letter",
+    "title": "A letter, damp at the corners",
+    "lines": [
+      "To whoever answers the advertisement,",
+      "Blackwater County requires assistance of a practical nature. Boats are disappearing. So are the people on them.",
+      "A boat is provided. Food is provided, if you count fish. Pay is provided in scrap, which is the only currency still accepted.",
+      "Come to Delta Outpost. Ask for Earl. Do not swim.",
+      "Regards, E. Boggins. P.S. Seriously. Do not swim."
+    ]
+  },
+  "notes": [
+    { "id": "note_delta", "poi": "delta_outpost", "spot": "house", "title": "Tide table (scribbled over)", "text": "High tide 4:12. Low tide 10:30. Something big 2:00, 2:40, 3:15. Didn't used to be a column for that." },
+    { "id": "note_church", "poi": "church_ruins", "spot": "dock", "title": "Parish notice", "text": "Bingo night is CANCELLED until the bingo hall is returned from the bottom of the swamp. - Sr. A." },
+    { "id": "note_sawmill", "poi": "sawmill", "spot": "yard", "title": "Safety sign", "text": "THIS MILL HAS GONE [ 0 ] DAYS WITHOUT AN ACCIDENT. The zero has been painted on. Permanently." },
+    { "id": "note_town", "poi": "cypress_town", "spot": "dock", "title": "Town meeting minutes", "text": "Motion to rename the creature 'Mr. Nibbles' to reduce panic: carried 4 to 3. Panic not reduced." },
+    { "id": "note_lab", "poi": "marsh_lab", "spot": "yard", "title": "Lab log, page torn", "text": "Specimen grew 40% overnight. Requested larger tank. Request denied. Specimen has now requested larger tank itself." },
+    { "id": "note_mine", "poi": "mine", "spot": "dock", "title": "Mine shift board", "text": "Shift 1: Hank, Lou, Dale. Shift 2: Hank, Lou. Shift 3: Hank. Shift 4: (blank)" },
+    { "id": "note_research", "poi": "research", "spot": "yard", "title": "Memo", "text": "Reminder: the creature is NOT to be referred to as 'it' in official documents. Please use 'the Asset'. The Asset ate the memo board." },
+    { "id": "note_docks", "poi": "north_docks", "spot": "shed", "title": "Shipping manifest", "text": "12 crates 'machine parts'. 3 crates 'definitely machine parts'. 1 crate 'Clyde do NOT open this'." },
+    { "id": "note_plantation", "poi": "plantation", "spot": "yard", "title": "Survey stake label", "text": "PROPERTY OF BLACKWATER CHEMICAL CO. - SITE 7 - DRAINAGE TEST ZONE." },
+    { "id": "note_warden", "poi": "wardens_station", "spot": "house", "title": "Wanted poster", "text": "WANTED: Big Fella. Description: big. Reward: whatever's left in the county account ($4.11)." }
+  ]
+}

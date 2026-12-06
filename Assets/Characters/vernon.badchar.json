@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "Vernon Skinner",
+  "seed": 8,
+  "style": "chibi",
+  "theme": "casual",
+  "body": {
+    "race": "human",
+    "shape": {},
+    "height": 1.142,
+    "gender": 0.086,
+    "muscle": 0.042,
+    "fat": 0.02,
+    "headScale": 1.033,
+    "roundness": 0.715,
+    "legLength": -0.038,
+    "skin": "#b57b55"
+  },
+  "face": {
+    "eyes": "tall",
+    "iris": "#5a3a6a",
+    "mouth": "smile",
+    "brows": "none",
+    "browColor": "#1a1410",
+    "blush": true,
+    "nose": true,
+    "ears": false
+  },
+  "outfit": {
+    "hair": {
+      "id": "short",
+      "color": "#1a1410",
+      "color2": "#1a1410"
+    },
+    "beard": {
+      "id": "stubble",
+      "color": "#1a1410",
+      "color2": "#1a1410"
+    },
+    "head": {
+      "id": "bandana",
+      "color": "#2a2a2a",
+      "color2": "#8a1a1a"
+    },
+    "mask": {
+      "id": "none",
+      "color": "#4a3a2a",
+      "color2": "#8a1a1a"
+    },
+    "top": {
+      "id": "duster",
+      "color": "#4a3a2a",
+      "color2": "#2a2a2a",
+      "pattern": "grime"
+    },
+    "bottom": {
+      "id": "pants",
+      "color": "#2a2a2a",
+      "color2": "#8a1a1a"
+    },
+    "legs": {
+      "id": "none",
+      "color": "#4a3a2a",
+      "color2": "#8a1a1a"
+    },
+    "feet": {
+      "id": "boots",
+      "color": "#4a3a2a",
+      "color2": "#8a1a1a"
+    },
+    "hands": {
+      "id": "none",
+      "color": "#2a2a2a",
+      "color2": "#8a1a1a"
+    },
+    "armor": {
+      "id": "none",
+      "color": "#2a2a2a",
+      "color2": "#8a1a1a"
+    },
+    "belt": {
+      "id": "belt",
+      "color": "#4a3a2a",
+      "color2": "#8a1a1a"
+    },
+    "back": {
+      "id": "none",
+      "color": "#2a2a2a",
+      "color2": "#8a1a1a"
+    },
+    "neck": {
+      "id": "none",
+      "color": "#2a2a2a",
+      "color2": "#8a1a1a"
+    },
+    "prop": {
+      "id": "none",
+      "color": "#5a3c22",
+      "color2": "#3a2a1a"
+    }
+  },
+  "rig": {
+    "restPose": "T"
+  },
+  "mesh": {
+    "detail": "high",
+    "shading": "smooth",
+    "morphs": false,
+    "upperLayers": false,
+    "splitGarments": false,
+    "lods": false,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave",
+      "WalkOld",
+      "IdleOld",
+      "IdleTired",
+      "IdleNervous",
+      "IdleConfident",
+      "AxeChop",
+      "Hammer",
+      "FishCast",
+      "FishIdle",
+      "SitIdle",
+      "Drink",
+      "Talk",
+      "CrossArms",
+      "Listen",
+      "HandsInPockets",
+      "LeanWall",
+      "Point",
+      "Shrug",
+      "Clap",
+      "Yawn",
+      "ScratchHead",
+      "CheckWatch",
+      "Read",
+      "CarryLantern",
+      "WarmHands",
+      "Surrender",
+      "HitTorsoFront"
+    ]
+  },
+  "faction": {
+    "id": "bw_vernon",
+    "role": "npc"
+  }
+}

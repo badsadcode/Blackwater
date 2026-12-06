@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "name": "Sheriff Dwayne Pickett Mesh",
+  "seed": 11,
+  "style": "chibi",
+  "theme": "casual",
+  "body": {
+    "race": "human",
+    "shape": {},
+    "height": 1.388,
+    "gender": 0.048,
+    "muscle": 0.466,
+    "fat": 0.321,
+    "headScale": 0.97,
+    "roundness": 0.656,
+    "legLength": 0.267,
+    "skin": "#d29b74"
+  },
+  "face": {
+    "eyes": "tall",
+    "iris": "#2a2a2a",
+    "mouth": "grin",
+    "brows": "none",
+    "browColor": "#3a2a1a",
+    "blush": true,
+    "nose": true,
+    "ears": false
+  },
+  "outfit": {
+    "hair": {
+      "id": "short",
+      "color": "#3a2a1a",
+      "color2": "#3a2a1a"
+    },
+    "beard": {
+      "id": "mustache",
+      "color": "#3a2a1a",
+      "color2": "#3a2a1a"
+    },
+    "head": {
+      "id": "slouch",
+      "color": "#b89a64",
+      "color2": "#c8a040"
+    },
+    "mask": {
+      "id": "none",
+      "color": "#b89a64",
+      "color2": "#c8a040"
+    },
+    "top": {
+      "id": "longsleeve",
+      "color": "#b89a64",
+      "color2": "#c8a040"
+    },
+    "bottom": {
+      "id": "pants",
+      "color": "#6a5232",
+      "color2": "#c8a040"
+    },
+    "legs": {
+      "id": "none",
+      "color": "#b89a64",
+      "color2": "#c8a040"
+    },
+    "feet": {
+      "id": "tallboots",
+      "color": "#6a5232",
+      "color2": "#c8a040"
+    },
+    "hands": {
+      "id": "none",
+      "color": "#6a5232",
+      "color2": "#c8a040"
+    },
+    "armor": {
+      "id": "waistcoat",
+      "color": "#b89a64",
+      "color2": "#c8a040"
+    },
+    "belt": {
+      "id": "belt",
+      "color": "#b89a64",
+      "color2": "#c8a040"
+    },
+    "back": {
+      "id": "none",
+      "color": "#6a5232",
+      "color2": "#c8a040"
+    },
+    "neck": {
+      "id": "none",
+      "color": "#b89a64",
+      "color2": "#c8a040"
+    },
+    "prop": {
+      "id": "none",
+      "color": "#6e4a2a",
+      "color2": "#3a2a1a"
+    }
+  },
+  "rig": {
+    "restPose": "T"
+  },
+  "mesh": {
+    "detail": "high",
+    "shading": "smooth",
+    "morphs": false,
+    "upperLayers": false,
+    "splitGarments": false,
+    "lods": false,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Wave",
+      "WalkOld",
+      "IdleOld",
+      "IdleTired",
+      "IdleNervous",
+      "IdleConfident",
+      "AxeChop",
+      "Hammer",
+      "FishCast",
+      "FishIdle",
+      "SitIdle",
+      "Drink",
+      "Talk",
+      "CrossArms",
+      "Listen",
+      "HandsInPockets",
+      "LeanWall",
+      "Point",
+      "Shrug",
+      "Clap",
+      "Yawn",
+      "ScratchHead",
+      "CheckWatch",
+      "Read",
+      "CarryLantern",
+      "WarmHands",
+      "Surrender",
+      "HitTorsoFront"
+    ]
+  },
+  "faction": {
+    "id": "bw_sheriff_pickett",
+    "role": "npc"
+  }
+}

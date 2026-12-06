@@ -1,0 +1,82 @@
+{
+  "format": "badcharacters-faction",
+  "version": 1,
+  "id": "bw_old_lenny",
+  "faction": {
+    "label": "Old Man Lenny",
+    "blurb": "Blackwater NPC",
+    "base": "casual",
+    "women": 0,
+    "height": [
+      1.62,
+      1.621
+    ],
+    "palette": [
+      "#1e2a3e",
+      "#2a2a30"
+    ],
+    "accents": [
+      "#c8a040"
+    ],
+    "patterns": {
+      "top": {
+        "patched": 1
+      }
+    },
+    "weaponStyles": [],
+    "roles": [
+      {
+        "id": "npc",
+        "label": "Old Man Lenny",
+        "weight": 1
+      }
+    ],
+    "slots": {
+      "hair": {
+        "long": 1
+      },
+      "beard": {
+        "full": 1
+      },
+      "head": {
+        "peaked": 1
+      },
+      "top": {
+        "greatcoat": 1
+      },
+      "bottom": {
+        "pants": 1
+      },
+      "feet": {
+        "boots": 1
+      },
+      "mask": {
+        "none": 1
+      },
+      "hands": {
+        "none": 1
+      },
+      "armor": {
+        "none": 1
+      },
+      "belt": {
+        "none": 1
+      },
+      "back": {
+        "none": 1
+      },
+      "neck": {
+        "scarf": 1
+      },
+      "prop": {
+        "none": 1
+      }
+    },
+    "skins": [
+      "#d8a888"
+    ],
+    "hairColors": [
+      "#eeeeea"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://6ia2oamlpq3q"
+
+[deps]
+
+files=["res://voice/blackwater_dialogue.character.translation", "res://voice/blackwater_dialogue.text.translation", "res://voice/blackwater_dialogue.set.translation", "res://voice/blackwater_dialogue.notes.translation"]
+
+source_file="res://voice/blackwater_dialogue.csv"
+dest_files=["res://voice/blackwater_dialogue.character.translation", "res://voice/blackwater_dialogue.text.translation", "res://voice/blackwater_dialogue.set.translation", "res://voice/blackwater_dialogue.notes.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

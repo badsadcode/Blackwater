@@ -1,0 +1,13 @@
+.godot/
+.vs/
+bin/
+obj/
+*.user
+/captures/
+/dist/
+Tests/**/bin/
+Tests/**/obj/
+__pycache__/
+voice/out/
+/Assets/Trees/
+/captures/
