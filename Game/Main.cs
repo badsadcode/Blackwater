@@ -129,11 +129,11 @@ public partial class Main : Node3D
     void AddBoatStations()
     {
         var d = Boat.Deck;
-        Interactable.Make(d, new Vector3(0, global::Blackwater.Boat.Boat.DeckTop + 1.1f, -4.0f), new Vector3(1.4f, 0.9f, 0.8f),
+        Interactable.Make(d, new Vector3(0, global::Blackwater.Boat.Boat.DeckTop + 1.1f, global::Blackwater.Boat.Boat.CabinFront + 0.7f), new Vector3(1.4f, 0.9f, 0.8f),
             () => "Take the wheel", p => p.TakeStation(global::Blackwater.Player.PlayerController.Station.Wheel));
-        Interactable.Make(d, new Vector3(0, global::Blackwater.Boat.Boat.DeckTop + 1.0f, 4.6f), new Vector3(1.2f, 1.2f, 1.6f),
+        Interactable.Make(d, global::Blackwater.Boat.Boat.TurretMount, new Vector3(1.2f, 1.2f, 1.6f),
             () => $"Man the gun ({Boat.Turret.Weapon?.Name})", p => p.TakeStation(global::Blackwater.Player.PlayerController.Station.Gun));
-        Interactable.Make(d, new Vector3(-1.35f, global::Blackwater.Boat.Boat.DeckTop + 1.0f, 1.9f), new Vector3(0.9f, 0.7f, 1.6f),
+        Interactable.Make(d, global::Blackwater.Boat.Boat.BenchAt + new Vector3(0, 1.0f, 0), new Vector3(1.7f, 0.7f, 0.9f),
             () => "Use the workbench", _ => Ui.OpenBench());
     }
 

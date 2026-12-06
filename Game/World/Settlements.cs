@@ -89,7 +89,7 @@ public sealed class Settlements
         // The boat moors side-on in front of the end platform, pointing along the channel (whichever way is
         // deeper further on), so you can drive straight off.
         var right = new Vector3(dir.Z, 0, -dir.X);
-        var moor = endWorld + dir * 6.5f; moor.Y = 0.6f;
+        var moor = endWorld + dir * (2.5f + Blackwater.Boat.Boat.Beam * 0.5f + 0.15f); moor.Y = 0.6f;   // hull against the platform edge
         float Depth(Vector3 d) { float s = 0; for (int k = 1; k <= 6; k++) s += MathF.Min(0f, G(moor + d * k * 10f)); return s; }
         var along = Depth(right) < Depth(-right) ? right : -right;
         Moorings[p.Id] = (moor, Mathf.Atan2(-along.X, -along.Z));

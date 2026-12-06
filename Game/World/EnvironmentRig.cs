@@ -49,7 +49,7 @@ public partial class EnvironmentRig : Node3D
             SsaoEnabled = true, SsaoRadius = 1.4f, SsaoIntensity = 1.6f, SsaoDetail = 0.6f,
             SsilEnabled = true, SsilRadius = 4f, SsilIntensity = 0.8f,
             GlowEnabled = true, GlowIntensity = 0.55f, GlowBloom = 0.06f, GlowHdrThreshold = 0.9f,
-            FogEnabled = true, FogDensity = 0.0009f, FogAerialPerspective = 0.6f, FogSkyAffect = 0.6f,
+            FogEnabled = true, FogDensity = 0.0005f, FogHeight = 3f, FogHeightDensity = 0.12f, FogAerialPerspective = 0.6f, FogSkyAffect = 0.6f,
             VolumetricFogEnabled = true, VolumetricFogDensity = 0.012f, VolumetricFogAnisotropy = 0.62f,
             VolumetricFogLength = 220f, VolumetricFogDetailSpread = 2.0f, VolumetricFogAmbientInject = 0.35f,
             VolumetricFogTemporalReprojectionEnabled = true,
@@ -164,9 +164,9 @@ public partial class EnvironmentRig : Node3D
         var fogNight = new Color(0.05f, 0.06f, 0.08f);
         var fogCol = fogNight.Lerp(fogDay, dayK);
         Env.FogLightColor = fogCol;
-        Env.FogDensity = Mathf.Lerp(0.0006f, 0.0016f, Mathf.Max(overcast * 0.6f, Dread * 0.8f)) + Rain * 0.0008f;
+        Env.FogDensity = Mathf.Lerp(0.00035f, 0.0011f, Mathf.Max(overcast * 0.5f, Dread * 0.8f)) + Rain * 0.0005f;
         Env.VolumetricFogAlbedo = fogCol.Lerp(new Color(0.8f, 0.82f, 0.78f), 0.4f);
-        Env.VolumetricFogDensity = Mathf.Lerp(0.0025f, 0.009f, Mathf.Max(overcast * 0.6f, Dread)) + nightK * 0.002f + Rain * 0.002f;
+        Env.VolumetricFogDensity = Mathf.Lerp(0.0012f, 0.005f, Mathf.Max(overcast * 0.5f, Dread)) + nightK * 0.001f + Rain * 0.0015f;
         Env.VolumetricFogEmission = new Color(0.02f, 0.025f, 0.035f) * nightK * 0.5f;
         Env.AmbientLightEnergy = Mathf.Lerp(0.45f, 1f, dayK);
         Env.AdjustmentSaturation = Mathf.Lerp(0.88f, 0.55f, Dread) - nightK * 0.15f;
@@ -196,7 +196,7 @@ public partial class EnvironmentRig : Node3D
         {
             _mist.GlobalPosition = new Vector3(Mathf.Snapped(camPos.X, 8f), 4f, Mathf.Snapped(camPos.Z, 8f));
             float morning = Mathf.Clamp(1f - Mathf.Abs(Hour - 6.5f) / 3f, 0f, 1f);
-            _mistMat.SetShaderParameter("density", 0.05f + 0.12f * Mathf.Max(morning, nightK * 0.7f) + 0.1f * Dread + (_weather == 1 ? 0.06f : 0f));
+            _mistMat.SetShaderParameter("density", 0.014f + 0.035f * Mathf.Max(morning, nightK * 0.7f) + 0.035f * Dread + (_weather == 1 ? 0.015f : 0f));
             _mistMat.SetShaderParameter("albedo", fogCol.Lerp(Colors.White, 0.35f));
         }
 

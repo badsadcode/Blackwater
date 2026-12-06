@@ -68,6 +68,28 @@ public partial class TestScript : Node
                 t.At(12.2f, () => { M.Env.Hour = 21f; M.FlyCam.LookFrom(new Vector3(436.5f, 3.9f, 1344.3f), new Vector3(433.6f, 3.8f, 1345.4f)); });
                 t.At(15f, () => t.Shot("glass_outpost_close"));
                 break;
+            case "walk":
+                // Walk a lap of the deck: bow, both sides, stern. Logs where the player gets to.
+                t.At(0.5f, () => { M.Env.ForceWeather(1); M.Env.Hour = 9f; p.BoardAt(new Vector3(0, global::Blackwater.Boat.Boat.DeckTop + 0.1f, 0.0f)); });
+                (Vector3 at, string name)[] route = { (new(1.8f, 0, 0), "side_mid"), (new(1.8f, 0, -3.3f), "side_cabin_front"), (new(0, 0, -5.6f), "bow"), (new(-1.8f, 0, -3.3f), "port_cabin_front"), (new(-1.8f, 0, 3.0f), "port_aft"), (new(0, 0, 6.3f), "stern"), (new(1.8f, 0, 3.0f), "stbd_aft"), (new(0, 0, -1.2f), "in_cabin") };
+                float when = 1f;
+                foreach (var (at, nm) in route)
+                {
+                    var target = at; var label = nm; float start = when;
+                    for (float k = 0; k < 6f; k += 0.05f) t.At(start + k, () => { var lp = p.Position; var d = new Vector3(target.X - lp.X, 0, target.Z - lp.Z); if (d.Length() > 0.3f) { p.SetLook(Mathf.Atan2(-d.X, -d.Z), 0.1f); p.TestWalk = true; } else p.TestWalk = false; });
+                    t.At(start + 6f, () => { var lp = p.Position; Log($"{label} reached={new Vector2(lp.X - target.X, lp.Z - target.Z).Length() < 0.6f} at {lp.X:0.0},{lp.Z:0.0}"); });
+                    when += 6.2f;
+                }
+                t.At(when, () => { p.TestWalk = false; p.SetLook(Mathf.Pi * 0.75f, -0.1f); });
+                t.At(when + 0.5f, () => t.Shot("walk_deck"));
+                t.At(when + 0.6f, () => { M.FlyCam.LookFrom(b.GlobalPosition + new Vector3(10, 7, 12), b.GlobalPosition + Vector3.Up); M.FlyCam.MakeCurrent(); });
+                t.At(when + 2f, () => t.Shot("walk_boat"));
+                t.At(when + 2.1f, () => { p.Cam.MakeCurrent(); p.PlaceInWorld(M.Places.Moorings["cypress_town"].pos + new Vector3(0, 1, 0), 0); M.Env.Hour = 10f; });
+                t.At(when + 2.2f, () => { var c = M.World.FindPoi("cypress_town"); M.FlyCam.LookFrom(new Vector3(c.DockX, 2.2f, c.DockZ), new Vector3(c.X, 2f, c.Z)); M.FlyCam.MakeCurrent(); M.Ui.ShowHud(false); });
+                t.At(when + 6f, () => t.Shot("fog_day"));
+                t.At(when + 6.1f, () => { M.Env.Hour = 6.6f; });
+                t.At(when + 9f, () => t.Shot("fog_dawn"));
+                break;
             case "talk":
                 t.At(1f, () => { var earl = M.Places.NpcStands["earl_boggins"]; p.PlaceInWorld(earl.pos + new Vector3(Mathf.Sin(earl.yaw), 0.3f, Mathf.Cos(earl.yaw)) * 2.2f, earl.yaw); p.SetLook(earl.yaw, -0.05f); Log("near earl"); });
                 t.At(2.5f, () => { t.Shot("talk_approach"); });

@@ -20,13 +20,18 @@ namespace Blackwater.Boat;
 /// </summary>
 public partial class Boat : RigidBody3D
 {
-    public const float Length = 12f, Beam = 4f, DeckTop = 0.6f, HullBottom = -0.9f;
-    public const float BaseMass = 26000f;
+    public const float Length = 14f, Beam = 5.2f, DeckTop = 0.6f, HullBottom = -0.9f;
+    public const float BaseMass = 34000f;
 
     // Where the player stands for each station (local).
-    public static readonly Vector3 WheelStand = new(0f, DeckTop, -3.05f);
-    public static readonly Vector3 GunStand = new(0f, DeckTop, 5.35f);
-    public static readonly Vector3 BenchStand = new(-0.55f, DeckTop, 1.9f);
+    // Deck plan (z): bow tip -7 · foredeck -7..-3.3 · wheelhouse -3.3..-0.5 · boarding gap -0.7..0.7 ·
+    // engine 0.4..2.2 · workbench 2.6..3.2 · gun platform 4.3..6.5 · stern rail 6.9. Walkways ≥ 1.1 m both sides.
+    public const float CabinHalfWidth = 1.2f, CabinFront = -3.3f, CabinBack = -0.5f, RailX = 2.45f;
+    public static readonly Vector3 WheelStand = new(0f, DeckTop, -1.95f);
+    public static readonly Vector3 GunStand = new(0f, DeckTop, 6.15f);
+    public static readonly Vector3 BenchStand = new(0f, DeckTop, 3.7f);
+    public static readonly Vector3 TurretMount = new(0f, DeckTop + 0.9f, 5.3f);
+    public static readonly Vector3 BenchAt = new(0f, DeckTop, 2.9f);
 
     public AnimatableBody3D Deck;
     public Turret Turret;
@@ -69,7 +74,7 @@ public partial class Boat : RigidBody3D
         Deck = new AnimatableBody3D { Name = "Deck", CollisionLayer = 4, CollisionMask = 0, SyncToPhysics = false };
         AddChild(Deck);
         BuildModel();
-        Turret = new Turret { Name = "Turret", Position = new Vector3(0, DeckTop + 0.9f, 4.55f) };
+        Turret = new Turret { Name = "Turret", Position = TurretMount };
         Deck.AddChild(Turret);
         Turret.Setup(this, progress, data);
         BuildAudio();
@@ -87,47 +92,47 @@ public partial class Boat : RigidBody3D
         var cabinMat = Mats.Rust(new Color(0.55f, 0.52f, 0.42f), 0.7f);
         var trim = Mats.Rust(new Color(0.42f, 0.12f, 0.08f), 0.8f);
 
-        // Hull: a tapered, pointed shape (visual), walkable deck plank box (collision).
+        // Hull: a tapered, pointed shape (visual); walkable plank boxes (collision) covering the deck outline.
         Deck.AddChild(new MeshInstance3D { Mesh = HullMesh(), MaterialOverride = hullMat });
-        kit.Box(new Vector3(0, DeckTop - 0.05f, 0.4f), new Vector3(Beam - 0.3f, 0.1f, Length - 1.6f), deckMat);
-        kit.Box(new Vector3(0, DeckTop - 0.05f, -Length * 0.5f + 1.2f), new Vector3(Beam * 0.55f, 0.1f, 1.4f), deckMat);
-        // Gunwale/railings: steel rail on posts (collision as one low wall), gaps midships for boarding.
-        float rh = 1.0f, rx = Beam * 0.5f - 0.1f;
+        kit.Box(new Vector3(0, DeckTop - 0.05f, 1.875f), new Vector3(Beam - 0.2f, 0.1f, 10.15f), deckMat);
+        kit.Box(new Vector3(0, DeckTop - 0.05f, -4.25f), new Vector3(2.9f, 0.1f, 2.1f), deckMat);
+        kit.Box(new Vector3(0, DeckTop - 0.05f, -5.9f), new Vector3(1.3f, 0.1f, 1.4f), deckMat);
+        // Railings (collision as low walls), with boarding gaps midships on both sides.
+        float rh = 1.0f, rx = RailX;
         void Rail(Vector3 a, Vector3 b)
         {
             var mid = (a + b) * 0.5f; float len = a.DistanceTo(b);
             float yaw = Mathf.RadToDeg(Mathf.Atan2(b.X - a.X, b.Z - a.Z));
             kit.Box(mid + new Vector3(0, rh * 0.5f, 0), new Vector3(0.08f, rh, len), trim, true, new Vector3(0, yaw, 0));
         }
-        Rail(new Vector3(-rx, DeckTop, -3.9f), new Vector3(-rx, DeckTop, -0.3f));
-        Rail(new Vector3(-rx, DeckTop, 1.3f), new Vector3(-rx, DeckTop, 5.9f));
-        Rail(new Vector3(rx, DeckTop, -3.9f), new Vector3(rx, DeckTop, -0.3f));
-        Rail(new Vector3(rx, DeckTop, 1.3f), new Vector3(rx, DeckTop, 5.9f));
-        Rail(new Vector3(-rx, DeckTop, 5.9f), new Vector3(rx, DeckTop, 5.9f));
-        Rail(new Vector3(-rx, DeckTop, -3.9f), new Vector3(0, DeckTop, -5.9f));
-        Rail(new Vector3(rx, DeckTop, -3.9f), new Vector3(0, DeckTop, -5.9f));
+        foreach (float sx in new[] { -1f, 1f })
+        {
+            Rail(new Vector3(sx * rx, DeckTop, -3.2f), new Vector3(sx * rx, DeckTop, -0.7f));
+            Rail(new Vector3(sx * rx, DeckTop, 0.7f), new Vector3(sx * rx, DeckTop, 6.9f));
+            Rail(new Vector3(sx * rx, DeckTop, -3.2f), new Vector3(0, DeckTop, -6.9f));
+        }
+        Rail(new Vector3(-rx, DeckTop, 6.9f), new Vector3(rx, DeckTop, 6.9f));
         // Tyres hung on the sides (fenders): the boat's been bumping docks for decades.
         var rubber = Mats.Get(Mats.Plain, new Color(0.05f, 0.05f, 0.05f), null, 0.2f);
-        foreach (float z in new[] { -2.5f, 0.5f, 3.5f })
-            foreach (float s in new[] { -1f, 1f })
-                kit.Cyl(new Vector3(s * (Beam * 0.5f + 0.12f), DeckTop - 0.45f, z), 0.38f, 0.22f, rubber, false, new Vector3(0, 0, 90), 0.38f, 14);
+        foreach (float z in new[] { -2.0f, 1.5f, 4.5f })
+            foreach (float sx in new[] { -1f, 1f })
+                kit.Cyl(new Vector3(sx * (Beam * 0.5f + 0.12f), DeckTop - 0.45f, z), 0.38f, 0.22f, rubber, false, new Vector3(0, 0, 90), 0.38f, 14);
 
-        // Wheelhouse: x ±1.4, z -4.6 .. -1.6, 2.3 m high. Windows all round, door at the back.
-        float wx = 1.4f, z0 = -4.6f, z1 = -1.6f, wh = 2.3f, y0 = DeckTop;
-        kit.Box(new Vector3(0, y0 + 0.5f, z0), new Vector3(wx * 2, 1.0f, 0.1f), cabinMat);                     // front, below window
-        kit.Box(new Vector3(0, y0 + wh - 0.2f, z0), new Vector3(wx * 2, 0.4f, 0.1f), cabinMat);               // front, above window
+        // Wheelhouse: windows all round, door at the back.
+        float wx = CabinHalfWidth, z0 = CabinFront, z1 = CabinBack, wh = 2.3f, y0 = DeckTop;
+        kit.Box(new Vector3(0, y0 + 0.5f, z0), new Vector3(wx * 2, 1.0f, 0.1f), cabinMat);
+        kit.Box(new Vector3(0, y0 + wh - 0.2f, z0), new Vector3(wx * 2, 0.4f, 0.1f), cabinMat);
         foreach (float x in new[] { -wx + 0.06f, 0f, wx - 0.06f })
-            kit.Box(new Vector3(x, y0 + 1.5f, z0), new Vector3(0.1f, 1.0f, 0.1f), cabinMat);                  // mullions
-        foreach (float s in new[] { -1f, 1f })
+            kit.Box(new Vector3(x, y0 + 1.5f, z0), new Vector3(0.1f, 1.0f, 0.1f), cabinMat);
+        foreach (float sx in new[] { -1f, 1f })
         {
-            kit.Box(new Vector3(s * wx, y0 + 0.5f, (z0 + z1) * 0.5f), new Vector3(0.1f, 1.0f, z1 - z0), cabinMat);
-            kit.Box(new Vector3(s * wx, y0 + wh - 0.2f, (z0 + z1) * 0.5f), new Vector3(0.1f, 0.4f, z1 - z0), cabinMat);
-            kit.Box(new Vector3(s * wx, y0 + 1.5f, (z0 + z1) * 0.5f), new Vector3(0.1f, 1.0f, 0.1f), cabinMat);
-            kit.Box(new Vector3(s * 0.94f, y0 + wh * 0.5f, z1), new Vector3(0.93f, wh, 0.1f), cabinMat);   // back wall either side of the door
+            kit.Box(new Vector3(sx * wx, y0 + 0.5f, (z0 + z1) * 0.5f), new Vector3(0.1f, 1.0f, z1 - z0), cabinMat);
+            kit.Box(new Vector3(sx * wx, y0 + wh - 0.2f, (z0 + z1) * 0.5f), new Vector3(0.1f, 0.4f, z1 - z0), cabinMat);
+            kit.Box(new Vector3(sx * wx, y0 + 1.5f, (z0 + z1) * 0.5f), new Vector3(0.1f, 1.0f, 0.1f), cabinMat);
+            kit.Box(new Vector3(sx * (wx + 0.5f) * 0.5f, y0 + wh * 0.5f, z1), new Vector3(wx - 0.5f, wh, 0.1f), cabinMat);   // back wall beside the door
         }
-        kit.Box(new Vector3(0, y0 + wh - 0.2f, z1), new Vector3(0.95f, 0.4f, 0.1f), cabinMat);                 // over the door
+        kit.Box(new Vector3(0, y0 + wh - 0.2f, z1), new Vector3(1.0f, 0.4f, 0.1f), cabinMat);
         kit.Box(new Vector3(0, y0 + wh + 0.06f, (z0 + z1) * 0.5f), new Vector3(wx * 2 + 0.3f, 0.12f, z1 - z0 + 0.4f), Mats.TinRoof());
-        // Windows (glass, no collision).
         var front = Mats.GlassPane(new Vector2(wx * 2 - 0.1f, 1.0f), false, 0f, null, 0.0f, 0.18f);
         kit.Pane(new Vector3(0, y0 + 1.5f, z0 - 0.07f), new Vector2(wx * 2 - 0.1f, 1.0f), 180f, front);
         var side = Mats.GlassPane(new Vector2(z1 - z0 - 0.1f, 1.0f), false, 0f, null, 0.0f, 0.3f);
@@ -154,37 +159,36 @@ public partial class Boat : RigidBody3D
         Deck.AddChild(_throttleLever);
         _throttleLever.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.02f, BottomRadius = 0.02f, Height = 0.35f }, MaterialOverride = Mats.Rust(new Color(0.2f, 0.2f, 0.2f), 0.3f), Position = new Vector3(0, 0.17f, 0) });
         _throttleLever.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.05f, Height = 0.1f }, MaterialOverride = Mats.Get(Mats.Plain, new Color(0.6f, 0.08f, 0.05f)), Position = new Vector3(0, 0.36f, 0) });
-        // A dim cabin lamp. Warm. The only cosy thing for miles.
         kit.Lamp(new Vector3(0, y0 + wh - 0.25f, (z0 + z1) * 0.5f), new Color(1f, 0.68f, 0.35f), 0.9f, 5f, true);
 
-        // Engine housing and exhaust.
-        kit.Box(new Vector3(0, y0 + 0.5f, 0.2f), new Vector3(1.8f, 1.0f, 2.2f), Mats.Rust(new Color(0.25f, 0.25f, 0.22f), 0.85f));
-        kit.Cyl(new Vector3(0.6f, y0 + 1.9f, -0.4f), 0.16f, 1.9f, Mats.Rust(new Color(0.12f, 0.12f, 0.12f), 0.9f), false);
-        // Workbench (port side, aft of the engine), with a vice and a toolbox once Earl's is back.
-        kit.Box(new Vector3(-1.35f, y0 + 0.45f, 1.9f), new Vector3(0.7f, 0.9f, 1.5f), Mats.DarkWood(0.8f));
-        kit.Box(new Vector3(-1.35f, y0 + 0.93f, 1.9f), new Vector3(0.8f, 0.06f, 1.6f), Mats.Wood(0.8f));
-        kit.Box(new Vector3(-1.4f, y0 + 1.03f, 1.5f), new Vector3(0.18f, 0.14f, 0.12f), Mats.Rust(new Color(0.15f, 0.25f, 0.35f), 0.5f), false);
-        // Storage: crates and a barrel by the stern.
-        kit.Box(new Vector3(1.35f, y0 + 0.35f, 3.0f), new Vector3(0.7f, 0.7f, 0.7f), Mats.Wood(0.8f));
-        kit.Box(new Vector3(1.35f, y0 + 0.95f, 3.05f), new Vector3(0.5f, 0.5f, 0.5f), Mats.Wood(0.7f));
-        kit.Cyl(new Vector3(1.35f, y0 + 0.45f, 2.1f), 0.3f, 0.9f, Mats.Rust(new Color(0.45f, 0.18f, 0.1f), 0.8f));
+        // Engine housing and exhaust (midships, narrow: walkways either side).
+        kit.Box(new Vector3(0, y0 + 0.5f, 1.3f), new Vector3(1.6f, 1.0f, 1.8f), Mats.Rust(new Color(0.25f, 0.25f, 0.22f), 0.85f));
+        kit.Cyl(new Vector3(0.5f, y0 + 1.9f, 0.8f), 0.16f, 1.9f, Mats.Rust(new Color(0.12f, 0.12f, 0.12f), 0.9f), false);
+        // Workbench aft of the engine, across the boat, facing the stern.
+        var b0 = BenchAt;
+        kit.Box(b0 + new Vector3(0, 0.45f, 0), new Vector3(1.6f, 0.9f, 0.6f), Mats.DarkWood(0.8f));
+        kit.Box(b0 + new Vector3(0, 0.93f, 0.05f), new Vector3(1.7f, 0.06f, 0.75f), Mats.Wood(0.8f));
+        kit.Box(b0 + new Vector3(-0.5f, 1.03f, 0.2f), new Vector3(0.18f, 0.14f, 0.12f), Mats.Rust(new Color(0.15f, 0.25f, 0.35f), 0.5f), false);
+        // Storage in the stern corners, out of the way.
+        kit.Box(new Vector3(1.95f, y0 + 0.35f, 6.35f), new Vector3(0.7f, 0.7f, 0.7f), Mats.Wood(0.8f));
+        kit.Cyl(new Vector3(-1.95f, y0 + 0.45f, 6.35f), 0.3f, 0.9f, Mats.Rust(new Color(0.45f, 0.18f, 0.1f), 0.8f));
         // Weapon platform: a steel plate and a pedestal.
-        kit.Box(new Vector3(0, y0 + 0.08f, 4.6f), new Vector3(2.4f, 0.16f, 2.4f), Mats.Rust(new Color(0.3f, 0.3f, 0.28f), 0.7f));
-        kit.Cyl(new Vector3(0, y0 + 0.5f, 4.55f), 0.22f, 0.8f, Mats.Rust(new Color(0.2f, 0.22f, 0.2f), 0.6f));
+        kit.Box(new Vector3(0, y0 + 0.015f, 5.4f), new Vector3(2.4f, 0.03f, 2.2f), Mats.Rust(new Color(0.3f, 0.3f, 0.28f), 0.7f), false);   // flush: nothing to trip on
+        kit.Cyl(new Vector3(0, y0 + 0.5f, TurretMount.Z), 0.22f, 0.8f, Mats.Rust(new Color(0.2f, 0.22f, 0.2f), 0.6f));
 
         // Lights.
-        _headL = Headlight(new Vector3(-0.6f, DeckTop + 0.6f, -5.6f));
-        _headR = Headlight(new Vector3(0.6f, DeckTop + 0.6f, -5.6f));
+        _headL = Headlight(new Vector3(-0.45f, DeckTop + 0.55f, -6.3f));
+        _headR = Headlight(new Vector3(0.45f, DeckTop + 0.55f, -6.3f));
         _search = new SpotLight3D
         {
-            Position = new Vector3(0, y0 + wh + 0.45f, -3.2f), LightColor = new Color(1f, 0.96f, 0.85f), LightEnergy = 12f, SpotRange = 160f, SpotAngle = 9f,
+            Position = new Vector3(0, y0 + wh + 0.45f, z0 + 0.8f), LightColor = new Color(1f, 0.96f, 0.85f), LightEnergy = 12f, SpotRange = 160f, SpotAngle = 9f,
             ShadowEnabled = true, LightVolumetricFogEnergy = 4f, Visible = false,
         };
         Deck.AddChild(_search);
-        kit.Cyl(new Vector3(0, y0 + wh + 0.3f, -3.2f), 0.22f, 0.35f, Mats.Rust(new Color(0.2f, 0.2f, 0.2f), 0.6f), false, new Vector3(90, 0, 0));
+        kit.Cyl(new Vector3(0, y0 + wh + 0.3f, z0 + 0.8f), 0.22f, 0.35f, Mats.Rust(new Color(0.2f, 0.2f, 0.2f), 0.6f), false, new Vector3(90, 0, 0));
         _navLights.Add(kit.Lamp(new Vector3(-wx - 0.05f, y0 + wh - 0.3f, z0 + 0.4f), new Color(1f, 0.1f, 0.05f), 0.6f, 3.5f, false));
         _navLights.Add(kit.Lamp(new Vector3(wx + 0.05f, y0 + wh - 0.3f, z0 + 0.4f), new Color(0.1f, 1f, 0.2f), 0.6f, 3.5f, false));
-        _navLights.Add(kit.Lamp(new Vector3(0, y0 + 1.3f, 5.95f), new Color(1f, 0.95f, 0.85f), 0.8f, 6f, false));
+        _navLights.Add(kit.Lamp(new Vector3(0, y0 + 1.3f, 6.95f), new Color(1f, 0.95f, 0.85f), 0.8f, 6f, false));
 
         _visualUpgrades = new Node3D { Name = "Upgrades" };
         Deck.AddChild(_visualUpgrades);
@@ -203,8 +207,8 @@ public partial class Boat : RigidBody3D
     static ArrayMesh HullMesh()
     {
         // Half-width at stations along z (bow at -L/2).
-        float[] zs = { -6f, -5.2f, -4f, -2f, 2f, 5.4f, 6f };
-        float[] hw = { 0.05f, 0.95f, 1.65f, 2f, 2f, 1.9f, 1.7f };
+        float[] zs = { -7f, -5.6f, -3.2f, 2.5f, 6.3f, 7f };
+        float[] hw = { 0.05f, 1.45f, 2.6f, 2.6f, 2.5f, 2.25f };
         var st = new SurfaceTool();
         st.Begin(Mesh.PrimitiveType.Triangles);
         Vector3 Top(int i, float s) => new(s * hw[i], DeckTop, zs[i]);
@@ -240,27 +244,27 @@ public partial class Boat : RigidBody3D
         // Armour plates bolted along the sides, more per level; window bars at 4; a ram at the bow at 7; cage at 9.
         for (int i = 0; i < armor; i++)
         {
-            float z = -3.6f + (i % 5) * 1.9f; float side = i < 5 ? -1f : 1f;
+            float z = -2.6f + (i % 5) * 1.9f; float side = i < 5 ? -1f : 1f;
             if (armor >= 5 && i < 5) { kit.Box(new Vector3(-Beam * 0.5f - 0.05f, DeckTop - 0.25f, z), new Vector3(0.06f, 0.75f, 1.7f), plate, false); kit.Box(new Vector3(Beam * 0.5f + 0.05f, DeckTop - 0.25f, z), new Vector3(0.06f, 0.75f, 1.7f), plate, false); }
             else kit.Box(new Vector3(side * (Beam * 0.5f + 0.05f), DeckTop - 0.25f, z), new Vector3(0.06f, 0.75f, 1.7f), plate, false);
         }
         if (armor >= 4)
             for (int b = 0; b < 6; b++)
-                kit.Box(new Vector3(-1.2f + b * 0.48f, DeckTop + 1.5f, -4.68f), new Vector3(0.04f, 1.0f, 0.04f), plate, false);
+                kit.Box(new Vector3(-1.05f + b * 0.42f, DeckTop + 1.5f, CabinFront - 0.09f), new Vector3(0.04f, 1.0f, 0.04f), plate, false);
         if (armor >= 7)
         {
-            kit.Box(new Vector3(-0.55f, DeckTop - 0.3f, -5.6f), new Vector3(0.1f, 1.0f, 1.4f), plate, false, new Vector3(0, -38, 0));
-            kit.Box(new Vector3(0.55f, DeckTop - 0.3f, -5.6f), new Vector3(0.1f, 1.0f, 1.4f), plate, false, new Vector3(0, 38, 0));
+            kit.Box(new Vector3(-0.5f, DeckTop - 0.3f, -6.3f), new Vector3(0.1f, 1.0f, 1.4f), plate, false, new Vector3(0, -38, 0));
+            kit.Box(new Vector3(0.5f, DeckTop - 0.3f, -6.3f), new Vector3(0.1f, 1.0f, 1.4f), plate, false, new Vector3(0, 38, 0));
         }
-        if (armor >= 9) kit.Box(new Vector3(0, DeckTop + 2.6f, -3.1f), new Vector3(3.1f, 0.08f, 3.4f), plate, false);
+        if (armor >= 9) kit.Box(new Vector3(0, DeckTop + 2.6f, (CabinFront + CabinBack) * 0.5f), new Vector3(2.7f, 0.08f, 3.2f), plate, false);
         // Engine: a second exhaust at 3, bigger stacks at 6, a supercharger box at 8.
         var soot = Mats.Rust(new Color(0.1f, 0.1f, 0.1f), 0.9f);
-        if (speed >= 3) kit.Cyl(new Vector3(-0.6f, DeckTop + 1.9f, -0.4f), speed >= 6 ? 0.22f : 0.15f, 1.9f + speed * 0.08f, soot, false);
-        if (speed >= 6) kit.Cyl(new Vector3(0.6f, DeckTop + 2.0f, -0.4f), 0.22f, 2.1f, soot, false);
-        if (speed >= 8) kit.Box(new Vector3(0, DeckTop + 1.25f, 0.6f), new Vector3(1.0f, 0.5f, 0.9f), Mats.Rust(new Color(0.5f, 0.1f, 0.05f), 0.4f), false);
+        if (speed >= 3) kit.Cyl(new Vector3(-0.5f, DeckTop + 1.9f, 0.8f), speed >= 6 ? 0.22f : 0.15f, 1.9f + speed * 0.08f, soot, false);
+        if (speed >= 6) kit.Cyl(new Vector3(0.5f, DeckTop + 2.0f, 0.8f), 0.22f, 2.1f, soot, false);
+        if (speed >= 8) kit.Box(new Vector3(0, DeckTop + 1.25f, 1.6f), new Vector3(1.0f, 0.5f, 0.9f), Mats.Rust(new Color(0.5f, 0.1f, 0.05f), 0.4f), false);
         // Weapons: a gun shield at 2, wider at 5; ammo boxes.
-        if (weap >= 2) kit.Box(new Vector3(0, DeckTop + 1.0f, 3.5f), new Vector3(weap >= 5 ? 2.2f : 1.4f, 0.9f, 0.06f), plate, true);
-        for (int i = 0; i < Math.Min(weap, 4); i++) kit.Box(new Vector3(-1.4f, DeckTop + 0.2f + i * 0.0f, 4.0f + i * 0.45f), new Vector3(0.35f, 0.4f, 0.4f), Mats.Rust(new Color(0.25f, 0.3f, 0.15f), 0.4f), false);
+        if (weap >= 2) kit.Box(new Vector3(0, DeckTop + 1.0f, 4.4f), new Vector3(weap >= 5 ? 2.2f : 1.4f, 0.9f, 0.06f), plate, true);
+        for (int i = 0; i < Math.Min(weap, 4); i++) kit.Box(new Vector3(-1.95f, DeckTop + 0.2f, 4.6f + i * 0.45f), new Vector3(0.35f, 0.4f, 0.4f), Mats.Rust(new Color(0.25f, 0.3f, 0.15f), 0.4f), false);
         // Extra lights from the searchlight blueprint.
         Turret?.RefreshWeapon();
         LocalizeMaterials(Deck);
@@ -378,7 +382,7 @@ public partial class Boat : RigidBody3D
 
         // Propeller and rudder (only bite when the stern is in the water).
         float speedLvl = _p.Upgrades["speed"];
-        float maxThrust = 62000f * (1f + 0.15f * speedLvl);
+        float maxThrust = 80000f * (1f + 0.15f * speedLvl);
         float topBoost = 1f + 0.12f * speedLvl;
         float throttle = Throttle >= 0 ? Throttle / 5f : Throttle / 2f * 0.5f;
         var stern = xf * new Vector3(0, HullBottom + 0.2f, Length * 0.5f - 0.3f);

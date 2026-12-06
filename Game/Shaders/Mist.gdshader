@@ -16,7 +16,9 @@ void fog() {
 	vec3 q = wp * vec3(0.02, 0.09, 0.02) + vec3(drift.x, 0.015, drift.y) * TIME * 0.04;
 	float n = texture(noise3d, q).r;
 	float n2 = texture(noise3d, q * 2.7 + 0.5).r;
-	float wisps = smoothstep(0.25, 0.8, n * 0.75 + n2 * 0.35);
+	// Patches and banks with clear lanes between them, not an even soup.
+	float banks = smoothstep(0.42, 0.62, texture(noise3d, wp * vec3(0.004, 0.02, 0.004) + vec3(0.3, 0.0, 0.7) * TIME * 0.003).r);
+	float wisps = smoothstep(0.4, 0.85, n * 0.75 + n2 * 0.35) * banks;
 	// Fade at the volume's sides so the box edges never show.
 	float edge = smoothstep(0.0, 0.25, 1.0 - max(abs(UVW.x - 0.5), abs(UVW.z - 0.5)) * 2.0);
 	DENSITY = density * layer * wisps * edge;

@@ -32,7 +32,8 @@ public partial class PlayerController : CharacterBody3D
     public bool OnBoat => GetParent() == _boat;
     public bool Swimming { get; private set; }
     public bool Crouching { get; private set; }
-    public bool InputLocked;                       // dialogue, menus
+    public bool InputLocked;
+    public bool TestWalk;                          // scripted tests: hold W                       // dialogue, menus
     public IInteractable Focus { get; private set; }
     public float Shake;
     public event Action Died;
@@ -154,7 +155,7 @@ public partial class PlayerController : CharacterBody3D
         bool run = false, jump = false, crouch = false;
         if (active)
         {
-            if (Input.IsPhysicalKeyPressed(Key.W)) input.Y += 1;
+            if (Input.IsPhysicalKeyPressed(Key.W) || TestWalk) input.Y += 1;
             if (Input.IsPhysicalKeyPressed(Key.S)) input.Y -= 1;
             if (Input.IsPhysicalKeyPressed(Key.A)) input.X -= 1;
             if (Input.IsPhysicalKeyPressed(Key.D)) input.X += 1;
@@ -279,7 +280,7 @@ public partial class PlayerController : CharacterBody3D
         if (OnBoat)
         {
             var lp = Position;
-            bool overDeck = MathF.Abs(lp.X) < Boat.Boat.Beam * 0.5f - 0.15f && lp.Z > -5.5f && lp.Z < 5.9f;
+            bool overDeck = MathF.Abs(lp.X) < Boat.Boat.RailX - 0.1f && lp.Z > -Boat.Boat.Length * 0.5f + 1.2f && lp.Z < Boat.Boat.Length * 0.5f - 0.15f;
             if (overDeck && lp.Y < Boat.Boat.DeckTop - 0.05f && lp.Y > Boat.Boat.DeckTop - 1.5f) { Position = lp with { Y = Boat.Boat.DeckTop }; Velocity = Velocity with { Y = 0f }; return; }
             if (GlobalPosition.Y < _boat.GlobalPosition.Y - 0.8f) { Reparent(Main.Instance, true); _yaw = Rotation.Y; LeaveStation(); }
         }
