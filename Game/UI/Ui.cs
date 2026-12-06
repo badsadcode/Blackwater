@@ -386,7 +386,7 @@ void fragment() {
         return new Vector2(px, py) * (624f / 1170f);
     }
 
-    void OpenMap()
+    public void OpenMap()
     {
         _map.Visible = true;
         M.SetPaused(true);

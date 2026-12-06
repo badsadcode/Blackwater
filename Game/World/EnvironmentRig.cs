@@ -144,12 +144,12 @@ public partial class EnvironmentRig : Node3D
         float moonElev = 35f + 10f * Mathf.Sin(Hour * 0.3f);
         Moon.RotationDegrees = new Vector3(-moonElev, 210f, 0);
         Moon.Visible = nightK > 0.01f;
-        Moon.LightEnergy = nightK * Mathf.Lerp(0.16f, 0.05f, overcast);
+        Moon.LightEnergy = nightK * Mathf.Lerp(0.32f, 0.12f, overcast);
 
         // Sky colours.
         var dayTop = new Color(0.36f, 0.45f, 0.52f).Lerp(new Color(0.45f, 0.47f, 0.47f), overcast);
         var duskTop = new Color(0.22f, 0.22f, 0.3f);
-        var nightTop = new Color(0.012f, 0.016f, 0.03f);
+        var nightTop = new Color(0.02f, 0.028f, 0.05f);
         var top = nightTop.Lerp(duskTop.Lerp(dayTop, 1f - golden), dayK);
         var horizonDay = new Color(0.62f, 0.62f, 0.55f).Lerp(new Color(0.85f, 0.45f, 0.25f), golden);
         var horizon = new Color(0.03f, 0.04f, 0.05f).Lerp(horizonDay, dayK);
@@ -166,7 +166,7 @@ public partial class EnvironmentRig : Node3D
         Env.VolumetricFogAlbedo = fogCol.Lerp(new Color(0.8f, 0.82f, 0.78f), 0.4f);
         Env.VolumetricFogDensity = Mathf.Lerp(0.0025f, 0.009f, Mathf.Max(overcast * 0.6f, Dread)) + nightK * 0.002f + Rain * 0.002f;
         Env.VolumetricFogEmission = new Color(0.02f, 0.025f, 0.035f) * nightK * 0.5f;
-        Env.AmbientLightEnergy = Mathf.Lerp(0.25f, 1f, dayK);
+        Env.AmbientLightEnergy = Mathf.Lerp(0.45f, 1f, dayK);
         Env.AdjustmentSaturation = Mathf.Lerp(0.88f, 0.55f, Dread) - nightK * 0.15f;
         Env.TonemapExposure = Mathf.Lerp(1.6f, 1.0f, dayK);
 

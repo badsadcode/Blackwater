@@ -47,6 +47,15 @@ public partial class TestScript : Node
                 t.At(20f, () => { Log("fighting"); t.Shot("enc_fight"); });
                 t.At(30f, () => { t._fire = false; Log("end"); });
                 break;
+            case "ui":
+                t.At(1f, () => { M.Progress.Scrap = 240; M.Progress.Flags.Add("workbench"); M.Progress.Blueprints.Add("speed"); M.Progress.WeaponsUnlocked.Add("swamp_poker"); M.Progress.Discovered.Add("cypress_town"); M.Ui.OpenBench(); });
+                t.At(2f, () => t.Shot("ui_bench"));
+                t.At(2.2f, () => { foreach (var c in new[] { "armor", "armor", "armor", "armor", "speed", "speed", "speed", "speed", "weapons", "weapons" }) M.Progress.TryUpgrade(M.Data, c); M.Boat.RefreshUpgrades(); M.Ui.CloseAll(); });
+                t.At(3f, () => { M.Progress.StartQuest(M.Data.FindQuest("mostly_waterproof")); M.Ui.OpenMap(); });
+                t.At(4f, () => t.Shot("ui_map"));
+                t.At(4.5f, () => { M.Ui.CloseAll(); M.FlyCam.LookFrom(b.GlobalPosition + new Vector3(9, 5, 10), b.GlobalPosition + Vector3.Up); M.FlyCam.MakeCurrent(); });
+                t.At(6f, () => { Log("upgraded"); t.Shot("ui_upgraded_boat"); });
+                break;
             case "talk":
                 t.At(1f, () => { var earl = M.Places.NpcStands["earl_boggins"]; p.PlaceInWorld(earl.pos + new Vector3(Mathf.Sin(earl.yaw), 0.3f, Mathf.Cos(earl.yaw)) * 2.2f, earl.yaw); p.SetLook(earl.yaw, -0.05f); Log("near earl"); });
                 t.At(2.5f, () => { t.Shot("talk_approach"); });
