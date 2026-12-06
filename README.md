@@ -10,6 +10,11 @@ Design: [`docs/Blackwater.md`](docs/Blackwater.md) · Map: [`docs/Blackwater.png
 
 ## Run it
 
+**Double-click `Play Blackwater.bat`.** It builds the game and starts it (first run also imports assets and copies the
+trees). `Open in Godot Editor.bat` opens the project. If Godot moves, edit the `GODOT=` line in both files.
+
+The long way:
+
 * Godot **4.7.2 .NET** (`D:\GODOT472\...`), .NET SDK 8+. Open `project.godot` and press Play, or:
   `dotnet build Blackwater.csproj` then run Godot with `--path .`
 * First time on a new machine: copy the trees in with `tools/import_trees.ps1` (they're kept out of git, like River's).

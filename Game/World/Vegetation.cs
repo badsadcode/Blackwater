@@ -43,7 +43,6 @@ public partial class Vegetation : Node3D
     public void Build(TerrainField f, WorldData w)
     {
         _f = f; _w = w;
-        float Wet(Sample s, float lo, float hi) => s.Shore > lo && s.Shore < hi ? 1f : 0f;
         Add("bald_cypress", new[] { "A", "B", "C" }, 10f, s => s.Channel ? 0f : (s.H > -1.1f && s.Shore < 30f ? 0.11f * (0.5f + s.Noise) : s.Shore < 90f ? 0.025f : 0.008f), moss: true, height: 20f, smin: 0.2f, smax: 0.6f);
         Add("southern_live_oak", new[] { "A", "B", "C" }, 10f, s => s.H > 0.4f && s.Shore > 12f ? 0.016f * (0.3f + s.Noise) : 0f, moss: true, height: 13f);
         Add("white_willow", new[] { "A" }, 10f, s => s.H > 0.2f && s.Shore > 3f && s.Shore < 25f ? 0.01f : 0f, height: 12f);
