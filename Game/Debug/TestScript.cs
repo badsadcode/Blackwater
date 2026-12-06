@@ -1,0 +1,86 @@
+using System;
+using System.Collections.Generic;
+using Blackwater.Player;
+using Godot;
+
+namespace Blackwater.Debug;
+
+/// <summary>
+/// Scripted play-throughs for checking the game without hands on the keyboard (`-- --test=name`):
+/// each test is a list of timed steps; "shot:name" saves the current (player) view to captures/name.png.
+/// Prints TEST lines (positions, speeds, states) so a run can be read from the log. Quits at the end.
+///   drive      take the wheel, throttle up, steer, check the boat moves and turns; walk on the moving deck
+///   encounter  meet the Miremaw: it stalks, charges and bites; the gunner shoots back
+///   talk       talk to Earl, accept the first quest
+/// </summary>
+public partial class TestScript : Node
+{
+    readonly List<(float at, Action step)> _steps = new();
+    float _t; int _next;
+    static Main M => Main.Instance;
+
+    public static TestScript For(string name)
+    {
+        var t = new TestScript { Name = "Test_" + name, ProcessMode = ProcessModeEnum.Always };
+        var b = Main.Instance.Boat; var p = Main.Instance.Player;
+        void Log(string what) => GD.Print($"TEST {name} t={t._t:0.0} {what} boat={b.GlobalPosition.X:0.0},{b.GlobalPosition.Y:0.00},{b.GlobalPosition.Z:0.0} v={b.ForwardSpeed:0.0} hull={Main.Instance.Progress.BoatHull:0} onboat={p.OnBoat} player={p.GlobalPosition.X:0.0},{p.GlobalPosition.Y:0.00},{p.GlobalPosition.Z:0.0} mode={Main.Instance.Director.Mode}");
+        switch (name)
+        {
+            case "drive":
+                t.At(1f, () => { Log("start"); p.TakeStation(PlayerController.Station.Wheel); });
+                t.At(1.5f, () => t.Shot("drive_wheel"));
+                t.At(2f, () => { b.ThrottleUp(); b.ThrottleUp(); b.ThrottleUp(); Log("throttle 3"); });
+                t.At(10f, () => { Log("cruising"); t.Shot("drive_cruise"); p.LeaveStation(); b.Steer = 0.8f; });
+                t.At(16f, () => { Log("turned"); b.Steer = 0f; });
+                t.At(16.5f, () => { p.SetLook(Mathf.Pi, -0.15f); });
+                t.At(19f, () => { Log("left wheel, throttle held"); t.Shot("drive_deck"); });
+                t.At(24f, () => { Log("end"); });
+                break;
+            case "encounter":
+                t.At(0.2f, () => { b.Teleport(new Vector3(234, 0.2f, 517), 0f); });
+                t.At(0.5f, () => { M.Progress.Flags.Add("met_miremaw"); p.TakeStation(PlayerController.Station.Gun); b.ThrottleUp(); b.ThrottleUp(); });
+                t.At(1f, () => { var d = M.Director; d.Miremaw.PlaceAt(b.GlobalPosition + new Vector3(60, -3, 30), Vector3.Left); typeof(Creature.Director).GetMethod("Enter", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(d, new object[] { Creature.Director.State.Stalk }); Log("stalk"); });
+                t.At(6f, () => { Log("stalking"); AimAtCreature(); t.Shot("enc_stalk"); });
+                for (float s = 6.2f; s < 30f; s += 0.2f) t.At(s, AimAtCreature);
+                t.At(14f, () => { Log("charge?"); AimAtCreature(); t.Shot("enc_charge"); });
+                t.At(14.1f, () => t._fire = true);
+                t.At(20f, () => { Log("fighting"); t.Shot("enc_fight"); });
+                t.At(30f, () => { t._fire = false; Log("end"); });
+                break;
+            case "talk":
+                t.At(1f, () => { var earl = M.Places.NpcStands["earl_boggins"]; p.PlaceInWorld(earl.pos + new Vector3(Mathf.Sin(earl.yaw), 0.3f, Mathf.Cos(earl.yaw)) * 2.2f, earl.yaw); p.SetLook(earl.yaw, -0.05f); Log("near earl"); });
+                t.At(2.5f, () => { t.Shot("talk_approach"); });
+                t.At(3f, () => { foreach (var n in M.GetChildren()) if (n is Npc.Npc npc && npc.Id == "earl_boggins") M.Dialogue.Talk(npc); });
+                t.At(5f, () => t.Shot("talk_line"));
+                for (int i = 0; i < 6; i++) t.At(6f + i * 0.6f, () => { M.Ui.FinishLine(); Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = Key.E, Pressed = true }); });
+                t.At(11f, () => t.Shot("talk_choice"));
+                t.At(11.5f, () => Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = Key.Key1, Pressed = true }));
+                for (int i = 0; i < 3; i++) t.At(12f + i * 0.6f, () => { M.Ui.FinishLine(); Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = Key.E, Pressed = true }); });
+                t.At(15f, () => { Log($"quest={M.Progress.State("mostly_waterproof")}"); t.Shot("talk_after"); });
+                break;
+        }
+        t.At(t._steps.Count > 0 ? t._steps[^1].at + 1f : 1f, () => Main.Instance.GetTree().Quit());
+        return t;
+
+        void AimAtCreature() { var m = Main.Instance.Director.Miremaw; p.Cam.LookAt(m.HeadPosition + Vector3.Up, Vector3.Up); var f = -p.Cam.GlobalBasis.Z; p.SetLook(Mathf.Atan2(-f.X, -f.Z) - b.GlobalRotation.Y, Mathf.Asin(Mathf.Clamp(f.Y, -1, 1))); }
+    }
+
+    bool _fire;
+    void At(float time, Action a) { _steps.Add((time, a)); _steps.Sort((x, y) => x.at.CompareTo(y.at)); }
+
+    void Shot(string name)
+    {
+        var img = GetViewport().GetTexture().GetImage();
+        string dir = ProjectSettings.GlobalizePath("res://captures");
+        System.IO.Directory.CreateDirectory(dir);
+        img.SavePng(System.IO.Path.Combine(dir, name + ".png"));
+        GD.Print($"CAPTURE {name}");
+    }
+
+    public override void _Process(double delta)
+    {
+        _t += (float)delta;
+        while (_next < _steps.Count && _steps[_next].at <= _t) _steps[_next++].step();
+        if (_fire) M.Boat.Turret.Trigger(true, (float)delta);
+    }
+}

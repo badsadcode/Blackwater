@@ -606,8 +606,8 @@
    "id": "delta_outpost",
    "name": "Delta Outpost",
    "centre": [
-    198.2,
-    1319.7
+    430.7,
+    1343.7
    ],
    "dock": [
     515.3,
@@ -619,8 +619,8 @@
    "id": "wardens_station",
    "name": "Warden's Station",
    "centre": [
-    -558.6,
-    530.6
+    -387.2,
+    586.0
    ],
    "dock": [
     -306.3,
@@ -632,8 +632,8 @@
    "id": "church_ruins",
    "name": "Church Ruins",
    "centre": [
-    -1243.2,
-    68.0
+    -1046.8,
+    87.0
    ],
    "dock": [
     -962.2,
@@ -645,8 +645,8 @@
    "id": "plantation",
    "name": "Old Plantation",
    "centre": [
-    -1225.2,
-    -503.4
+    -1562.8,
+    -343.8
    ],
    "dock": [
     -1639.6,
@@ -658,8 +658,8 @@
    "id": "cypress_town",
    "name": "Cypress Town",
    "centre": [
-    -36.0,
-    -340.1
+    -112.9,
+    -115.8
    ],
    "dock": [
     -140.5,
@@ -671,8 +671,8 @@
    "id": "fishery",
    "name": "Fishery",
    "centre": [
-    576.6,
-    95.2
+    668.1,
+    156.7
    ],
    "dock": [
     738.7,
@@ -684,8 +684,8 @@
    "id": "sawmill",
    "name": "Sawmill",
    "centre": [
-    1351.4,
-    -408.2
+    1198.7,
+    -363.8
    ],
    "dock": [
     1117.1,
@@ -697,8 +697,8 @@
    "id": "north_docks",
    "name": "North Docks",
    "centre": [
-    1567.6,
-    -1183.7
+    1488.1,
+    -1106.7
    ],
    "dock": [
     1427.0,
@@ -710,8 +710,8 @@
    "id": "logging_camp",
    "name": "Logging Camp",
    "centre": [
-    -720.7,
-    -1074.8
+    -761.1,
+    -959.1
    ],
    "dock": [
     -789.2,
@@ -723,8 +723,8 @@
    "id": "lighthouse",
    "name": "Old Lighthouse",
    "centre": [
-    738.7,
-    -993.2
+    672.6,
+    -876.6
    ],
    "dock": [
     630.6,
@@ -736,8 +736,8 @@
    "id": "research",
    "name": "Research Facility",
    "centre": [
-    576.6,
-    -1564.6
+    408.1,
+    -1365.6
    ],
    "dock": [
     353.2,
@@ -749,8 +749,8 @@
    "id": "marsh_lab",
    "name": "Marsh Laboratory",
    "centre": [
-    1675.7,
-    312.9
+    1543.0,
+    337.9
    ],
    "dock": [
     1459.5,
@@ -762,8 +762,8 @@
    "id": "mine",
    "name": "Abandoned Mine",
    "centre": [
-    1405.4,
-    1360.5
+    1197.8,
+    1429.1
    ],
    "dock": [
     1117.1,

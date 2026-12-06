@@ -127,6 +127,8 @@ public sealed class TerrainField
             float d = MathF.Sqrt((x - p.X) * (x - p.X) + (z - p.Z) * (z - p.Z));
             float wgt = MathUtil.Smoothstep(pad + 30f, pad, d);
             float target = 1.25f;
+            // Never fill in a navigable channel beyond the buildings themselves.
+            if (Channel[k] == 1 && d > 38f) return;
             if (H[k] < target) H[k] = MathUtil.Lerp(H[k], target, wgt);
         });
         // A ridge from the pad to the shore near the dock, and a basin at the dock.

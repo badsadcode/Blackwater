@@ -54,11 +54,18 @@ POIS = [
 ]
 THREAT = [("threat_southeast", (1010,1080), 160)]   # the red-hatched zone
 
+def pull_in(c, d, max_dist=85.0):
+    """Map icons sit far from their dock circles; in 3D the settlement must be a short walk from its dock."""
+    dx, dz = c[0] - d[0], c[1] - d[1]
+    l = (dx * dx + dz * dz) ** 0.5
+    if l <= max_dist: return c
+    return [round(d[0] + dx / l * max_dist, 1), round(d[1] + dz / l * max_dist, 1)]
+
 world = {
     "size": 4000, "waterLevel": 0.0,
     "channels": [{"id": i, "width": w, "depth": d, "points": [map_px(*p) for p in pts]} for i, w, d, pts in CHANNELS],
     "lakes": [{"id": i, "centre": map_px(*c), "radius": [r[0] * 4000 / 1110, r[1] * 4000 / 1470], "depth": d} for i, c, r, d in LAKES],
-    "pois": [{"id": i, "name": n, "centre": map_px(*c), "dock": map_px(*d), "npc": npc} for i, n, c, d, npc in POIS],
+    "pois": [{"id": i, "name": n, "centre": pull_in(map_px(*c), map_px(*d)), "dock": map_px(*d), "npc": npc} for i, n, c, d, npc in POIS],
     "threatZones": [{"id": i, "centre": map_px(*c), "radius": r * 3.2} for i, c, r in THREAT],
     "start": {"poi": "delta_outpost"},
 }

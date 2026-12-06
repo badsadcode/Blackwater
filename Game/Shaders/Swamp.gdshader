@@ -25,7 +25,7 @@ uniform vec3 absorption = vec3(0.95, 1.15, 1.9);
 uniform vec3 scatter_color : source_color = vec3(0.045, 0.05, 0.028);
 uniform float scatter_density = 0.9;
 uniform float turbidity = 1.6;
-uniform vec3 foam_color : source_color = vec3(0.62, 0.6, 0.5);    // swamp scum: yellowish, dirty
+uniform vec3 foam_color : source_color = vec3(0.42, 0.41, 0.34);    // swamp scum: yellowish, dirty
 uniform float foam_scale = 3.5;
 uniform float refraction_strength = 0.03;
 uniform int ssr_steps = 40;
@@ -200,7 +200,7 @@ void fragment() {
 	vec2 fb = texture(foam_tex, (xz + wind * t * 0.2) / (foam_scale * 0.31)).rg;
 	float pattern = fa.x + (fb.x - 0.5) * 0.3;
 	float lap = 1.0 - smoothstep(0.0, 0.5, thickness);
-	float coverage = clamp(lap * 0.35 + rg.z, 0.0, 0.85);
+	float coverage = clamp(lap * 0.12 + rg.z * 0.7, 0.0, 0.7);
 	float th = 1.0 - coverage;
 	float present = smoothstep(th, th + 0.12, pattern);
 	float density = smoothstep(th, th + 0.45, pattern);
