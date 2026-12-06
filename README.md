@@ -26,6 +26,7 @@ The long way:
 |---|---|
 | Move / run / crouch / jump | WASD · Shift · Ctrl or C · Space |
 | Use, talk, take the wheel / gun / workbench | E |
+| Flashlight | F |
 | **At the wheel** | W/S throttle up/down (it stays set when you leave!) · A/D steer · Space stop · H horn · L lights · E leave |
 | **At the gun** | mouse aim · LMB fire · mouse wheel or 1–6 change weapon · E leave |
 | Map · track next quest · menu | M · J · Esc |

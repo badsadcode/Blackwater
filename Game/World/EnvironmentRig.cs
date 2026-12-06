@@ -30,6 +30,7 @@ public partial class EnvironmentRig : Node3D
     ShaderMaterial _sky;                 // Shaders/Sky.gdshader: atmosphere + volumetric clouds + stars
     float _coverage = 0.55f;
     Vector2 _windOffset;
+    bool _nightLightsOn = true;
     FogVolume _mist;
     ShaderMaterial _mistMat;
     GpuParticles3D _rain, _fireflies, _motes;
@@ -81,7 +82,7 @@ public partial class EnvironmentRig : Node3D
         Moon = new DirectionalLight3D
         {
             Name = "Moon", ShadowEnabled = true, DirectionalShadowMode = DirectionalLight3D.ShadowMode.Parallel2Splits,
-            DirectionalShadowMaxDistance = 140f, LightColor = new Color(0.55f, 0.65f, 0.9f), LightVolumetricFogEnergy = 2.2f,
+            DirectionalShadowMaxDistance = 140f, LightColor = new Color(0.6f, 0.72f, 1.0f), LightVolumetricFogEnergy = 2.5f,
         };
         AddChild(Moon);
 
@@ -228,17 +229,18 @@ public partial class EnvironmentRig : Node3D
         float moonElev = 35f + 10f * Mathf.Sin(Hour * 0.3f);
         Moon.RotationDegrees = new Vector3(-moonElev, 210f, 0);
         Moon.Visible = nightK > 0.01f;
-        Moon.LightEnergy = nightK * Mathf.Lerp(0.32f, 0.12f, overcast);
+        // Moonlight: dark but readable. Blue-silver shapes, black shadows, the mist glowing faintly.
+        Moon.LightEnergy = nightK * Mathf.Lerp(0.8f, 0.35f, overcast);
 
         // Sky colours.
         // Blue above the clouds on fair days (the clouds themselves bring the grey), leaden under rain.
         float skyGrey = Mathf.Max(Rain, _weather == 1 ? 0.25f : 0f);
         var dayTop = new Color(0.24f, 0.4f, 0.6f).Lerp(new Color(0.42f, 0.45f, 0.47f), skyGrey);
         var duskTop = new Color(0.22f, 0.22f, 0.3f);
-        var nightTop = new Color(0.02f, 0.028f, 0.05f);
+        var nightTop = new Color(0.035f, 0.05f, 0.095f);
         var top = nightTop.Lerp(duskTop.Lerp(dayTop, 1f - golden), dayK);
         var horizonDay = new Color(0.62f, 0.62f, 0.55f).Lerp(new Color(0.85f, 0.45f, 0.25f), golden);
-        var horizon = new Color(0.03f, 0.04f, 0.05f).Lerp(horizonDay, dayK);
+        var horizon = new Color(0.06f, 0.08f, 0.11f).Lerp(horizonDay, dayK);
         _sky.SetShaderParameter("zenith_color", top);
         _sky.SetShaderParameter("horizon_color", horizon);
         _sky.SetShaderParameter("ground_color", horizon * 0.3f);
@@ -257,16 +259,16 @@ public partial class EnvironmentRig : Node3D
 
         // Fog: thick and greenish-grey by day, amber at dusk, deep blue-black at night. Dread closes it in.
         var fogDay = new Color(0.55f, 0.58f, 0.52f).Lerp(new Color(0.75f, 0.5f, 0.32f), golden);
-        var fogNight = new Color(0.05f, 0.06f, 0.08f);
+        var fogNight = new Color(0.1f, 0.13f, 0.18f);
         var fogCol = fogNight.Lerp(fogDay, dayK);
         Env.FogLightColor = fogCol;
         Env.FogDensity = Mathf.Lerp(0.00025f, 0.0009f, Mathf.Max(overcast * 0.4f, Dread * 0.8f)) + Rain * 0.0004f;
-        Env.VolumetricFogAlbedo = fogCol.Lerp(new Color(0.8f, 0.82f, 0.78f), 0.4f);
+        Env.VolumetricFogAlbedo = fogCol.Lerp(new Color(0.9f, 0.92f, 0.92f), 0.6f);
         Env.VolumetricFogDensity = Mathf.Lerp(0.0007f, 0.004f, Mathf.Max(overcast * 0.4f, Dread)) + nightK * 0.0008f + Rain * 0.0012f;
         Env.VolumetricFogEmission = new Color(0.02f, 0.025f, 0.035f) * nightK * 0.5f;
-        Env.AmbientLightEnergy = Mathf.Lerp(0.45f, 0.7f, dayK);   // modest fill: let the sun model the shapes
+        Env.AmbientLightEnergy = Mathf.Lerp(1.3f, 0.7f, dayK);    // night: the whole sky is the light; day: let the sun model the shapes
         Env.AdjustmentSaturation = Mathf.Lerp(1.0f, 0.6f, Dread) - nightK * 0.12f;
-        Env.TonemapExposure = Mathf.Lerp(1.6f, 1.0f, dayK);
+        Env.TonemapExposure = Mathf.Lerp(2.0f, 1.0f, dayK);
 
         // Lightning: in storms, a flash every so often; the thunder follows (Audio listens to the event).
         if (Storm > 0.5f)
@@ -292,9 +294,10 @@ public partial class EnvironmentRig : Node3D
         {
             _mist.GlobalPosition = new Vector3(Mathf.Snapped(camPos.X, 8f), 11f, Mathf.Snapped(camPos.Z, 8f));
             float morning = Mathf.Clamp(1f - Mathf.Abs(Hour - 6.5f) / 3f, 0f, 1f);
-            _mistMat.SetShaderParameter("density", 0.07f + 0.06f * Mathf.Max(morning, nightK * 0.7f) + 0.05f * Dread + (_weather == 1 ? 0.04f : 0f));
-            _mistMat.SetShaderParameter("base_density", 0.004f + 0.012f * morning + 0.006f * Dread);
-            _mistMat.SetShaderParameter("albedo", fogCol.Lerp(Colors.White, 0.35f));
+            _mistMat.SetShaderParameter("density", 0.045f + 0.05f * Mathf.Max(morning, nightK * 0.7f) + 0.04f * Dread + (_weather == 1 ? 0.03f : 0f));
+            _mistMat.SetShaderParameter("base_density", 0.004f + 0.01f * morning + 0.005f * Dread);
+            var mistDay = new Color(0.95f, 0.96f, 0.95f).Lerp(new Color(1f, 0.86f, 0.72f), golden);
+            _mistMat.SetShaderParameter("albedo", new Color(0.62f, 0.7f, 0.85f).Lerp(mistDay, dayK));
         }
 
         if (_fireflies != null)
@@ -309,6 +312,12 @@ public partial class EnvironmentRig : Node3D
             _rain.Emitting = Rain > 0.05f;
             _rain.AmountRatio = Mathf.Clamp(Rain, 0.05f, 1f);
             _rain.GlobalPosition = camPos + Vector3.Up * 14f;
+        }
+        bool lightsOn = Hour > 18.2f || Hour < 6.8f || Rain > 0.7f;
+        if (lightsOn != _nightLightsOn)
+        {
+            _nightLightsOn = lightsOn;
+            foreach (var n in GetTree().GetNodesInGroup("night_lights")) if (n is Node3D l) l.Visible = lightsOn;
         }
         RenderingServer.GlobalShaderParameterSet("player_pos", camPos);
         RenderingServer.GlobalShaderParameterSet("wind_strength", Mathf.Clamp(0.2f + Rain * 0.4f + Storm * 0.6f, 0f, 1f));

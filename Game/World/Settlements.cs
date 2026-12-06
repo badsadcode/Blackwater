@@ -85,6 +85,8 @@ public sealed class Settlements
         kit.Cyl(new Vector3(-2.6f, deckY + 1.5f, l * 0.5f + 0.6f), 0.07f, 3f, post, true);
         kit.Lamp(new Vector3(-2.6f, deckY + 3f, l * 0.5f + 0.9f), new Color(1f, 0.7f, 0.38f), 1.6f, 14f, false);
         var endWorld = kit.Root.ToGlobal(new Vector3(0, deckY + 0.1f, l * 0.5f + 2.5f));
+        if (p.Npc != null || p.Id == "marsh_lab")
+            Floodlight(kit.Root.ToGlobal(new Vector3(2.7f, 0, l * 0.5f + 0.4f)), kit.Root.ToGlobal(new Vector3(0, 0, l * 0.5f + 4f)), true, $"DockFlood_{p.Id}", 6.5f, p.Id == "marsh_lab");
         // The boat moors alongside the platform's right side, parallel to the dock.
         // The boat moors side-on in front of the end platform, pointing along the channel (whichever way is
         // deeper further on), so you can drive straight off.
@@ -138,6 +140,38 @@ public sealed class Settlements
             kit.Box(new Vector3(0, -drop * 0.5f, d * 0.5f + 1.4f), new Vector3(1.2f, 0.1f, MathF.Sqrt(2.6f * 2.6f + drop * drop)), Mats.Wood(0.8f), true, new Vector3(-Mathf.RadToDeg(MathF.Atan2(drop, 2.6f)), 0, 0));
         }
         return kit.Root.ToGlobal(new Vector3(0, 0.1f, -d * 0.15f));
+    }
+
+    /// <summary>
+    /// A floodlight on a pole: a sodium-warm lamp head aimed at <paramref name="aim"/>, visible beam in the mist,
+    /// switched on at dusk (group "night_lights"). Shadows only where asked (they cost).
+    /// </summary>
+    void Floodlight(Vector3 at, Vector3 aim, bool shadows, string name, float height = 7f, bool flicker = false)
+    {
+        float g = MathF.Max(G(at), 0f);
+        var kit = Kit.Static(_root, new Vector3(at.X, g, at.Z), 0f, name);
+        var steel = Mats.Rust(new Color(0.22f, 0.22f, 0.2f), 0.7f);
+        kit.Cyl(new Vector3(0, height * 0.5f, 0), 0.09f, height, steel, true);
+        kit.Box(new Vector3(0, height - 0.1f, 0), new Vector3(0.9f, 0.08f, 0.08f), steel, false).CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+        var top = kit.Root.ToGlobal(new Vector3(0, height, 0));
+        var head = new Node3D { Name = "FloodHead" };
+        kit.Root.AddChild(head);
+        head.GlobalPosition = top;
+        var target = aim with { Y = MathF.Max(G(aim), 0f) };
+        if ((target - top).LengthSquared() > 0.1f) head.LookAt(target, Vector3.Up);
+        // The housing must not cast shadows: the light sits inside it and would shadow its own beam.
+        head.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.55f, 0.4f, 0.3f) }, MaterialOverride = steel, Position = new Vector3(0, 0, 0.12f), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+        var lit = new Node3D { Name = "Lit" };
+        lit.AddToGroup("night_lights");
+        head.AddChild(lit);
+        lit.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.45f, 0.3f, 0.02f) }, MaterialOverride = Mats.Glow(new Color(1f, 0.8f, 0.55f), 6f), Position = new Vector3(0, 0, -0.04f), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+        var spot = new SpotLight3D
+        {
+            LightColor = new Color(1f, 0.8f, 0.56f), LightEnergy = 14f, SpotRange = 45f, Position = new Vector3(0, 0, -0.1f), SpotAngle = 38f, SpotAngleAttenuation = 0.8f,
+            ShadowEnabled = shadows, LightVolumetricFogEnergy = 2.2f, DistanceFadeEnabled = true, DistanceFadeBegin = 220f, DistanceFadeLength = 60f,
+        };
+        lit.AddChild(spot);
+        if (flicker) spot.AddToGroup("flicker");
     }
 
     Vector3 FrontOf(Vector3 centre, float yaw, float dist) => centre + new Vector3(MathF.Sin(yaw), 0, MathF.Cos(yaw)) * dist;
@@ -304,6 +338,8 @@ public sealed class Settlements
         var yard = c - fwd * 14f + right * 6f;
         yard.Y = G(yard) + 0.05f;
         Spots.Set(p.Id, "yard", yard);
+        if (p.Npc != null)
+            Floodlight(c + fwd * 10f - right * 9f, c + fwd * 3f, false, $"YardFlood_{p.Id}", 7.5f);
         Spots.Set(p.Id, "wreck", Wreck(p));
         // The NPC waits in front of the main building, facing the dock.
         if (p.Npc != null)

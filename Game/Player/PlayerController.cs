@@ -42,6 +42,8 @@ public partial class PlayerController : CharacterBody3D
     float _yaw, _pitch, _eye = EyeHeight, _bob, _stepDist, _staggerT;
     Vector3 _stagger;
     RayCast3D _ray;
+    SpotLight3D _torch;
+    public bool TorchOn => _torch?.Visible ?? false;
     AudioStreamPlayer _swimSfx;
     Core.GameProgress P => Main.Instance.Progress;
 
@@ -57,6 +59,13 @@ public partial class PlayerController : CharacterBody3D
         AddChild(new CollisionShape3D { Shape = new CapsuleShape3D { Radius = 0.3f, Height = 1.78f }, Position = new Vector3(0, 0.89f, 0) });
         Cam = new Camera3D { Name = "Eyes", Position = new Vector3(0, EyeHeight, 0), Fov = 75f, Near = 0.05f, Far = 4000f };
         AddChild(Cam);
+        // Flashlight (F): a warm hand torch with a visible beam in the mist.
+        _torch = new SpotLight3D
+        {
+            Name = "Flashlight", Visible = false, LightColor = new Color(1f, 0.9f, 0.75f), LightEnergy = 20f, SpotRange = 45f, SpotAngle = 22f,
+            SpotAngleAttenuation = 0.6f, SpotAttenuation = 1.2f, ShadowEnabled = true, LightVolumetricFogEnergy = 1.6f, Position = new Vector3(0.18f, -0.15f, 0f),
+        };
+        Cam.AddChild(_torch);
         _ray = new RayCast3D { TargetPosition = new Vector3(0, 0, -2.6f), CollisionMask = 1 | 4 | 64, CollideWithAreas = true, CollideWithBodies = true };
         Cam.AddChild(_ray);
         _swimSfx = new AudioStreamPlayer { Stream = Sfx.Get("swim", true), VolumeDb = -8f, Bus = "Sfx" };
@@ -108,6 +117,7 @@ public partial class PlayerController : CharacterBody3D
             switch (k.PhysicalKeycode)
             {
                 case Key.E: Use(); break;
+                case Key.F: _torch.Visible = !_torch.Visible; Sfx.Play2D("ui_click", -8f); break;
                 case Key.H: if (At == Station.Wheel) _boat.Horn(); break;
                 case Key.L: if (At == Station.Wheel || OnBoat) _boat.ToggleLights(); break;
                 case Key.W: if (At == Station.Wheel) _boat.ThrottleUp(); break;

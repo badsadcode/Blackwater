@@ -90,6 +90,20 @@ public partial class TestScript : Node
                 t.At(when + 6.1f, () => { M.Env.Hour = 6.6f; });
                 t.At(when + 9f, () => t.Shot("fog_dawn"));
                 break;
+            case "night":
+                t.At(0.5f, () => { M.Env.ForceWeather(1); M.Env.Hour = 22.5f; M.Env.TimeScale = 0f; var e = M.Places.NpcStands["earl_boggins"]; p.PlaceInWorld(e.pos + new Vector3(Mathf.Sin(e.yaw), 0.3f, Mathf.Cos(e.yaw)) * 9f, e.yaw); p.SetLook(e.yaw, -0.05f); });
+                t.At(4f, () => t.Shot("night_notorch"));
+                t.At(4.1f, () => Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = Key.F, Pressed = true }));
+                t.At(5.5f, () => t.Shot("night_torch"));
+                t.At(5.6f, () => { var c = M.World.FindPoi("delta_outpost"); p.PlaceInWorld(new Vector3(c.DockX, 1.2f, c.DockZ) + new Vector3(-8, 0, 3), 0f); p.SetLook(Mathf.Atan2(-(c.DockX - 30 - (c.DockX - 8)), -1f), -0.1f); });
+                t.At(8.5f, () => t.Shot("night_dock"));
+                t.At(8.6f, () => { M.Ui.ShowHud(false); var c = M.World.FindPoi("cypress_town"); M.FlyCam.LookFrom(new Vector3(c.DockX, 2.4f, c.DockZ + 4), new Vector3(c.X, 3f, c.Z)); M.FlyCam.MakeCurrent(); });
+                t.At(12f, () => t.Shot("night_town"));
+                t.At(12.1f, () => { M.Env.Hour = 6.7f; M.FlyCam.LookFrom(new Vector3(560, 3, 1330), new Vector3(420, 2, 1250)); });
+                t.At(16f, () => t.Shot("mist_dawn"));
+                t.At(16.1f, () => { M.Env.Hour = 11f; M.FlyCam.LookFrom(new Vector3(560, 25, 1450), new Vector3(420, 0, 1150)); });
+                t.At(20f, () => t.Shot("mist_day"));
+                break;
             case "talk":
                 t.At(1f, () => { var earl = M.Places.NpcStands["earl_boggins"]; p.PlaceInWorld(earl.pos + new Vector3(Mathf.Sin(earl.yaw), 0.3f, Mathf.Cos(earl.yaw)) * 2.2f, earl.yaw); p.SetLook(earl.yaw, -0.05f); Log("near earl"); });
                 t.At(2.5f, () => { t.Shot("talk_approach"); });

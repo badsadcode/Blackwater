@@ -671,7 +671,7 @@ void fragment() {
         }
         else { _questTitle.Text = ""; _questObj.Text = P.Quests.Count == 0 ? "Talk to Earl at the outpost" : ""; }
         int hh = (int)M.Env.Hour, mm = (int)((M.Env.Hour - hh) * 60);
-        _clock.Text = $"{hh:00}:{mm:00} · {M.Env.WeatherName}   (M map · J track quest · Esc menu)";
+        _clock.Text = $"{hh:00}:{mm:00} · {M.Env.WeatherName}   (F flashlight · M map · J track quest · Esc menu)";
         float dread = M.Director?.Dread ?? 0f;
         ((ShaderMaterial)_vignette.Material).SetShaderParameter("amount", 0.25f + dread * 0.45f);
         ((ShaderMaterial)_vignette.Material).SetShaderParameter("pulse", P.PlayerHealth < 35f ? 1f : 0f);
