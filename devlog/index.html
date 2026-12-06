@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Blackwater Bugle | BLACKWATER dev log</title>
+<meta name="description" content="The Blackwater Bugle: the (slightly damp) dev log of BLACKWATER, a first-person swamp horror-comedy from Bad Ideas Works.">
+<meta name="theme-color" content="#0b1014">
+<meta property="og:title" content="The Blackwater Bugle, Issue No. 1">
+<meta property="og:description" content="News from Blackwater County. Fog. More fog. Possibly teeth.">
+<meta property="og:image" content="images/miremaw.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ THE BAYOU AT NIGHT ============ -->
+<header class="night" aria-label="Blackwater County at night">
+  <div class="night__sky"></div>
+  <div class="night__moon" aria-hidden="true"></div>
+  <svg class="night__trees" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 220 V150 L30 148 L42 70 L48 140 L80 142 L96 40 L104 20 L112 44 L126 138 L170 140 L182 96 L190 136 L240 138 L262 60 L270 30 L278 62 L296 136 L350 140 L372 112 L384 140 L430 138 L448 52 L456 10 L464 54 L482 136 L540 140 L556 90 L566 138 L610 142 L630 70 L638 46 L646 72 L664 140 L720 138 L744 104 L756 140 L800 136 L822 50 L830 18 L838 52 L856 136 L910 140 L930 84 L940 138 L990 140 L1010 64 L1018 36 L1026 66 L1044 138 L1100 140 L1120 98 L1130 140 L1170 142 L1186 74 L1200 70 V220 Z"/>
+    <g class="moss">
+      <path d="M100 30 q-4 22 -2 40 M108 28 q4 26 0 46 M266 40 q-3 18 0 34 M452 20 q-5 30 -1 52 M460 24 q3 22 1 38 M826 28 q-4 24 0 44 M834 30 q4 18 1 36 M1014 44 q-3 20 0 36"/>
+    </g>
+  </svg>
+  <div class="night__eyes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="night__water" aria-hidden="true"></div>
+  <div class="mist mist--1" aria-hidden="true"></div>
+  <div class="mist mist--2" aria-hidden="true"></div>
+  <div class="mist mist--3" aria-hidden="true"></div>
+  <p class="night__tag">A dev log, delivered by whoever is still brave enough to row.</p>
+</header>
+
+<!-- ============ THE NEWSPAPER ============ -->
+<main class="paper">
+
+  <!-- Masthead -->
+  <div class="masthead">
+    <aside class="ear ear--left">
+      <span class="ear__title">Today's Weather</span>
+      <span class="ear__body">Fog. More fog.<br>Possibly teeth.</span>
+    </aside>
+    <h1 class="masthead__title"><span class="masthead__the">The</span> Blackwater Bugle</h1>
+    <aside class="ear ear--right">
+      <span class="ear__title">Price</span>
+      <span class="ear__body">One scrap,<br>or an apology.</span>
+    </aside>
+    <p class="masthead__motto">&ldquo;All the News That&rsquo;s Fit to Float&rdquo;</p>
+    <div class="dateline">
+      <span>Est. whenever &middot; still damp</span>
+      <span>Issue No. 1 &middot; Sunday, 6 December 2026</span>
+      <span>Blackwater County &middot; Population: dwindling</span>
+    </div>
+  </div>
+
+  <!-- Front page -->
+  <section class="front">
+    <article class="lead">
+      <p class="kicker">Exclusive &middot; Cartography</p>
+      <h2 class="headline headline--huge">County Found Drawn on a Map; Thirteen Places Confirmed, All Damp</h2>
+      <p class="deck">Four by four kilometres of tea-black water, now open for anyone foolish enough to visit</p>
+
+      <figure class="plate plate--wide tilt-l">
+        <a href="images/town_dusk.jpg"><img src="images/town_dusk.jpg" width="1600" height="886" alt="Cypress Town at dusk seen from the end of a wooden dock: a row of small houses with warm lit windows and a pointed spire, behind dark water and moss-hung trees under an amber sky."></a>
+        <figcaption>Cypress Town lighting its lamps at dusk, seen from the end of the dock. The lamps are the good news.</figcaption>
+      </figure>
+
+      <div class="cols">
+        <p class="dropcap">BLACKWATER COUNTY &mdash; It began, as the worst ideas at Bad Ideas Works usually do, with a pencil. Studio founder Tom drew a swamp by hand: channels wriggling between islands, a great bay yawning open in the south, and thirteen little names dotted along the water. This week that drawing became a place you can actually get lost in.</p>
+        <p>The county measures four kilometres by four, and nearly all of it is water the colour of strong black tea left out overnight. Channels wind between islands of mud and root, open up into wide, glassy stretches, and narrow again until the branches nearly meet overhead. The big southern bay is the kind of open water that makes you feel very small and very visible.</p>
+        <p>Every one of the thirteen places has a dock, and every one looks like itself. <strong>Delta Outpost</strong> is stilt shacks with lit windows and a watchtower. <strong>Church Ruins</strong> is a roofless brick church with a bell tower and a graveyard that would rather you didn&rsquo;t linger. <strong>Old Plantation</strong> is a white house with tall columns, still trying to look respectable. The <strong>Old Lighthouse</strong> stands striped and tall and entirely dark, and will stay that way until somebody brings it a bulb.</p>
+        <p>Further out are the <strong>Research Facility</strong> and the <strong>Marsh Laboratory</strong>, low concrete domes with something black and glossy growing out of the doors. Nobody in town will tell you what. The <strong>Abandoned Mine</strong> sits inside a rocky hill, and the <strong>Sawmill</strong>, <strong>Fishery</strong>, <strong>North Docks</strong>, <strong>Logging Camp</strong>, <strong>Warden&rsquo;s Station</strong> and <strong>Cypress Town</strong> round out the list. Cypress Town is the closest thing the county has to a downtown. It has lamps. People are very proud of the lamps.</p>
+      </div>
+    </article>
+
+    <aside class="rail">
+      <div class="box box--weather">
+        <h3 class="box__title">The Forecast</h3>
+        <dl class="forecast">
+          <dt>Dawn</dt><dd>Thick ground mist. Visibility: your own boots, roughly.</dd>
+          <dt>Day</dt><dd>Grey, close and buggy. Sun appears in shafts through the cypress, like it&rsquo;s checking on you.</dd>
+          <dt>Evening</dt><dd>Amber, briefly lovely. Do not get comfortable.</dd>
+          <dt>Night</dt><dd>Very dark. Mist returns. Lit windows recommended.</dd>
+          <dt>Outlook</dt><dd>Rain, then thunderstorms with lightning. Possibly teeth.</dd>
+        </dl>
+      </div>
+
+      <div class="box box--places">
+        <h3 class="box__title">Ports of Call</h3>
+        <ol class="places">
+          <li>Delta Outpost</li><li>Warden&rsquo;s Station</li><li>Church Ruins</li>
+          <li>Old Plantation</li><li>Cypress Town</li><li>Fishery</li>
+          <li>Sawmill</li><li>North Docks</li><li>Logging Camp</li>
+          <li>Old Lighthouse</li><li>Research Facility</li><li>Marsh Laboratory</li>
+          <li>Abandoned Mine</li>
+        </ol>
+        <p class="box__note">Each with a dock. Docks not guaranteed to be where you left them.</p>
+      </div>
+
+      <blockquote class="pull">
+        <p>&ldquo;Officially, there ain&rsquo;t no monster. Unofficially, it&rsquo;s eaten three deputies and my barbecue.&rdquo;</p>
+        <cite>Sheriff Dwayne Pickett, Warden&rsquo;s Station</cite>
+      </blockquote>
+    </aside>
+  </section>
+
+  <hr class="rule rule--double">
+
+  <!-- The boat -->
+  <section class="story story--boat">
+    <div class="story__head">
+      <p class="kicker">Transport &middot; Maritime</p>
+      <h2 class="headline">Local Mechanic Lends Riverboat; Calls It &ldquo;Mostly Waterproof&rdquo;</h2>
+      <p class="deck">Newcomer reports you can walk about on deck while she&rsquo;s moving. Newcomer reports this is important.</p>
+    </div>
+
+    <div class="story__body">
+      <figure class="plate tilt-r">
+        <a href="images/boat_dock.jpg"><img src="images/boat_dock.jpg" width="1600" height="900" loading="lazy" alt="A small rusty red riverboat with glowing headlights moored at a little wooden dock, in still water under heavy evening mist, tall trees on the bank."></a>
+        <figcaption>She&rsquo;s a good boat. Moored at Delta Outpost in the evening mist, headlights on, rust in all the right places.</figcaption>
+      </figure>
+
+      <div class="cols">
+        <p class="dropcap">DELTA OUTPOST &mdash; The newcomer arrived on the strength of a damp letter from Earl Boggins (&ldquo;Do not swim. P.S. Seriously. Do not swim.&rdquo;) and was handed the keys to an old steel riverboat with more rust than paint. Earl assures us this is a feature.</p>
+        <p>She is not just for steering, either. She is a proper boat with a proper deck. You can climb aboard and walk around her while she chugs down a channel: up into the wheelhouse with its big wooden wheel and its red-knobbed throttle, back past the engine housing and its exhaust stack, past a workbench, a few crates and a row of old tyres hung over the side as fenders. Two headlights stare ahead into the fog.</p>
+        <p>That throttle, we are told, is the most important lever in the county. It stays exactly where you leave it. Push it forward, let go, and run aft to the gun while the boat keeps going. Our correspondent describes this as &ldquo;thrilling&rdquo; and also &ldquo;why I am out of breath.&rdquo;</p>
+        <p>Bring her scrap and she changes. Upgrades to engine, armour and weapons show up on the boat herself: armour plates bolted to the hull, bars over the wheelhouse windows, a ram on the bow, extra exhaust stacks, and a shield around the gun. By the end, Earl may not recognise her. Earl may not want to.</p>
+      </div>
+
+      <figure class="plate plate--small tilt-l2">
+        <a href="images/wheelhouse.jpg"><img src="images/wheelhouse.jpg" width="1600" height="900" loading="lazy" alt="View from the wheelhouse: a wooden ship's wheel and a lever with a red knob in front of two windows looking out onto a misty channel; the rusty cabin glows red on one side and green on the other from the navigation lights."></a>
+        <figcaption>The view from the wheel. Red knob = go. Red light port, green light starboard, fog everywhere.</figcaption>
+      </figure>
+
+      <div class="box box--arsenal">
+        <h3 class="box__title">The Stern Mount: A Shopper&rsquo;s Guide</h3>
+        <ul class="arsenal">
+          <li><b>Rustbucket</b> <span>The one you start with. Rattles with conviction.</span></li>
+          <li><b>Betty</b> <span>Heavy, loud, and of uncertain origins. Don&rsquo;t ask.</span></li>
+          <li><b>The Swamp Poker</b> <span>A harpoon, for anyone who believes it&rsquo;s &ldquo;just a fish.&rdquo;</span></li>
+          <li><b>Grandma&rsquo;s Breath</b> <span>A flamethrower with a family history.</span></li>
+          <li><b>The Shocker</b> <span>Electrifying. Literally. Slows things down.</span></li>
+          <li><b>The Negotiator</b> <span>For when talks break down.</span></li>
+        </ul>
+        <p class="box__note">All guns overheat. Pace yourself. The creature will not.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- The Miremaw -->
+  <section class="story story--monster">
+    <div class="story__head">
+      <p class="kicker kicker--red">Sightings &middot; Do Not Panic</p>
+      <h2 class="headline headline--monster">Something In The Water</h2>
+      <p class="deck">Twenty-two metres. Four pale eyes. A mouth that keeps going for longer than a mouth should.</p>
+    </div>
+
+    <div class="monster-grid">
+      <figure class="plate plate--hero tilt-r2">
+        <a href="images/miremaw.jpg"><img src="images/miremaw.jpg" width="1600" height="900" loading="lazy" alt="The Miremaw lying surfaced in a misty channel between rows of trees: a long, flat, greenish body with pale eyes and a row of purple spines along its back, a ring of churned foam around it."></a>
+        <figcaption>The Miremaw, surfaced in a quiet channel. Note the pale eyes. Note the spines. Note that the photographer did not stay.</figcaption>
+      </figure>
+
+      <div class="cols cols--monster">
+        <p class="dropcap">THE CHANNELS &mdash; Locals call it the Miremaw, among other words we can&rsquo;t print. It is part salamander, part crocodile, part catfish and part something nobody wants to have been the first to name. It is twenty-two metres long, has four pale eyes, a far-too-wide mouth and a ridge of spines down its back.</p>
+        <p>Mostly it stays under. What you see is a line of its back breaking the surface, ripples spreading the wrong way, a wake with nothing making it. Then the swamp goes quiet. The frogs stop. The insects stop. Old Man Lenny at the lighthouse has one piece of advice and he gives it to everyone: <em>listen for the quiet.</em></p>
+        <p>When it comes, it charges. It bites the boat. It swims past, turns, and comes again. Hurt it enough and it backs off, but it remembers, and it comes back later in a worse mood. It doesn&rsquo;t like the lamps, so it won&rsquo;t follow you into the lit settlements. It is perfectly happy to walk out onto land, though, which residents feel is cheating.</p>
+        <p>The newcomer&rsquo;s first meeting with it comes on the way back to Earl with his toolbox. Earl asks, afterwards, whether you saw anything in the water. Something big. Earl looks like he already knows.</p>
+      </div>
+
+      <figure class="plate plate--fight tilt-l">
+        <a href="images/first_fight.jpg"><img src="images/first_fight.jpg" width="1600" height="900" loading="lazy" alt="From the boat's deck at dusk: the engine housing and exhaust stack in the foreground, and right beside the boat the Miremaw's huge glistening dark body with purple spines, filling the bank. The gun, Rustbucket, has overheated."></a>
+        <figcaption>Up close and personal, beside the boat. Rustbucket overheated, naturally. It always does at the worst moment.</figcaption>
+      </figure>
+
+      <div class="box box--tally">
+        <h3 class="box__title">Monster Sightings Tally</h3>
+        <table class="tally">
+          <tr><th scope="row">Length</th><td>22 metres (official)</td></tr>
+          <tr><th scope="row">Eyes</th><td><span class="marks" aria-label="four">||||</span> pale</td></tr>
+          <tr><th scope="row">Spines</th><td>Plenty</td></tr>
+          <tr><th scope="row">Ventures into lit towns</th><td>Never</td></tr>
+          <tr><th scope="row">Walks on land</th><td>Rudely, yes</td></tr>
+          <tr><th scope="row">Splashes that were just splashes</th><td>Some. Good luck telling which.</td></tr>
+          <tr><th scope="row">Hats worn</th><td>0 <small>(see Letters)</small></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule rule--double">
+
+  <!-- The locals -->
+  <section class="story story--locals">
+    <div class="story__head">
+      <p class="kicker">Society Pages</p>
+      <h2 class="headline">Twelve Residents Agree on One Thing: Don&rsquo;t Swim</h2>
+      <p class="deck">A county of small people with large opinions</p>
+    </div>
+
+    <div class="locals-grid">
+      <figure class="plate tilt-l2">
+        <a href="images/earl.jpg"><img src="images/earl.jpg" width="1600" height="900" loading="lazy" alt="Earl Boggins, a small round-headed chibi man in a flat dark cap, standing in front of his wooden stilt shack with warm lit windows and a yellow exclamation mark above. A caption box reads: There you are! Got my letter, then."></a>
+        <figcaption>Earl Boggins outside his stilt shack, worried about the mailman. The &ldquo;!&rdquo; means he has a job for you.</figcaption>
+      </figure>
+
+      <div class="cols">
+        <p class="dropcap">CYPRESS TOWN &mdash; Blackwater&rsquo;s residents are short, round-headed and remarkably calm for people who share a county with the Miremaw. Each was dressed and drawn up in Tom&rsquo;s own character workshop, and each stands about in their own way: fidgeting, slouching, arms folded, or leaning like they own the dock. Walk up and they turn to face you. Talk to them and they wave their hands about. When someone has work for you, a big &ldquo;!&rdquo; floats over their head.</p>
+        <p>There are fifteen jobs to be had across the county, around two hundred lines of conversation, and plenty of scribbled notes lying about for the nosy. Cypress Town has a few extra folk about the place, for company.</p>
+        <p>For now everyone speaks in subtitles. Voices are coming from Tom&rsquo;s voice lab, and the cast list is already drawn up for auditions. The Bugle has asked to review the tapes. The Bugle has been told no.</p>
+      </div>
+
+      <div class="box box--directory">
+        <h3 class="box__title">Residents&rsquo; Directory</h3>
+        <ul class="directory">
+          <li><b>Earl Boggins</b><i>Delta Outpost</i><span>Boat mechanic. Lends boats. Retrieves them less often.</span></li>
+          <li><b>Sheriff Dwayne Pickett</b><i>Warden&rsquo;s Station</i><span>Self-appointed. Unpaid for eleven years.</span></li>
+          <li><b>Sister Agnes</b><i>Church Ruins</i><span>The roof left. She stayed.</span></li>
+          <li><b>Walter &ldquo;Two Fingers&rdquo; McGraw</b><i>Sawmill</i><span>Engineer. Counts his fingers every morning.</span></li>
+          <li><b>Delilah Crowe</b><i>Fishery</i><span>Insists it&rsquo;s a fish.</span></li>
+          <li><b>Milton Graves</b><i>Old Plantation</i><span>Historian. Paranoid. Occasionally right.</span></li>
+          <li><b>Vernon &amp; Clyde</b><i>North Docks</i><span>Two honest businessmen. Very honest.</span></li>
+          <li><b>Dr. Penelope Finch</b><i>Research Facility</i><span>Fluent in harmless-sounding words.</span></li>
+          <li><b>Old Man Lenny</b><i>Old Lighthouse</i><span>Understands the creature. Allegedly.</span></li>
+          <li><b>Buck Hensley</b><i>Logging Camp</i><span>Names the noises in the woods.</span></li>
+          <li><b>Mabel Rook</b><i>Cypress Town</i><span>Runs the store, the post office, the bank and the town.</span></li>
+        </ul>
+      </div>
+
+      <div class="quotes">
+        <blockquote class="pull pull--small">
+          <p>&ldquo;She&rsquo;s a good boat. Mostly waterproof. Which, around here, is considered a premium feature.&rdquo;</p>
+          <cite>Earl Boggins</cite>
+        </blockquote>
+        <blockquote class="pull pull--small">
+          <p>&ldquo;That one was Gerald. Gerald&rsquo;s probably a tree.&rdquo;</p>
+          <cite>Buck Hensley, Logging Camp</cite>
+        </blockquote>
+        <blockquote class="pull pull--small">
+          <p>&ldquo;We accept cash, scrap, and apologies. Mostly scrap.&rdquo;</p>
+          <cite>Mabel Rook, Rook&rsquo;s General Store</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- Nature + sound -->
+  <section class="story story--nature">
+    <div class="story__head">
+      <p class="kicker">Nature Notes &middot; From the Undergrowth</p>
+      <h2 class="headline">Trees Seen Standing in Water, Wearing Moss, Refusing to Explain Themselves</h2>
+    </div>
+
+    <div class="nature-grid">
+      <figure class="plate plate--wide2 tilt-r">
+        <a href="images/cypress_knees.jpg"><img src="images/cypress_knees.jpg" width="1600" height="900" loading="lazy" alt="A grove of bald cypress trees standing in still black water, their knobbly knees poking up around the trunks, soft shafts of hazy sunlight falling through the canopy."></a>
+        <figcaption>A cypress grove standing in black water, sunlight leaking through. The pointy bits are &ldquo;knees.&rdquo; Nobody knows what they&rsquo;re kneeling for.</figcaption>
+      </figure>
+
+      <div class="cols">
+        <p class="dropcap">THE WOODS &mdash; The county&rsquo;s trees have never once been dry. Bald cypress stand with their feet in the water, their knobbly &ldquo;knees&rdquo; poking up around them like the tips of something buried. Live oaks spread wide and low, willows droop, and palmetto, reeds and ferns crowd every bank. Spanish moss hangs from the branches in long grey beards. Here and there a dead grey snag stands where a tree used to be, which is somehow worse.</p>
+        <p>On the water, lily pads and a skin of green duckweed scum mark the quiet backwaters. The mist lies thick along the ground, worst at dawn and at night, and the days do turn into nights and back again, whether or not you&rsquo;re ready. Then there is the rain, and when the rain gets ambitious, thunderstorms, with lightning that shows you the whole swamp for half a second. You may not like everything it shows you.</p>
+      </div>
+
+      <figure class="plate tilt-l">
+        <a href="images/church_fog.jpg"><img src="images/church_fog.jpg" width="1600" height="886" loading="lazy" alt="Thick grey fog in a wood: a large tree trunk in the foreground, cypress knees poking up from the ground, and the dim outline of a dark brick ruin and a small lit window far off in the haze."></a>
+        <figcaption>Near the Church Ruins in the fog. That&rsquo;s the old brick back there. Probably. Mind the knees.</figcaption>
+      </figure>
+
+      <figure class="plate plate--dark tilt-r2">
+        <a href="images/outpost_night.jpg"><img src="images/outpost_night.jpg" width="1600" height="886" loading="lazy" alt="Delta Outpost at night across dark water: almost total darkness, with a lamp-lit watchtower and two shacks with small glowing windows far off in the mist."></a>
+        <figcaption>Delta Outpost at night, from a long way off. Those windows are the most welcome thing in the county.</figcaption>
+      </figure>
+
+      <div class="box box--wireless">
+        <h3 class="box__title">On the Wireless</h3>
+        <p>The swamp has a voice now, and it never stops talking. Insects whine. Frogs argue. Rain patters and water laps against the hull, while the boat&rsquo;s diesel chugs along underneath it all and her old horn honks like a goose with a grudge. The creature has a roar we will not attempt to spell.</p>
+        <p>The music keeps mostly out of the way: sparse out on the water, warming up as you near a settlement, and breaking into a chase when something comes for you. And sometimes a splash in the reeds, or a flock of birds taking off all at once, is just a splash. Or just birds. Probably.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule rule--double">
+
+  <!-- Back page: notices, classifieds, letters -->
+  <section class="backpage">
+    <div class="box box--sheriff">
+      <h3 class="box__title box__title--star">Sheriff&rsquo;s Notices</h3>
+      <ul class="notices">
+        <li><b>WANTED:</b> &ldquo;Big Fella.&rdquo; Description: big. Reward: whatever&rsquo;s left in the county account ($4.11).</li>
+        <li><b>REMINDER:</b> Stay out of the water. This is not legal advice. This is survival advice.</li>
+        <li><b>CHURCH NOTICE:</b> Bingo night is cancelled until the bingo hall is returned from the bottom of the swamp.</li>
+        <li><b>TOWN MEETING:</b> Motion to rename the creature &ldquo;Mr. Nibbles&rdquo; to reduce panic carried 4 to 3. Panic not reduced.</li>
+        <li><b>LIGHTHOUSE:</b> Dark until further notice. Further notice requires one (1) bulb.</li>
+      </ul>
+    </div>
+
+    <div class="classifieds">
+      <h3 class="box__title">Classifieds</h3>
+      <div class="ads">
+        <p class="ad"><b>LOST:</b> one barbecue. Last seen near the water. Sentimental value. Contact the Sheriff. Do not contact the barbecue.</p>
+        <p class="ad"><b>FOR LOAN:</b> riverboat, steel, mostly waterproof. Previous owner disappeared. Not the boat&rsquo;s fault. Mostly. Ask for Earl.</p>
+        <p class="ad"><b>WANTED:</b> scrap. Any scrap. All scrap. Will be bolted onto a boat. Inquire at your nearest workbench.</p>
+        <p class="ad"><b>CASTING CALL:</b> voices sought for twelve residents of good character and poor judgement. Swimming not required. Swimming discouraged.</p>
+        <p class="ad"><b>SERVICES:</b> Tyres, used, now employed as fenders. Will bounce off a dock. Will not bounce off a monster.</p>
+        <p class="ad"><b>NOTICE TO MARINERS:</b> If the frogs go quiet, so should you. Then go faster.</p>
+      </div>
+    </div>
+
+    <div class="letters">
+      <h3 class="box__title">From the Editor&rsquo;s Desk</h3>
+      <p class="dropcap dropcap--small">A friend of the studio is fond of rewatching Tom&rsquo;s stream of a certain game about a monstrous train. One look at his face, and Bad Ideas Works decided it needed its own answer: wetter, with a riverboat instead of rails, its own oddball neighbours and its very own thing in the water.</p>
+      <p>All photographs in this issue were taken by Sage, our staff photographer, who went out in the fog so you didn&rsquo;t have to and came back with most of the boat.</p>
+      <p class="letter">
+        <span class="letter__head">A Letter to the Editor</span>
+        Our colleague Noor has not yet written in, but this office would bet its last scrap that she will propose the monster needs a hat. The Bugle&rsquo;s position on monster headwear remains under review.
+      </p>
+      <p class="sign">Next issue: more news, if we&rsquo;re all still here.</p>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <p><span class="colophon__mark">BLACKWATER</span> &middot; a first-person swamp horror-comedy from <strong>Bad Ideas Works</strong></p>
+    <p class="colophon__small">Printed on whatever didn&rsquo;t get wet. Something in the water is hungry. The locals recommend not thinking about it.</p>
+  </footer>
+</main>
+
+</body>
+</html>
