@@ -128,7 +128,11 @@ public partial class Boat : RigidBody3D
         kit.Box(new Vector3(0, y0 + wh - 0.2f, z1), new Vector3(0.95f, 0.4f, 0.1f), cabinMat);                 // over the door
         kit.Box(new Vector3(0, y0 + wh + 0.06f, (z0 + z1) * 0.5f), new Vector3(wx * 2 + 0.3f, 0.12f, z1 - z0 + 0.4f), Mats.TinRoof());
         // Windows (glass, no collision).
-        kit.Box(new Vector3(0, y0 + 1.5f, z0), new Vector3(wx * 2 - 0.1f, 1.0f, 0.02f), Mats.Glass(), false);
+        var front = Mats.GlassPane(new Vector2(wx * 2 - 0.1f, 1.0f), false, 0f, null, 0.0f, 0.18f);
+        kit.Pane(new Vector3(0, y0 + 1.5f, z0 - 0.07f), new Vector2(wx * 2 - 0.1f, 1.0f), 180f, front);
+        var side = Mats.GlassPane(new Vector2(z1 - z0 - 0.1f, 1.0f), false, 0f, null, 0.0f, 0.3f);
+        kit.Pane(new Vector3(-wx - 0.07f, y0 + 1.5f, (z0 + z1) * 0.5f), new Vector2(z1 - z0 - 0.1f, 1.0f), -90f, side);
+        kit.Pane(new Vector3(wx + 0.07f, y0 + 1.5f, (z0 + z1) * 0.5f), new Vector2(z1 - z0 - 0.1f, 1.0f), 90f, side);
         // Dashboard, wheel, throttle lever.
         kit.Box(new Vector3(0, y0 + 0.55f, z0 + 0.35f), new Vector3(wx * 2 - 0.2f, 1.1f, 0.6f), Mats.DarkWood(0.7f));
         // The wheel spins about its own axle: a tilted mount, and the wheel turning about the mount's local Y.

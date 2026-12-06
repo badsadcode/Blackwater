@@ -105,6 +105,8 @@ public partial class EnvironmentRig : Node3D
     /// <summary>For quick debugging (F-keys): jump the clock / cycle the weather.</summary>
     public void SkipHours(float h) => Hour = (Hour + h) % 24f;
     public void NextWeather() { _weather = (_weather + 1) % 4; _weatherTimer = 300f; }
+    /// <summary>Tests: set the weather at once (0 clear, 1 mist, 2 rain, 3 storm).</summary>
+    public void ForceWeather(int w) { _weather = w; _weatherTimer = 9999f; Rain = w >= 2 ? (w == 3 ? 1f : 0.6f) : 0f; Storm = w == 3 ? 1f : 0f; }
 
     public override void _Process(double delta)
     {

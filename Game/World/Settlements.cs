@@ -119,11 +119,13 @@ public sealed class Settlements
         kit.Box(new Vector3(half * 0.5f, h + rise, 0), new Vector3(slab, 0.1f, d + 0.6f), roof, true, new Vector3(0, 0, -pitch));
         kit.Box(new Vector3(0, h + 0.05f, 0), new Vector3(w, 0.06f, d), Mats.DarkWood(), false);    // ceiling
         // Windows: warm glow if someone lives here, black if not.
-        Material glass = lit ? Mats.Glow(new Color(1f, 0.62f, 0.3f), 1.2f) : Mats.Get(Mats.Plain, new Color(0.02f, 0.02f, 0.02f));
+        // Windows: real glass with a room behind it (lit by a lamp if someone lives here, dark if not).
+        var sidePane = Mats.GlassPane(new Vector2(0.8f, 0.75f), true, lit ? 1f : 0f, new Vector2(2, 2), 0.035f, 0.6f);
+        var frontPane = Mats.GlassPane(new Vector2(0.7f, 0.75f), true, lit ? 1f : 0f, new Vector2(2, 2), 0.035f, 0.6f);
         foreach (float s in new[] { -1f, 1f })
         {
-            kit.Box(new Vector3(s * (w * 0.5f + 0.08f), h * 0.55f, 0), new Vector3(0.02f, 0.7f, 0.8f), glass, false);
-            kit.Box(new Vector3(s * w * 0.28f, h * 0.55f, d * 0.5f + 0.08f), new Vector3(0.7f, 0.7f, 0.02f), glass, false);
+            kit.Pane(new Vector3(s * (w * 0.5f + 0.075f), h * 0.55f, 0), new Vector2(0.8f, 0.75f), s * 90f, sidePane);
+            kit.Pane(new Vector3(s * w * 0.28f, h * 0.55f, d * 0.5f + 0.075f), new Vector2(0.7f, 0.75f), 0f, frontPane);
         }
         if (lit) kit.Lamp(new Vector3(0, h - 0.4f, 0), new Color(1f, 0.66f, 0.34f), 1.1f, Math.Max(w, d) + 3f, true);
         if (stilts)

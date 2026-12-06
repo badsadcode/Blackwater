@@ -56,6 +56,18 @@ public partial class TestScript : Node
                 t.At(4.5f, () => { M.Ui.CloseAll(); M.FlyCam.LookFrom(b.GlobalPosition + new Vector3(9, 5, 10), b.GlobalPosition + Vector3.Up); M.FlyCam.MakeCurrent(); });
                 t.At(6f, () => { Log("upgraded"); t.Shot("ui_upgraded_boat"); });
                 break;
+            case "glass":
+                t.At(0.5f, () => { M.Env.ForceWeather(2); M.Env.Hour = 17.6f; M.Env.TimeScale = 0f; p.TakeStation(PlayerController.Station.Wheel); });
+                t.At(6f, () => t.Shot("glass_wheel_rain"));
+                t.At(6.1f, () => { p.SetLook(0f, -0.05f); M.Player.Cam.Fov = 35f; });
+                t.At(6.15f, () => { t.Shot("glass_wheel_zoom"); M.Player.Cam.Fov = 75f; });
+                t.At(6.2f, () => { p.LeaveStation(); p.Position = new Vector3(1.1f, global::Blackwater.Boat.Boat.DeckTop + 0.05f, -0.9f); p.SetLook(Mathf.Pi * 0.8f, 0.05f); });
+                t.At(8f, () => t.Shot("glass_side_outside"));
+                t.At(8.2f, () => { M.Env.ForceWeather(1); M.Env.Hour = 22.3f; var c = M.World.FindPoi("cypress_town"); M.FlyCam.LookFrom(new Vector3(c.X + 4, 2.2f, c.Z + 14), new Vector3(c.X, 1.8f, c.Z)); M.FlyCam.MakeCurrent(); M.Ui.ShowHud(false); });
+                t.At(12f, () => t.Shot("glass_town_night"));
+                t.At(12.2f, () => { M.Env.Hour = 21f; M.FlyCam.LookFrom(new Vector3(436.5f, 3.9f, 1344.3f), new Vector3(433.6f, 3.8f, 1345.4f)); });
+                t.At(15f, () => t.Shot("glass_outpost_close"));
+                break;
             case "talk":
                 t.At(1f, () => { var earl = M.Places.NpcStands["earl_boggins"]; p.PlaceInWorld(earl.pos + new Vector3(Mathf.Sin(earl.yaw), 0.3f, Mathf.Cos(earl.yaw)) * 2.2f, earl.yaw); p.SetLook(earl.yaw, -0.05f); Log("near earl"); });
                 t.At(2.5f, () => { t.Shot("talk_approach"); });

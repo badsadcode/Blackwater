@@ -36,6 +36,25 @@ public static class Mats
     public static StandardMaterial3D Glass() => new() { AlbedoColor = new Color(0.25f, 0.3f, 0.3f, 0.25f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha, Roughness = 0.08f, Metallic = 0.2f };
 
     public static void SetRain(float rain) { foreach (var m in All) m.SetShaderParameter("rain", rain); }
+
+    static Shader _glass;
+    /// <summary>Realistic window glass (Shaders/Glass.gdshader). interior: a fake room behind it; lamp: lit or dark.</summary>
+    public static ShaderMaterial GlassPane(Vector2 size, bool interior, float lamp = 1f, Vector2? mullions = null, float frame = 0.035f, float grime = 0.5f)
+    {
+        var mul = mullions ?? Vector2.One;
+        string key = $"glass|{size.X:F2}x{size.Y:F2}|{interior}|{lamp:F1}|{mul}|{frame:F3}|{grime:F2}";
+        if (Cache.TryGetValue(key, out var m)) return m;
+        _glass ??= GD.Load<Shader>("res://Game/Shaders/Glass.gdshader");
+        m = new ShaderMaterial { Shader = _glass };
+        m.SetShaderParameter("pane_size", size);
+        m.SetShaderParameter("interior", interior ? 1 : 0);
+        m.SetShaderParameter("lamp", lamp);
+        m.SetShaderParameter("mullions", mul);
+        m.SetShaderParameter("frame_width", frame);
+        m.SetShaderParameter("grime", grime);
+        Cache[key] = m; All.Add(m);
+        return m;
+    }
 }
 
 /// <summary>
@@ -96,6 +115,15 @@ public sealed class Kit
         var p = n.GetParent() as Node3D;
         while (p != null && p != Body) { t = p.Transform * t; p = p.GetParent() as Node3D; }
         return t;
+    }
+
+    /// <summary>A pane of glass (QuadMesh facing +Z, turned by yawDeg). Each gets its own seed for variety.</summary>
+    public MeshInstance3D Pane(Vector3 pos, Vector2 size, float yawDeg, Material mat, Node3D parent = null)
+    {
+        var mi = new MeshInstance3D { Mesh = new QuadMesh { Size = size }, MaterialOverride = mat, Position = pos, RotationDegrees = new Vector3(0, yawDeg, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+        (parent ?? Root).AddChild(mi);
+        mi.SetInstanceShaderParameter("seed", (float)GD.RandRange(0.0, 100.0));
+        return mi;
     }
 
     public OmniLight3D Lamp(Vector3 pos, Color c, float energy = 1.5f, float range = 9f, bool shadows = true, bool bulb = true)
