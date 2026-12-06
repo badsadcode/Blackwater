@@ -17,7 +17,7 @@ uniform sampler2D ripple_small : filter_linear_mipmap_anisotropic, repeat_enable
 uniform sampler2D foam_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float large_scale = 17.0;
 uniform float small_scale = 4.2;
-uniform float ripple_strength = 0.32;
+uniform float ripple_strength = 0.55;
 uniform vec2 wind = vec2(0.35, 0.18);
 
 // Water colour: black-tea swamp (tannins, peat, algae). Blue is gone within a metre.
@@ -128,8 +128,11 @@ void fragment() {
 	vec3 nS2 = unpack_n(texture(ripple_small, (xz + dB * 2.0) / (small_scale * 1.6) + vec2(0.7, 0.2)).rgb);
 	// Patchy calm: swamp water is glassy in sheltered stretches, catspaws where the wind gets in.
 	float gust = smoothstep(0.35, 0.75, texture(foam_tex, xz * 0.004 + vec2(t * 0.002, 0.0)).r);
-	float k = ripple_strength * mix(0.25, 1.0, gust);
+	// Never a perfect mirror: a fine shiver everywhere (cat's paws, insects, rising gas), stronger in gusts.
+	float k = ripple_strength * mix(0.55, 1.15, gust);
+	vec3 nF = unpack_n(texture(ripple_small, (xz + vec2(t * 0.11, -t * 0.07)) / 1.15 + vec2(0.13, 0.57)).rgb);
 	vec3 n_ts = blend_n(vec3((nL.xy + nL2.xy) * 0.5 * k, 1.0), vec3((nS.xy + nS2.xy) * 0.5 * k * 0.9, 1.0));
+	n_ts = blend_n(n_ts, vec3(nF.xy * 0.22 * (1.0 - smoothstep(20.0, 120.0, dist)), 1.0));
 	// Disturbances and rain.
 	vec3 rg = rings(xz);
 	n_ts = blend_n(n_ts, vec3(rg.xy, 1.0));
@@ -156,7 +159,7 @@ void fragment() {
 	float scatter_amt = 1.0 - exp(-scatter_density * path);
 
 	// ------------------------------------------------------------- screen-space reflection (as River)
-	vec3 n_ssr = normalize(mix(vec3(0.0, 1.0, 0.0), n_world, 0.35));
+	vec3 n_ssr = normalize(mix(vec3(0.0, 1.0, 0.0), n_world, 0.6));
 	vec3 n_ssr_v = normalize((VIEW_MATRIX * vec4(n_ssr, 0.0)).xyz);
 	vec3 r = normalize(reflect(normalize(vpos), n_ssr_v));
 	vec3 ssr_col = vec3(0.0);
@@ -219,7 +222,7 @@ void fragment() {
 	EMISSION = (through * (1.0 - refl_w) + ssr_col * refl_w * ssr_mask) * (1.0 - foam) * (1.0 - weed);
 	SPECULAR = mix(mix(0.35 * (1.0 - ssr_mask), 0.1, foam), 0.2, weed);
 	float far_rough = smoothstep(15.0, 450.0, dist) * 0.08;
-	ROUGHNESS = mix(mix(0.03 + far_rough + roughness_boost + rain * 0.08, 0.65, foam), 0.55, weed);
+	ROUGHNESS = mix(mix(0.04 + far_rough + roughness_boost + rain * 0.08, 0.65, foam), 0.55, weed);
 	ALPHA = clamp(thickness * 6.0, 0.0, 1.0);
 
 	if (!FRONT_FACING) {
