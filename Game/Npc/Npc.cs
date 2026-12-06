@@ -15,6 +15,7 @@ namespace Blackwater.Npc;
 /// </summary>
 public partial class Npc : Node3D
 {
+    public const float ChibiScale = 1.55f;
     public string Id;
     public GameData.Npc Data;          // null for background locals
     public string DisplayName => Data?.Name ?? "Local";
@@ -50,6 +51,8 @@ public partial class Npc : Node3D
         if (ResourceLoader.Exists(path))
         {
             model = GD.Load<PackedScene>(path).Instantiate<Node3D>();
+            // BadCharacters chibis are ~1.1 m tall; scaled up so their eyes meet the player's (chibi proportions kept).
+            model.Scale = Vector3.One * ChibiScale;
             // BadCharacters faces +Z; Godot's "forward" for us is -Z... we face the model along +Z of this node.
             AddChild(model);
             foreach (var n in model.FindChildren("*", "AnimationPlayer", true, false)) { _anim = (AnimationPlayer)n; break; }
@@ -98,7 +101,7 @@ public partial class Npc : Node3D
         _marker = new Label3D
         {
             Text = "", FontSize = 96, OutlineSize = 18, Modulate = new Color(1f, 0.72f, 0.25f), OutlineModulate = new Color(0.1f, 0.05f, 0f),
-            Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Position = new Vector3(0, 2.35f, 0), NoDepthTest = false, PixelSize = 0.004f,
+            Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Position = new Vector3(0, 2.6f, 0), NoDepthTest = false, PixelSize = 0.004f,
             Shaded = false, FixedSize = false,
         };
         AddChild(_marker);
@@ -185,6 +188,6 @@ public partial class Npc : Node3D
             string id = Data.TalkVia ?? Id;
             _marker.Text = g.MarkerFor(id);
         }
-        if (_marker.Text != "") _marker.Position = new Vector3(0, 2.35f + MathF.Sin(_t * 2f) * 0.06f, 0);
+        if (_marker.Text != "") _marker.Position = new Vector3(0, 2.6f + MathF.Sin(_t * 2f) * 0.06f, 0);
     }
 }

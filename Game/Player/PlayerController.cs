@@ -25,7 +25,7 @@ public partial class PlayerController : CharacterBody3D
     public static PlayerController Instance { get; private set; }
     public enum Station { None, Wheel, Gun }
 
-    const float EyeHeight = 1.62f, CrouchEye = 1.0f, WalkSpeed = 2.4f, RunSpeed = 4.8f, CrouchSpeed = 1.3f, JumpSpeed = 4.0f, Gravity = 9.81f, SwimSpeed = 1.6f;
+    const float EyeHeight = 1.52f, CrouchEye = 1.0f, WalkSpeed = 2.4f, RunSpeed = 4.8f, CrouchSpeed = 1.3f, JumpSpeed = 4.0f, Gravity = 9.81f, SwimSpeed = 1.6f;
 
     public Camera3D Cam;
     public Station At { get; private set; }

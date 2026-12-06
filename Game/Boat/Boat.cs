@@ -131,8 +131,12 @@ public partial class Boat : RigidBody3D
         kit.Box(new Vector3(0, y0 + 1.5f, z0), new Vector3(wx * 2 - 0.1f, 1.0f, 0.02f), Mats.Glass(), false);
         // Dashboard, wheel, throttle lever.
         kit.Box(new Vector3(0, y0 + 0.55f, z0 + 0.35f), new Vector3(wx * 2 - 0.2f, 1.1f, 0.6f), Mats.DarkWood(0.7f));
-        _wheel = new Node3D { Position = new Vector3(0, y0 + 1.1f, z0 + 0.72f), RotationDegrees = new Vector3(-62, 0, 0), Scale = Vector3.One * 0.72f };
-        Deck.AddChild(_wheel);
+        // The wheel spins about its own axle: a tilted mount, and the wheel turning about the mount's local Y.
+        var wheelMount = new Node3D { Position = new Vector3(0, y0 + 1.1f, z0 + 0.72f), RotationDegrees = new Vector3(-72, 0, 0), Scale = Vector3.One * 0.72f };
+        Deck.AddChild(wheelMount);
+        _wheel = new Node3D();
+        wheelMount.AddChild(_wheel);
+        wheelMount.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.05f, BottomRadius = 0.05f, Height = 0.5f }, MaterialOverride = Mats.Rust(new Color(0.2f, 0.2f, 0.2f), 0.4f), Position = new Vector3(0, 0.25f, 0) });
         var wood = Mats.Get(Mats.Plain, new Color(0.35f, 0.2f, 0.1f), null, 0.4f);
         _wheel.AddChild(new MeshInstance3D { Mesh = new TorusMesh { InnerRadius = 0.3f, OuterRadius = 0.36f, Rings = 24, RingSegments = 8 }, MaterialOverride = wood });
         for (int i = 0; i < 4; i++)
@@ -255,6 +259,33 @@ public partial class Boat : RigidBody3D
         for (int i = 0; i < Math.Min(weap, 4); i++) kit.Box(new Vector3(-1.4f, DeckTop + 0.2f + i * 0.0f, 4.0f + i * 0.45f), new Vector3(0.35f, 0.4f, 0.4f), Mats.Rust(new Color(0.25f, 0.3f, 0.15f), 0.4f), false);
         // Extra lights from the searchlight blueprint.
         Turret?.RefreshWeapon();
+        LocalizeMaterials(Deck);
+    }
+
+    // ------------------------------------------------------------------ materials that ride along
+
+    readonly Dictionary<ShaderMaterial, ShaderMaterial> _local = new();
+
+    /// <summary>
+    /// The shared weathered-surface materials draw patterns in world space; on a moving boat that makes the rust and
+    /// planks slide. Every boat part gets a copy drawn in the boat's frame instead (Shaders/Surface.gdshader, space = 1).
+    /// </summary>
+    public void LocalizeMaterials(Node root)
+    {
+        foreach (var n in root.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)n;
+            if (mi.MaterialOverride is not ShaderMaterial sm || (int)sm.GetShaderParameter("space") == 1) continue;
+            if (!sm.Shader.ResourcePath.EndsWith("Surface.gdshader")) continue;
+            if (!_local.TryGetValue(sm, out var copy))
+            {
+                copy = (ShaderMaterial)sm.Duplicate();
+                copy.SetShaderParameter("space", 1);
+                _local[sm] = copy;
+                Mats.All.Add(copy);
+            }
+            mi.MaterialOverride = copy;
+        }
     }
 
     // ------------------------------------------------------------------ audio
@@ -377,9 +408,11 @@ public partial class Boat : RigidBody3D
     {
         float dt = (float)delta;
         _hornCool -= dt;
+        var inv = new Projection(GlobalTransform.AffineInverse());
+        foreach (var m in _local.Values) m.SetShaderParameter("frame_inv", inv);
         // Wheel and lever follow the controls.
         _rudderVis = Mathf.Lerp(_rudderVis, Steer, 1f - MathF.Exp(-dt * 6f));
-        if (_wheel != null) { _wheel.Rotation = new Vector3(Mathf.DegToRad(-62f), _rudderVis * 2.2f, 0); _wheel.Scale = Vector3.One * 0.72f; }
+        if (_wheel != null) _wheel.Rotation = new Vector3(0, -_rudderVis * 2.2f, 0);
         if (_throttleLever != null) _throttleLever.RotationDegrees = new Vector3(-Throttle * 12f, 0, 0);
         // Engine sound: idle chug rising with throttle and speed.
         float load = MathF.Abs(Throttle) / 5f;

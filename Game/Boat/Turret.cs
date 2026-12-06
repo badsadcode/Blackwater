@@ -140,6 +140,7 @@ public partial class Turret : Node3D
         Muzzle.Position = new Vector3(0, 0.03f, -len);
         _flame.Emitting = false;
         Heat = 0f; Overheated = false;
+        _boat?.LocalizeMaterials(this);
     }
 
     public void CycleWeapon(int dir)

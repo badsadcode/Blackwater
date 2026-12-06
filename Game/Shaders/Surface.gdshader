@@ -19,13 +19,21 @@ uniform float rain = 0.0;
 uniform float emission_k = 0.0;    // lit windows etc.
 uniform vec3 emission_color : source_color = vec3(1.0, 0.7, 0.35);
 
+// Things that move (the boat) draw their patterns in their own frame, or the texture would slide over them:
+// space = 1 and frame_inv = the inverse of the vehicle's transform, updated every frame (Boat.cs).
+uniform int space = 0;
+uniform mat4 frame_inv = mat4(1.0);
+
 varying vec3 v_world;
 varying vec3 v_wnormal;
 varying vec3 v_local;
 
 void vertex() {
-	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	v_wnormal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	vec4 w = MODEL_MATRIX * vec4(VERTEX, 1.0);
+	vec3 n = (MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz;
+	if (space == 1) { w = frame_inv * w; n = (frame_inv * vec4(n, 0.0)).xyz; }
+	v_world = w.xyz;
+	v_wnormal = normalize(n);
 	v_local = VERTEX;
 }
 
@@ -129,6 +137,7 @@ void fragment() {
 	float det = dot(dpdx, r1);
 	vec3 surf_grad = sign(det) * (dbx * r1 + dby * r2);
 	vec3 nb = normalize(abs(det) * nw - surf_grad * 0.02);
+	if (space == 1) nb = (inverse(frame_inv) * vec4(nb, 0.0)).xyz;
 	NORMAL = normalize((VIEW_MATRIX * vec4(nb, 0.0)).xyz);
 
 	ALBEDO = albedo;
